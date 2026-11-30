@@ -7,14 +7,14 @@
   <meta name="description" content="Las reglas para usar la web de Gotiastudio y contratar sus planes: lanzamiento, pagos, retracto, mensualidades, contenido con IA y más.">
   <meta name="theme-color" content="#eaf3ff">
   <meta name="color-scheme" content="light">
-  <link rel="icon" href="assets/img/favicon-32.png?v=2" type="image/png" sizes="32x32">
-  <link rel="icon" href="assets/img/favicon-192.png?v=2" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+  <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-192.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
   <!-- la letra Manrope va en la web (sin pedirla a Google): carga antes y sin bloquear -->
-  <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css?v=95">
+  <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=95">
   <script>
-    // idioma: el mismo de index.html (español o inglés), aplicado antes de pintar (assets/js/idioma.js)
+    // idioma: el mismo de index.html (español o inglés), aplicado antes de pintar (idioma.js)
     (function () {
       var r = document.documentElement, q = null, l = null;
       r.dataset.esTitle = document.title;
@@ -41,7 +41,7 @@
 <!-- selector de idioma de la primera visita (el mismo de index.html) -->
 <div class="lang-pick" role="dialog" aria-modal="true" aria-labelledby="lang-pick-t">
   <div class="lang-pick-box glass">
-    <img class="brand-mark" src="assets/img/g-logo-64.webp" alt="" width="44" height="44" decoding="async">
+    <img class="brand-mark" src="g-logo-64.webp" alt="" width="44" height="44" decoding="async">
     <p class="lang-pick-t" id="lang-pick-t">Elige tu idioma <span lang="en">Choose your language</span></p>
     <div class="lang-pick-btns">
       <button type="button" class="btn btn-primary" data-lang-set="es">Español <small>Precios en pesos (COP)</small></button>
@@ -56,7 +56,7 @@
      Hay dos versiones: la española (data-l="es", la que vale) y la inglesa (data-l="en", con precios en USD
      a 4.000 COP por dólar, redondeados a 5 y sin IVA). Si cambias una, cambia la otra. -->
 <header class="legal-top container">
-  <a href="index.html" class="brand"><img class="brand-mark" src="assets/img/g-logo-64.webp" srcset="assets/img/g-logo-64.webp 2x, assets/img/g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async"><span class="brand-word">Gotia<span>studio</span></span></a>
+  <a href="index.html" class="brand"><img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async"><span class="brand-word">Gotia<span>studio</span></span></a>
   <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar a inglés" data-aria-en="Switch to Spanish" title="Español / English"><span data-l="es">EN</span><span data-l="en">ES</span></button>
   <a href="index.html" class="btn btn-glass glass btn-sm"><span data-l="es">Volver a la web</span><span data-l="en">Back to the website</span></a>
 </header>
@@ -66,7 +66,7 @@
   <article class="legal-doc glass" data-l="es">
     <p class="eyebrow">Legal</p>
     <h1>Términos y Condiciones</h1>
-    <p class="legal-meta">Vigentes desde el 22 de noviembre de 2026 · Ley 1480 de 2011 (Estatuto del Consumidor) y Ley 527 de 1999</p>
+    <p class="legal-meta">Vigentes desde el 30 de noviembre de 2026 · Ley 1480 de 2011 (Estatuto del Consumidor) y Ley 527 de 1999</p>
 
     <p class="legal-lead">Estas son las reglas para usar nuestra web y contratar nuestros servicios. Las escribimos claras y cortas. Si algo no se entiende, <a href="#" data-wa="Hola Gotia Studio 👋 Tengo una pregunta sobre los términos y condiciones">escríbenos</a>.</p>
 
@@ -90,7 +90,7 @@
 
     <section id="quienes">
       <h2>1. Quiénes somos</h2>
-      <p>Gotiastudio es un estudio digital para negocios: hacemos páginas web y las lanzamos con marketing en redes (videos, pauta, Google Business y SEO). También hacemos proyectos a medida, como paneles de datos.</p>
+      <p>Gotiastudio es un estudio digital para negocios: te damos un equipo de agentes de inteligencia artificial que crea tu contenido y tus videos, analiza tus datos y cuida tu página, tu perfil de Google y tu WhatsApp, con la revisión de una persona de nuestro equipo. También hacemos proyectos a medida, como paneles de datos.</p>
       <ul class="legal-facts">
         <li><b>Marca:</b> Gotiastudio, servicio que presta una persona natural.</li>
         <li><b>Domicilio:</b> Bogotá D. C., Colombia.</li>
@@ -109,28 +109,26 @@
 
     <section id="servicios">
       <h2>3. Planes y servicios</h2>
-      <p>Estos son nuestros planes. Los precios están en pesos colombianos (COP) y a todos se les suma el IVA.</p>
+      <p>Estos son nuestros planes. Los precios están en pesos colombianos (COP), son mensuales y a todos se les suma el IVA.</p>
       <ul>
-        <li><b>Pack Lanzamiento</b> ($890.000 + IVA, en 2 pagos, o con el año completo: punto 4): página de una sección con dominio, hosting y SSL por 1 año, medición de clics y mensajes, 1 automatización a tu elección (respuesta automática en WhatsApp o aviso de cada cliente nuevo) y 10 días de marketing intensivo (1 a 2 videos diarios en 2 redes).</li>
-        <li><b>Pack con Reservas</b> ($1.990.000 + IVA, pago único): todo lo del Pack Lanzamiento, más reservas conectadas a Google Calendar, Booking o Airbnb, respuestas automáticas las 24 horas, aviso inmediato de cada cliente nuevo y un panel para cambiar textos, fotos y precios.</li>
-        <li><b>Ya tengo página</b> ($300.000 + IVA, para arrancar): para páginas hechas por Gotiastudio. Conectamos la medición y tu WhatsApp, y arrancan tus 10 días de marketing intensivo. Si tu página la hizo otro proveedor, se cotiza aparte.</li>
-        <li><b>Aceleradora</b> ($3.500.000 + IVA al mes, sin permanencia): para quienes quieren crecer rápido y necesitan posicionamiento inmediato. No lleva los 10 días de marketing intensivo porque ya incluye su propio arranque (punto 6).</li>
+        <li><b>Básico</b> ($169.000 + IVA al mes): agentes de contenido, videos virales, datos y web. Incluye 8 videos y 12 publicaciones al mes (ideas, textos y diseños), listos para que los publiques, tu página web básica (una sección, con dominio y conectada a tu WhatsApp) y un reporte mensual de tus datos. Entrega el mismo día.</li>
+        <li><b>Max</b> ($449.000 + IVA al mes): los 8 agentes (contenido, videos virales, datos, web, posicionamiento SEO en Google, posicionamiento AEO en inteligencias artificiales, WhatsApp y videos profesionales). Incluye 20 videos al mes publicados por nosotros en 2 redes, con edición profesional pensada para volverse viral (es el objetivo, no una garantía: punto 8), 30 publicaciones, tu página con dominio y los cambios que pidas, posicionamiento SEO (tu página optimizada, tu perfil de Google Maps al día y respuestas a tus reseñas), posicionamiento AEO (tu página y tu información preparadas para que ChatGPT, Gemini y otras IA encuentren tu negocio), respuestas automáticas en WhatsApp y un reporte semanal. Entrega el mismo día.</li>
+        <li><b>Con asesor</b> ($890.000 + IVA al mes): todo lo del Max, con 30 videos al mes y un asesor que revisa tus números cada semana, decide las campañas contigo, ajusta los guiones y aprueba cada video antes de publicarlo. Incluye 1 llamada al mes.</li>
+        <li><b>Videos extra:</b> 5 videos por $49.000 + IVA, en cualquier plan.</li>
+        <li><b>Black Days</b> (hasta el 12 de diciembre de 2026 a las 11:59 p. m., hora de Colombia): Básico $129.000, Max $349.000 y Con asesor $690.000 + IVA al mes, para quienes contraten en esas fechas y dentro del cupo de 20 negocios. Ese precio se mantiene en tus 3 primeros meses; desde el cuarto mes pasa al precio normal.</li>
       </ul>
-      <p><b>El lanzamiento</b> arranca cuando tu página está publicada y pagada. Son 10 días de marketing intensivo: los videos salen en una cuenta de prueba que compartimos contigo, así ves los resultados tú mismo, y el día 8 te mostramos los números. Lo que pasa después está en el punto 6.</p>
-      <p>Lo que incluye cada plan está en nuestra página de <a href="paquetes.html">planes</a>. Antes de empezar te confirmamos por escrito (WhatsApp o correo) el plan, el precio y lo que haya que acordar contigo, como la cifra de tráfico del lanzamiento o la mensualidad de Ya tengo página. El contrato existe cuando aceptas esa confirmación y haces el primer pago.</p>
+      <p><b>Cómo trabajamos:</b> los agentes de IA hacen el trabajo y una persona de nuestro equipo revisa cada entrega antes de enviártela. Por eso atendemos máximo 20 negocios a la vez; si no hay cupo, te anotamos en una lista de espera. Los pedidos se hacen por WhatsApp (y, cuando esté disponible, desde tu panel). Las entregas son el mismo día hábil si el pedido llega antes de las 3:00 p. m. (hora de Colombia); si llega después, al día hábil siguiente. Los plazos cuentan desde que tenemos lo que necesitamos de ti (punto 7).</p>
+      <p>Lo que incluye cada plan está en nuestra página de <a href="paquetes.html">planes</a>. Antes de empezar te confirmamos por escrito (WhatsApp o correo) el plan, el precio y lo que haya que acordar contigo. El contrato existe cuando aceptas esa confirmación y haces el primer pago.</p>
       <p>Los proyectos a medida (solo una página, un panel de datos u otro) se cotizan por escrito: la propuesta dice el alcance, el precio, los tiempos y lo que se entrega. Si pides cambios que no estaban en tu plan o en tu propuesta, te enviamos el costo y el tiempo adicional antes de hacerlos.</p>
     </section>
 
     <section id="pagos">
       <h2>4. Pagos</h2>
       <ul>
-        <li><b>Páginas:</b> 50 % para empezar y 50 % cuando esté lista. La publicamos cuando se completa el pago. En el Pack Lanzamiento son 2 pagos de $445.000 + IVA.</li>
-        <li><b>Año completo (Pack Lanzamiento):</b> pagas el pack y 12 meses de tu mensualidad en un solo pago y recibes 14 meses: $9.290.000 + IVA con la de $700.000, $11.090.000 + IVA con la de $850.000 o $15.290.000 + IVA con la de $1.200.000. Durante esos 14 meses el marketing sigue sin pagos adicionales.</li>
-        <li><b>Ya tengo página:</b> los $300.000 + IVA se pagan para arrancar los 10 días.</li>
-        <li><b>Aceleradora:</b> puedes pagar 50 % al iniciar y 50 % el mes siguiente.</li>
-        <li><b>Mensualidades:</b> se pagan mes a mes, sin permanencia (punto 6). Si pagas 12 meses de una vez, recibes 14.</li>
+        <li><b>Planes:</b> se pagan al inicio de cada mes, sin permanencia (punto 6).</li>
+        <li><b>Videos extra:</b> se pagan al pedirlos.</li>
         <li><b>Medios de pago:</b> Nequi, Llave Bre-B o QR, transferencia y tarjeta.</li>
-        <li><b>Pauta:</b> no es obligatoria, porque también trabajamos con estrategias orgánicas. Si quieres pauta, no está incluida en ningún plan: la pagas tú, directo a Meta o Google. Para los 10 días recomendamos $300.000–500.000.</li>
+        <li><b>Pauta:</b> no es obligatoria, porque también trabajamos con estrategias orgánicas. Si quieres pauta, no está incluida en ningún plan: la pagas tú, directo a Meta o Google.</li>
       </ul>
       <p>Te entregamos la factura o el soporte que corresponda según la ley.</p>
     </section>
@@ -143,17 +141,11 @@
 
     <section id="mensuales">
       <h2>6. Mensualidades</h2>
-      <p>La mensualidad es el trabajo de cada mes después del lanzamiento:</p>
-      <ul>
-        <li><b>Después del Pack Lanzamiento:</b> eliges $700.000/mes + IVA (1 video, 1 story y 1 post de texto al día), $850.000/mes + IVA (2 videos, 2 stories y 2 posts al día) o $1.200.000/mes + IVA (3 videos, 3 stories y 3 flyers al día). Todas incluyen Google Business, cuidado de tu página y reporte mensual.</li>
-        <li><b>Después del Pack con Reservas:</b> $2.190.000/mes + IVA.</li>
-        <li><b>Después de Ya tengo página:</b> la pactamos contigo, desde $700.000/mes + IVA.</li>
-        <li><b>Aceleradora:</b> $3.500.000/mes + IVA. Incluye 60 a 90 videos al mes en 4 redes, manejo de pauta, SEO y reporte semanal.</li>
-      </ul>
-      <p><b>Cuándo arranca:</b> el día 8 del lanzamiento te mostramos los números. Si no nos avisas antes del día 10 que no quieres seguir, arranca tu primer mes. Si nos avisas, no arranca la mensualidad. Si pagaste el año completo, tus 14 meses arrancan al terminar el lanzamiento. La Aceleradora arranca directo con su primer mes.</p>
-      <p><b>Qué cubre:</b> el marketing de cada mes, sin pagos adicionales, y todo lo que mantiene tu página activa las 24 horas del día: dominio, hosting, bases de datos y demás funciones, mantenimiento y mejoras para que no se caiga. También le agregamos a tu página funciones nuevas sencillas. Las funciones o automatizaciones complejas se cotizan aparte, y te decimos el costo antes de hacerlas.</p>
+      <p>Todos los planes son mensuales.</p>
+      <p><b>Cuándo arranca:</b> tu primer mes arranca cuando confirmamos tu plan y haces el primer pago.</p>
+      <p><b>Qué cubre:</b> lo que incluye tu plan en ese mes. Los videos y publicaciones de cada mes son de ese mes: los que no uses no pasan al siguiente. También cubre lo que mantiene tu página activa las 24 horas del día: dominio, hosting y mantenimiento; en Max y Con asesor, además, los cambios sencillos que pidas. Las funciones o automatizaciones complejas se cotizan aparte, y te decimos el costo antes de hacerlas.</p>
       <p><b>Sin permanencia:</b> pagas un mes y trabajamos ese mes. Si no quieres seguir, no pagas el siguiente y no tienes ninguna obligación con nosotros.</p>
-      <p><b>Lo tuyo es tuyo:</b> tu página, tu dominio y tus redes son tuyos, sigas o no con la mensualidad. La cuenta de prueba del lanzamiento también es tuya: al terminar te la entregamos con sus videos y seguidores. En el Pack con Reservas también es tuyo el sistema (reservas, respuestas automáticas y panel): te lo entregamos completo para que lo manejes tú o la persona que elijas. Si no sigues después de los 10 días, tu página queda con el hosting del año incluido en tu pack. Si dejas la mensualidad, desde ese momento el mantenimiento y los costos de tu página y tus herramientas corren por tu cuenta.</p>
+      <p><b>Lo tuyo es tuyo:</b> tu página, tu dominio, tus redes, tus contenidos y tus datos son tuyos, sigas o no con el plan. Si dejas el plan, te entregamos tu página y tus contenidos, y desde ese momento el mantenimiento y los costos de tu página y tus herramientas corren por tu cuenta.</p>
     </section>
 
     <section id="cliente">
@@ -169,9 +161,8 @@
 
     <section id="resultados">
       <h2>8. Resultados</h2>
-      <p><b>Te prometemos tráfico para tu negocio y te lo demostramos.</b> Por tráfico entendemos visitas a tu página y vistas de tus videos. Antes de empezar acordamos contigo, por escrito, la cifra que buscamos en los 10 días del lanzamiento. Los videos salen en una cuenta de prueba que compartimos contigo (y que es tuya, punto 6), así ves los resultados tú mismo, y el día 8 te mostramos los números reales. Después, cada reporte te muestra cómo va.</p>
-      <p>Si no llegamos a la cifra acordada, te mostramos los números reales y tú decides si sigues: si no sigues, no arranca la mensualidad. Esto no limita los derechos que la ley te da como consumidor (punto 12).</p>
-      <p>Lo que pasa cuando ese tráfico llega, como cuántas personas te compran, depende también de tu producto, tu precio, tu atención y de plataformas que no controlamos (como Google y Meta). Por eso no garantizamos ventas.</p>
+      <p><b>Te mostramos los números reales.</b> En cada reporte ves qué se midió (por ejemplo, vistas de video, seguidores, visitas a tu página o mensajes) y qué funcionó, para decidir qué hacer después.</p>
+      <p>No prometemos que un video se vuelva viral ni garantizamos ventas: eso depende también de tu producto, tu precio, tu atención y de plataformas que no controlamos (como Google y Meta). Si no estás conforme, no pagas el mes siguiente (punto 6). Esto no limita los derechos que la ley te da como consumidor (punto 12).</p>
     </section>
 
     <section id="terceros">
@@ -181,7 +172,7 @@
 
     <section id="ia">
       <h2>10. Contenido con inteligencia artificial</h2>
-      <p>Parte del contenido (fotos, videos, textos) lo creamos con herramientas de IA, junto con fotos y videos reales de tu negocio y revisión humana. Antes de publicarlo, tú lo revisas y lo apruebas. No usamos la imagen de personas reales sin su permiso, ni creamos contenido engañoso. Cuando una plataforma lo exija, el contenido se marca como hecho con IA.</p>
+      <p>Parte del contenido (fotos, videos, textos) lo creamos con herramientas de IA, junto con fotos y videos reales de tu negocio y revisión humana. Antes de publicarlo, una persona de nuestro equipo lo revisa y tú lo apruebas (en el plan Con asesor, tu asesor puede aprobarlo por ti si así lo acuerdan). No usamos la imagen de personas reales sin su permiso, ni creamos contenido engañoso. Cuando una plataforma lo exija, el contenido se marca como hecho con IA.</p>
     </section>
 
     <section id="propiedad">
@@ -214,7 +205,7 @@
   <article class="legal-doc glass" data-l="en">
     <p class="eyebrow">Legal</p>
     <h1>Terms and Conditions</h1>
-    <p class="legal-meta">Effective as of November 22, 2026 · Colombian Law 1480 of 2011 (Consumer Statute) and Law 527 of 1999</p>
+    <p class="legal-meta">Effective as of November 30, 2026 · Colombian Law 1480 of 2011 (Consumer Statute) and Law 527 of 1999</p>
 
     <p class="legal-lead">These are the rules for using our website and hiring our services. We wrote them to be clear and short. If anything is unclear, <a href="#" data-wa="Hola Gotia Studio 👋 Tengo una pregunta sobre los términos y condiciones" data-wa-en="Hi Gotia Studio 👋 I have a question about the terms and conditions">message us</a>.</p>
     <p class="legal-lead">This English version is a translation provided for reference. If it differs from the Spanish version, the Spanish version prevails, except for prices: in this version they are in US dollars (USD), as shown on the English version of our website.</p>
@@ -239,7 +230,7 @@
 
     <section id="who">
       <h2>1. Who we are</h2>
-      <p>Gotiastudio is a digital studio for businesses: we build websites and launch them with social media marketing (videos, ads, Google Business and SEO). We also build custom projects, such as data dashboards.</p>
+      <p>Gotiastudio is a digital studio for businesses: we give you a team of artificial intelligence agents that creates your content and videos, analyzes your data and looks after your website, your Google profile and your WhatsApp, reviewed by a person on our team. We also build custom projects, such as data dashboards.</p>
       <ul class="legal-facts">
         <li><b>Brand:</b> Gotiastudio, a service provided by an individual.</li>
         <li><b>Domicile:</b> Bogotá D. C., Colombia.</li>
@@ -258,28 +249,26 @@
 
     <section id="plans">
       <h2>3. Plans and services</h2>
-      <p>These are our plans. Prices in this version are in US dollars (USD).</p>
+      <p>These are our plans. Prices in this version are in US dollars (USD) and are monthly.</p>
       <ul>
-        <li><b>Launch Pack</b> (US$225, in 2 payments, or with the full year: section 4): a one-section website with domain, hosting and SSL for 1 year, click and message tracking, 1 automation of your choice (WhatsApp auto-reply or an alert for every new lead) and 10 days of intensive marketing (1–2 daily videos on 2 social networks).</li>
-        <li><b>Bookings Pack</b> (US$500, one-time payment): everything in the Launch Pack, plus bookings connected to Google Calendar, Booking or Airbnb, automatic replies 24/7, an instant alert for every new lead and a dashboard to change texts, photos and prices.</li>
-        <li><b>I already have a website</b> (US$75 to get started): for websites built by Gotiastudio. We connect tracking and your WhatsApp, and your 10 days of intensive marketing begin. If another provider built your website, it is quoted separately.</li>
-        <li><b>Accelerator</b> (US$875 per month, no commitment): for those who want to grow fast and need immediate visibility. It doesn't include the 10 days of intensive marketing because it has its own kick-off (section 6).</li>
+        <li><b>Basic</b> (US$49 per month): content, viral video, data and website agents. Includes 8 videos and 12 posts a month (ideas, captions and designs), ready for you to post, your basic website (one section, with its own domain and connected to your WhatsApp) and a monthly report on your data. Same-day delivery.</li>
+        <li><b>Max</b> (US$129 per month): all 8 agents (content, viral videos, data, website, Google SEO, AEO for AI tools, WhatsApp and pro videos). Includes 20 videos a month posted by us on 2 social networks, with pro editing built to go viral (that is the goal, not a guarantee: section 8), 30 posts, your website with its own domain and the changes you ask for, Google SEO (your website optimized, your Google Maps profile kept up to date and replies to your reviews), AEO (your website and information ready for ChatGPT, Gemini and other AI tools to find your business), automatic replies on WhatsApp and a weekly report. Same-day delivery.</li>
+        <li><b>With an advisor</b> (US$269 per month): everything in Max, with 30 videos a month and an advisor who reviews your numbers every week, plans your campaigns with you, fine-tunes the scripts and approves every video before it goes out. Includes 1 call a month.</li>
+        <li><b>Extra videos:</b> 5 videos for US$15, on any plan.</li>
+        <li><b>Black Days</b> (until December 12, 2026 at 11:59 p.m., Colombia time): Basic US$39, Max US$99 and With an advisor US$199 per month, for those who sign up during those dates and within the limit of 20 businesses. That price stays for your first 3 months; from the fourth month it moves to the regular price.</li>
       </ul>
-      <p><b>The launch</b> starts once your website is published and paid for. It lasts 10 days of intensive marketing: the videos go out on a test account we share with you, so you can see the results yourself, and on day 8 we show you the numbers. What happens next is in section 6.</p>
-      <p>What each plan includes is on our <a href="paquetes.html">plans</a> page. Before we start, we confirm in writing (WhatsApp or email) the plan, the price and anything we need to agree with you, such as the traffic target for the launch or the monthly fee for "I already have a website". The contract exists once you accept that confirmation and make the first payment.</p>
+      <p><b>How we work:</b> the AI agents do the work and a person on our team reviews every delivery before sending it to you. That's why we work with 20 businesses at most; if there's no spot, we add you to a waiting list. Requests are made on WhatsApp (and, once available, from your dashboard). Deliveries are made the same business day if the request arrives before 3:00 p.m. (Colombia time); if it arrives later, the next business day. Delivery times count from when we have what we need from you (section 7).</p>
+      <p>What each plan includes is on our <a href="paquetes.html">plans</a> page. Before we start, we confirm in writing (WhatsApp or email) the plan, the price and anything we need to agree with you. The contract exists once you accept that confirmation and make the first payment.</p>
       <p>Custom projects (just a website, a data dashboard or something else) are quoted in writing: the proposal states the scope, price, timeline and deliverables. If you ask for changes that weren't in your plan or proposal, we send you the extra cost and time before doing them.</p>
     </section>
 
     <section id="payments">
       <h2>4. Payments</h2>
       <ul>
-        <li><b>Websites:</b> 50% to start and 50% when it's ready. We publish it once the payment is complete. For the Launch Pack, that's 2 payments of US$112.50.</li>
-        <li><b>Full year (Launch Pack):</b> you pay for the pack and 12 months of your monthly plan in a single payment and get 14 months: US$2,325 with the US$175 plan, US$2,805 with the US$215 plan or US$3,825 with the US$300 plan. During those 14 months, marketing continues with no extra payments.</li>
-        <li><b>I already have a website:</b> the US$75 is paid to start the 10 days.</li>
-        <li><b>Accelerator:</b> you can pay 50% at the start and 50% the following month.</li>
-        <li><b>Monthly plans:</b> paid month to month, with no commitment (section 6). If you pay for 12 months at once, you get 14.</li>
+        <li><b>Plans:</b> paid at the start of each month, with no commitment (section 6).</li>
+        <li><b>Extra videos:</b> paid when you order them.</li>
         <li><b>Payment methods:</b> card or bank transfer (and Nequi or Bre-B in Colombia).</li>
-        <li><b>Ads:</b> they are optional, because we also work with organic strategies. If you want ads, they aren't included in any plan: you pay for them directly to Meta or Google. For the 10 days we recommend US$75–125.</li>
+        <li><b>Ads:</b> they are optional, because we also work with organic strategies. If you want ads, they aren't included in any plan: you pay for them directly to Meta or Google.</li>
       </ul>
       <p>We provide the invoice or receipt required by law.</p>
     </section>
@@ -292,17 +281,11 @@
 
     <section id="monthly">
       <h2>6. Monthly plans</h2>
-      <p>The monthly plan is the work we do each month after the launch:</p>
-      <ul>
-        <li><b>After the Launch Pack:</b> you choose US$175/month (1 video, 1 story and 1 text post a day), US$215/month (2 videos, 2 stories and 2 posts a day) or US$300/month (3 videos, 3 stories and 3 flyers a day). All include Google Business, website care and a monthly report.</li>
-        <li><b>After the Bookings Pack:</b> US$550/month.</li>
-        <li><b>After "I already have a website":</b> agreed with you, from US$175/month.</li>
-        <li><b>Accelerator:</b> US$875/month. Includes 60 to 90 videos a month on 4 social networks, ad management, SEO and a weekly report.</li>
-      </ul>
-      <p><b>When it starts:</b> on day 8 of the launch we show you the numbers. If you don't tell us before day 10 that you don't want to continue, your first month begins. If you tell us, the monthly plan doesn't start. If you paid for the full year, your 14 months start when the launch ends. The Accelerator starts directly with its first month.</p>
-      <p><b>What it covers:</b> each month's marketing, with no extra payments, and everything that keeps your website live 24/7: domain, hosting, databases and other functions, maintenance and improvements so it doesn't go down. We also add simple new features to your website. Complex features or automations are quoted separately, and we tell you the cost before doing them.</p>
+      <p>All plans are monthly.</p>
+      <p><b>When it starts:</b> your first month starts once we confirm your plan and you make the first payment.</p>
+      <p><b>What it covers:</b> what your plan includes for that month. Each month's videos and posts belong to that month: the ones you don't use don't carry over. It also covers what keeps your website live 24/7: domain, hosting and maintenance; with Max and With an advisor, also the simple changes you ask for. Complex features or automations are quoted separately, and we tell you the cost before doing them.</p>
       <p><b>No commitment:</b> you pay for a month and we work that month. If you don't want to continue, you don't pay for the next one and you have no further obligation to us.</p>
-      <p><b>What's yours is yours:</b> your website, your domain and your social accounts are yours, whether or not you keep the monthly plan. The launch test account is also yours: when it ends, we hand it over with its videos and followers. With the Bookings Pack, the system (bookings, automatic replies and dashboard) is also yours: we hand it over complete so you, or whoever you choose, can run it. If you don't continue after the 10 days, your website keeps the hosting for the year included in your pack. If you stop the monthly plan, from then on the maintenance and costs of your website and tools are your responsibility.</p>
+      <p><b>What's yours is yours:</b> your website, your domain, your social accounts, your content and your data are yours, whether or not you keep the plan. If you leave the plan, we hand over your website and your content, and from then on the maintenance and costs of your website and tools are your responsibility.</p>
     </section>
 
     <section id="from-you">
@@ -318,9 +301,8 @@
 
     <section id="results">
       <h2>8. Results</h2>
-      <p><b>We promise traffic for your business and we prove it.</b> By traffic we mean visits to your website and views of your videos. Before we start, we agree with you in writing on the target for the 10 days of the launch. The videos go out on a test account we share with you (and which is yours, section 6), so you can see the results yourself, and on day 8 we show you the real numbers. After that, each report shows you how it's going.</p>
-      <p>If we don't reach the agreed target, we show you the real numbers and you decide whether to continue: if you don't, the monthly plan doesn't start. This doesn't limit your rights as a consumer under the law (section 12).</p>
-      <p>What happens once that traffic arrives, such as how many people buy from you, also depends on your product, your price, your customer service and platforms we don't control (such as Google and Meta). That's why we don't guarantee sales.</p>
+      <p><b>We show you the real numbers.</b> Each report shows what was measured (for example, video views, followers, website visits or messages) and what worked, so you can decide what to do next.</p>
+      <p>We don't promise a video will go viral or guarantee sales: that also depends on your product, your price, your customer service and platforms we don't control (such as Google and Meta). If you're not satisfied, you don't pay for the next month (section 6). This doesn't limit your rights as a consumer under the law (section 12).</p>
     </section>
 
     <section id="third-parties">
@@ -330,7 +312,7 @@
 
     <section id="ai">
       <h2>10. Content made with artificial intelligence</h2>
-      <p>Part of the content (photos, videos, texts) is created with AI tools, together with real photos and videos of your business and human review. Before it's published, you review and approve it. We don't use the image of real people without their permission, and we don't create misleading content. When a platform requires it, the content is labeled as made with AI.</p>
+      <p>Part of the content (photos, videos, texts) is created with AI tools, together with real photos and videos of your business and human review. Before it's published, a person on our team reviews it and you approve it (with the With an advisor plan, your advisor can approve it for you if you agree to that). We don't use the image of real people without their permission, and we don't create misleading content. When a platform requires it, the content is labeled as made with AI.</p>
     </section>
 
     <section id="ip">
@@ -365,7 +347,7 @@
   <span><a href="politica-de-datos.html"><span data-l="es">Política de datos</span><span data-l="en">Privacy policy (in Spanish)</span></a> · <a href="terminos.html" aria-current="page"><span data-l="es">Términos y condiciones</span><span data-l="en">Terms and conditions</span></a></span>
 </footer>
 
-<script src="assets/js/idioma.js?v=1" defer></script>
-<script src="assets/js/contacto.js?v=6" defer></script>
+<script src="idioma.js?v=1" defer></script>
+<script src="contacto.js?v=6" defer></script>
 </body>
 </html>
