@@ -2508,14 +2508,15 @@ html.is-loading { overflow: hidden; }
    ========================================================= */
 html.lite .stage, html.lite .cursor, html.lite .loader, html.lite .loader-g, html.lite .marquee { display: none; }
 html.lite body::after { display: none; }
-html.lite *, html.lite *::before, html.lite *::after { animation: none !important; }
+/* con el modo animado (html.anim, el botón junto al logo en index.html) vuelven las animaciones, el desenfoque y las entradas */
+html.lite:not(.anim) *, html.lite:not(.anim) *::before, html.lite:not(.anim) *::after { animation: none !important; }
 html.lite .ambient i, html.lite .magnetic { will-change: auto; }
-html.lite .glass, html.lite .bubble, html.lite .oi-inner, html.lite .orbit-core { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.lite:not(.anim) .glass, html.lite:not(.anim) .bubble, html.lite:not(.anim) .oi-inner, html.lite:not(.anim) .orbit-core { -webkit-backdrop-filter: none; backdrop-filter: none; }
 html.lite .nav-inner { -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); }
-html.lite .spot::after, html.lite .orbit-line::after { display: none; }
+html.lite:not(.anim) .spot::after, html.lite:not(.anim) .orbit-line::after { display: none; }
 
 /* todo visible desde el primer momento, sin entradas */
-html.lite [data-reveal], html.lite [data-hero], html.lite .hero-title .w { opacity: 1; transform: none; filter: none; transition: none; }
+html.lite:not(.anim) [data-reveal], html.lite:not(.anim) [data-hero], html.lite:not(.anim) .hero-title .w { opacity: 1; transform: none; filter: none; transition: none; }
 
 /* lo que en 3D se anima, quieto en su mejor fotograma */
 html.lite .log-row { opacity: 1; }

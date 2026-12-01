@@ -29,8 +29,8 @@
   <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="g-glass-alpha-480.webp" as="image" type="image/webp" fetchpriority="high"
         imagesrcset="g-glass-alpha-480.webp 480w, g-glass-alpha.webp?v=2 648w" imagesizes="(max-width: 860px) 160px, 30vw">
-  <link rel="stylesheet" href="styles.css?v=95">
-  <link rel="stylesheet" href="lanzamiento.css?v=28">
+  <link rel="stylesheet" href="styles.css?v=96">
+  <link rel="stylesheet" href="lanzamiento.css?v=29">
 
   <script>
     // idioma: español (precios en COP) o inglés (USD). Se aplica antes de pintar, sin destello;
@@ -56,6 +56,15 @@
       var root = document.documentElement;
       root.classList.add('js', 'lite');
       var gotia = window.gotia = window.gotia || {};
+      // modo animado: lo enciende el botón junto al logo (lanzamiento.js) y se recuerda (gotia-anim).
+      // También con ?anim=1 (o ?anim=0 para apagarlo) en el enlace. Si está encendido, no pasa a Lite sola.
+      var anim = false;
+      try {
+        var qa = new URLSearchParams(location.search).get('anim');
+        if (qa === '1' || qa === '0') localStorage.setItem('gotia-anim', qa);
+        anim = localStorage.getItem('gotia-anim') === '1';
+      } catch (e) {}
+      if (anim) { root.classList.add('anim'); gotia.chosen = true; }
       function lowEnd() {
         var n = navigator, c = n.connection || {};
         var mq = function (q) { return matchMedia(q).matches; };
@@ -73,7 +82,7 @@
         return '';
       }
       gotia.low = lowEnd();
-      if (gotia.low) root.classList.add('lowend');
+      if (gotia.low && !anim) root.classList.add('lowend');
       // los enlaces viejos con ?version=3d|lite|esencial ya no cambian nada: se limpia la dirección
       try {
         sessionStorage.removeItem('gotia-version');
@@ -136,6 +145,7 @@
   <symbol id="i-clap" viewBox="0 0 24 24"><path d="M4 10h16v8.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 10l-.6-2.6a1.5 1.5 0 0 1 1.1-1.8l12.7-3a1.5 1.5 0 0 1 1.8 1.1L19.6 6 4 10"/><path d="M8.2 5.4l2.6 3M13 4.3l2.6 3"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></symbol>
   <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-anim" viewBox="0 0 24 24"><path d="M4 20L14.5 9.5"/><path d="M12.8 7.8l3.4 3.4"/><path d="M17 2.8v3.4M15.3 4.5h3.4M20.5 8.3v2.4M19.3 9.5h2.4M8.5 3.3v2.4M7.3 4.5h2.4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
   <symbol id="i-data" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="5" width="3" height="12" rx="1"/><rect x="16" y="8.5" width="3" height="8.5" rx="1"/></symbol>
@@ -157,6 +167,8 @@
 <!-- ============ NAV ============ -->
 <header class="nav" id="nav">
   <nav class="nav-inner glass" aria-label="Principal">
+    <!-- modo animado: enciende las animaciones de la página (lanzamiento.js, [data-anim-toggle]) -->
+    <button class="anim-toggle" type="button" data-anim-toggle aria-pressed="false" aria-label="Ver la página animada" data-aria-en="See the page animated" title="Animación"><svg class="ico"><use href="#i-anim"/></svg></button>
     <a href="#top" class="brand" aria-label="Gotiastudio, inicio" data-aria-en="Gotiastudio, home">
       <img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async">
       <span class="brand-word">Gotia<span>studio</span></span>
@@ -800,6 +812,6 @@
 <script src="supabase-config.js?v=2" defer></script>
 <script src="analytics.js?v=14" defer></script>
 <script src="main.js?v=38" defer></script>
-<script src="lanzamiento.js?v=10" defer></script>
+<script src="lanzamiento.js?v=12" defer></script>
 </body>
 </html>

@@ -343,3 +343,67 @@
   }
   document.addEventListener('gotia:lang', () => place(true));
 })();
+
+/* Modo animado (index.html): el botón junto al logo ([data-anim-toggle]) enciende o apaga html.anim y lo recuerda
+   (gotia-anim). El <head> lo aplica antes de pintar si ya estaba encendido. Encendido: las secciones aparecen al bajar
+   (se les pone data-reveal y main.js/styles.css ya tienen el efecto), el título vuelve a entrar y todas las
+   animaciones de la web corren. Apagado: todo queda visible y quieto (html.lite). */
+(() => {
+  const btn = document.querySelector('[data-anim-toggle]');
+  if (!btn) return;
+  const root = document.documentElement;
+  // lo que entra al bajar: los títulos de cada sección, las tarjetas y los bloques (uno tras otro dentro de su grupo)
+  const SEL = ['.lz-head', '.caso', '.ag-card', '.step', '#app .container > *', '.lz-pack', '.lz-note-plans',
+    '.faq-copy', '.qa', '.lz-final', '#cada-agente .container > *:not(.lz-head)'];
+  let tagged = false, io = null;
+  const tag = () => {
+    if (tagged) return;
+    tagged = true;
+    SEL.forEach((sel) => document.querySelectorAll('main ' + sel).forEach((el) => {
+      if (el.hasAttribute('data-reveal') || el.closest('#top')) return;
+      el.setAttribute('data-reveal', '');
+      el.setAttribute('data-anim-tag', '');
+      const group = [...el.parentElement.children].filter((c) => c.matches(sel));
+      el.style.setProperty('--d', (Math.max(0, group.indexOf(el)) * 0.08).toFixed(2) + 's');
+    }));
+  };
+  const observe = () => {
+    const els = document.querySelectorAll('[data-anim-tag]');
+    if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return; }
+    io = io || new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    els.forEach((el) => { el.classList.remove('in'); io.observe(el); });
+  };
+  const heroIntro = () => {
+    document.body.classList.remove('is-ready');
+    void document.body.offsetHeight;
+    requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-ready')));
+  };
+  const on = () => {
+    root.classList.add('anim');
+    root.classList.remove('lowend');   // si lo pidió, se anima aunque el equipo sea lento
+    btn.setAttribute('aria-pressed', 'true');
+    tag();
+    observe();
+    heroIntro();
+  };
+  const off = () => {
+    root.classList.remove('anim');
+    btn.setAttribute('aria-pressed', 'false');
+    document.querySelectorAll('[data-anim-tag]').forEach((el) => el.classList.add('in'));
+  };
+  // si quien visita lo encendió, la web no pasa sola a Lite (main.js la activa cuando el equipo parece lento)
+  new MutationObserver(() => {
+    if (root.classList.contains('anim') && root.classList.contains('lowend')) root.classList.remove('lowend');
+  }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  if (root.classList.contains('anim')) on();
+  btn.addEventListener('click', () => {
+    (window.gotia = window.gotia || {}).chosen = true;
+    const turnOn = !root.classList.contains('anim');
+    try { localStorage.setItem('gotia-anim', turnOn ? '1' : '0'); } catch (e) {}
+    if (turnOn) on(); else off();
+  });
+})();

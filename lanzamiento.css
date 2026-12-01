@@ -537,3 +537,42 @@ html.lowend .ag-eyes::before, html.lowend .ag-eyes::after { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .ax-box, .ax-bub, .ax-bub .ag-eyes, .ax-panel, .ax-panel *, .ax-tab, .ax-tab::before { transition: none !important; }
 }
+
+/* ---------- Modo animado (html.anim): el botón junto al logo y lo que se mueve ----------
+   Sin él la web va quieta y rápida (html.lite apaga las animaciones). Con él vuelven las animaciones de toda la web
+   (los ojos que parpadean, las burbujas que flotan, los puntos que laten, el fondo que se mueve), el desenfoque del cristal,
+   la entrada del título y las secciones que aparecen al bajar (lanzamiento.js les pone data-reveal). */
+.anim-toggle {
+  flex: none; width: 38px; height: 38px; margin: 0 2px 0 -10px; border-radius: 50%; display: grid; place-items: center;
+  color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line-2); transition: color .3s, background .3s, box-shadow .3s;
+}
+.anim-toggle .ico { width: 18px; height: 18px; stroke-width: 1.7; }
+.anim-toggle:hover { color: var(--accent); background: var(--accent-soft); }
+.anim-toggle[aria-pressed="true"] {
+  color: #fff; background: linear-gradient(135deg, #4b9dff, #8b5cf6 55%, #ec4899);
+  box-shadow: 0 8px 20px -8px rgba(139, 92, 246, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.anim-toggle[aria-pressed="true"] .ico { animation: anim-wand 2.4s ease-in-out infinite; transform-origin: 30% 70%; }
+@keyframes anim-wand { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-14deg) scale(1.08); } }
+@media (max-width: 420px) { .anim-toggle { width: 36px; height: 36px; margin-left: -12px; } }
+
+/* la "G" del hero flota y su halo respira */
+html.anim .hero-g img { animation: anim-g 9s ease-in-out infinite alternate; }
+html.anim .hero-g-halo { animation: anim-halo 6s ease-in-out infinite alternate; }
+@keyframes anim-g { from { transform: translateY(0) rotate(-2.5deg); } to { transform: translateY(-16px) rotate(2.5deg); } }
+@keyframes anim-halo { from { transform: scale(.94); opacity: .75; } to { transform: scale(1.06); opacity: 1; } }
+/* las burbujas de la portada entran una tras otra */
+html.anim .hero-ag li { animation: anim-chip .7s var(--ease, ease) backwards; animation-delay: 1s; }
+html.anim .hero-ag li:nth-child(2) { animation-delay: 1.08s; }
+html.anim .hero-ag li:nth-child(3) { animation-delay: 1.16s; }
+html.anim .hero-ag li:nth-child(4) { animation-delay: 1.24s; }
+html.anim .hero-ag li:nth-child(5) { animation-delay: 1.32s; }
+html.anim .hero-ag li:nth-child(6) { animation-delay: 1.4s; }
+html.anim .hero-ag li:nth-child(7) { animation-delay: 1.48s; }
+html.anim .hero-ag li:nth-child(8) { animation-delay: 1.56s; }
+@keyframes anim-chip { from { opacity: 0; transform: translateY(12px) scale(.85); } to { opacity: 1; transform: none; } }
+/* las burbujas de los agentes flotan un poco más */
+html.anim .ag-card .ag-orb { animation-duration: 3.6s; }
+@media (prefers-reduced-motion: reduce) {
+  html.anim .hero-g img, html.anim .hero-g-halo, html.anim .hero-ag li, .anim-toggle[aria-pressed="true"] .ico { animation: none; }
+}
