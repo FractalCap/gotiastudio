@@ -30,7 +30,7 @@
   <link rel="preload" href="g-glass-alpha-480.webp" as="image" type="image/webp" fetchpriority="high"
         imagesrcset="g-glass-alpha-480.webp 480w, g-glass-alpha.webp?v=2 648w" imagesizes="(max-width: 860px) 160px, 30vw">
   <link rel="stylesheet" href="styles.css?v=95">
-  <link rel="stylesheet" href="lanzamiento.css?v=26">
+  <link rel="stylesheet" href="lanzamiento.css?v=28">
 
   <script>
     // idioma: español (precios en COP) o inglés (USD). Se aplica antes de pintar, sin destello;
@@ -107,7 +107,7 @@
     "makesOffer": [
       {"@type": "Offer", "name": "Básico", "price": "169000", "priceCurrency": "COP", "description": "Agentes de contenido, videos virales, datos y web: 8 videos y 12 publicaciones al mes y una página básica. Al mes, sin permanencia, más IVA."},
       {"@type": "Offer", "name": "Max", "price": "449000", "priceCurrency": "COP", "description": "Los 8 agentes, con tu página, posicionamiento SEO en Google, posicionamiento AEO en inteligencias artificiales, WhatsApp y videos profesionales: 20 videos y 30 publicaciones al mes. Al mes, sin permanencia, más IVA."},
-      {"@type": "Offer", "name": "Con asesor", "price": "890000", "priceCurrency": "COP", "description": "Todo lo del Max, con una persona que revisa tus números y decide las campañas contigo: 30 videos al mes. Al mes, sin permanencia, más IVA."}
+      {"@type": "Offer", "name": "Con asesor", "price": "880000", "priceCurrency": "COP", "description": "Todo lo del Max, con una persona que revisa tus números y decide las campañas contigo: 30 videos al mes. Al mes, sin permanencia, más IVA."}
     ]
   }
   </script>
@@ -116,7 +116,7 @@
 
 <!-- ============ SELECTOR DE IDIOMA: solo en la primera visita (html.lang-ask, ver el <head>) ============
      Los textos en inglés van junto a los de español (data-l="en"). Los precios en USD de los planes son fijos
-     y sin IVA: Básico US$49, Max US$129, Con asesor US$269 y 5 videos extra US$15.
+     y sin IVA: Básico US$49, Max US$129 y Con asesor US$265.
      Si cambias un precio en COP, cambia también el de USD (aquí, en paquetes.html y en terminos.html). -->
 <div class="lang-pick" role="dialog" aria-modal="true" aria-labelledby="lang-pick-t">
   <div class="lang-pick-box glass">
@@ -222,6 +222,66 @@
     </div>
   </section>
 
+  <!-- ============ 1b. RESULTADOS: solo casos reales, "en vivo" (justo debajo de la portada) ============
+       Cifras de Instagram al 30 nov. 2026 (datos del cliente): Hotel Cabaleon 1.384.000 vistas y Mantis 18.680.549.
+       En la página el número sigue subiendo poco a poco: es un ESTIMADO (y así lo dice la tarjeta), que suma el ritmo
+       de los últimos días (data-rate, vistas por día) desde la fecha de los datos (data-at), máximo 7 días; después se queda quieto.
+       Ritmos: Cabaleon 528.270 (19 nov.) → 1.384.000 (30 nov.) ≈ 77.800 por día; Mantis 17.362.668 → 18.680.549 ≈ 119.800 por día.
+       La forma de cada gráfica (data-series: vistas por día, de 0 a 100) está calcada de las estadísticas de Instagram
+       del 21 oct. al 19 nov. 2026 (assets/img/caso-*-vistas.webp, que ya no se muestran).
+       Para actualizar: cambia data-live, data-rate y data-at, los dos .caso-num, el ritmo (.caso-rate) y la fecha de .caso-live.
+       El total de arriba ([data-total]) es la suma de las dos tarjetas: lo calcula lanzamiento.js. -->
+  <section class="section lz-sec" id="resultados">
+    <div class="container">
+      <header class="lz-head">
+        <p class="eyebrow"><span data-l="es">Casos reales</span><span data-l="en">Real cases</span></p>
+        <h2 class="h2"><span data-l="es">Lo que ya <em>logramos.</em></span><span data-l="en">What we've <em>achieved.</em></span></h2>
+        <p class="lz-total" data-l="es"><strong data-total>20.064.549</strong> vistas de video en nuestros casos reales</p>
+        <p class="lz-total" data-l="en"><strong data-total>20,064,549</strong> video views across our real cases</p>
+      </header>
+
+      <div class="casos">
+        <article class="caso glass is-featured" id="caso-hotel" data-live="1384000" data-rate="77800" data-at="2026-11-30T09:00:00-05:00">
+          <div class="caso-top">
+            <span class="lz-tag"><span data-l="es">Caso de éxito</span><span data-l="en">Success story</span></span>
+            <span class="caso-livechip"><span class="pulse" aria-hidden="true"></span><span data-l="es">En vivo · estimado</span><span data-l="en">Live · estimated</span></span>
+          </div>
+          <p class="caso-kicker">Hotel Cabaleon</p>
+          <p class="caso-num" data-l="es">1.384.000</p>
+          <p class="caso-num" data-l="en">1,384,000</p>
+          <p class="caso-txt" data-l="es">vistas de video en <strong>menos de un mes</strong> desde que empezamos la cuenta.</p>
+          <p class="caso-txt" data-l="en">video views in <strong>less than a month</strong> since we started the account.</p>
+          <p class="caso-rate"><span data-l="es">▲ ~78.000 vistas por día</span><span data-l="en">▲ ~78,000 views per day</span></p>
+          <div class="caso-chart" aria-hidden="true" data-series="1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,4,8,7,4,7,7,38,100"></div>
+          <p class="caso-live"><span data-l="es">Estimado con el ritmo de los últimos días. Datos de Instagram al 30 de nov. 2026.</span><span data-l="en">Estimated from the pace of recent days. Instagram data as of Nov 30, 2026.</span></p>
+          <a class="btn btn-ig btn-block caso-ig" href="https://www.instagram.com/cabaleonhoteltena/" target="_blank" rel="noopener"><svg class="ico ico-l"><use href="#i-ig"/></svg><span data-l="es">Ver @cabaleonhoteltena</span><span data-l="en">See @cabaleonhoteltena</span></a>
+          <p class="caso-nota"><span data-l="es">Escríbeles y pregúntales por Gotia Studio.</span><span data-l="en">Message them and ask about Gotia Studio.</span></p>
+        </article>
+
+        <article class="caso glass" id="caso-mantis" data-live="18680549" data-rate="119800" data-at="2026-11-30T09:00:00-05:00">
+          <div class="caso-top">
+            <span class="lz-tag"><span data-l="es">Caso de éxito</span><span data-l="en">Success story</span></span>
+            <span class="caso-livechip"><span class="pulse" aria-hidden="true"></span><span data-l="es">En vivo · estimado</span><span data-l="en">Live · estimated</span></span>
+          </div>
+          <p class="caso-kicker">Mantis Pest Control</p>
+          <p class="caso-num" data-l="es">18.680.549</p>
+          <p class="caso-num" data-l="en">18,680,549</p>
+          <!-- +1.000 interesados: dato del cliente (20 nov. 2026) -->
+          <p class="caso-txt" data-l="es">vistas de video y <strong>+1.000 interesados</strong>.</p>
+          <p class="caso-txt" data-l="en">video views and <strong>1,000+ leads</strong>.</p>
+          <p class="caso-rate"><span data-l="es">▲ ~120.000 vistas por día</span><span data-l="en">▲ ~120,000 views per day</span></p>
+          <div class="caso-chart" aria-hidden="true" data-series="0,0,0,0,2,9,5,3,6,11,100,9,7,6,5,5,5,5,5,7,42,14,9,15,19,12,12,9,8,8"></div>
+          <p class="caso-live"><span data-l="es">Estimado con el ritmo de los últimos días. Datos de Instagram al 30 de nov. 2026.</span><span data-l="en">Estimated from the pace of recent days. Instagram data as of Nov 30, 2026.</span></p>
+          <a class="btn btn-ig btn-block caso-ig" href="https://www.instagram.com/mantis_pestcontrol/" target="_blank" rel="noopener"><svg class="ico ico-l"><use href="#i-ig"/></svg><span data-l="es">Ver @mantis_pestcontrol</span><span data-l="en">See @mantis_pestcontrol</span></a>
+        </article>
+      </div>
+
+      <div class="lz-center">
+        <a href="#" class="btn btn-primary" data-wa="Hola, quiero saber cómo lograron sus resultados en video" data-wa-en="Hi, I'd like to know how you got those video results"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Pregúntanos cómo lo hicimos</span><span data-l="en">Ask us how we did it</span></a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 2. LOS AGENTES: cada burbuja, un agente ============
        "Desde Básico" / "Desde Max" / "Con asesor": en qué plan está cada uno (los mismos de #precios y paquetes.html) -->
   <section class="section lz-sec" id="agentes">
@@ -303,11 +363,16 @@
           <span class="ag-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
           <div>
             <h3><span data-l="es">Tu asesor: una persona real</span><span data-l="en">Your advisor: a real person</span></h3>
-            <p><span data-l="es">Revisa tus números cada semana, decide las campañas contigo y aprueba cada video antes de publicarlo. Para quien prefiere no hacerlo solo.</span><span data-l="en">Reviews your numbers every week, plans your campaigns with you and approves every video before it goes out. For those who'd rather not do it alone.</span></p>
+            <p><span data-l="es">Revisa tus números cada semana, decide las campañas contigo y aprueba cada video antes de publicarlo. También te ayuda a comprender mejor la herramienta, para quien prefiere no hacerlo solo.</span><span data-l="en">Reviews your numbers every week, plans your campaigns with you and approves every video before it goes out. It also helps you understand the tool better, for those who'd rather not do it alone.</span></p>
           </div>
           <span class="ag-plan"><span data-l="es">Plan Con asesor</span><span data-l="en">With an advisor plan</span></span>
           <svg class="ico ag-wm" aria-hidden="true"><use href="#i-user"/></svg>
         </article>
+      </div>
+
+      <!-- lleva a la explicación detallada de cada agente, al final de la página (#cada-agente) -->
+      <div class="lz-center">
+        <a href="#cada-agente" class="btn btn-glass glass"><span data-l="es">Ver qué hace cada agente</span><span data-l="en">See what each agent does</span> <svg class="ico"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </section>
@@ -407,7 +472,7 @@
           <span class="lz-tag"><span data-l="es">Recomendado</span><span data-l="en">Recommended</span></span>
           <p class="lz-mode"><span data-l="es">Por tu cuenta</span><span data-l="en">On your own</span></p>
           <h3 class="lz-name">Max</h3>
-          <p class="lz-price" data-bd><s class="bd-old" data-l="es">$449.000</s><s class="bd-old" data-l="en">US$129</s><strong data-l="es">$349.000</strong><strong data-l="en">US$99</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
+          <p class="lz-price" data-bd><s class="bd-old" data-l="es">$449.000</s><s class="bd-old" data-l="en">US$129</s><strong data-l="es">$380.000</strong><strong data-l="en">US$115</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
           <p class="lz-price" data-bd-off hidden><strong data-l="es">$449.000</strong><strong data-l="en">US$129</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
           <p class="lz-for"><span data-l="es">Tu equipo completo: los 8 agentes trabajando para ti.</span><span data-l="en">Your full team: all 8 agents working for you.</span></p>
           <ul class="ag-chips" aria-label="Agentes incluidos" data-aria-en="Agents included">
@@ -430,84 +495,24 @@
         <article class="lz-pack glass">
           <p class="lz-mode"><span data-l="es">Acompañado</span><span data-l="en">With guidance</span></p>
           <h3 class="lz-name"><span data-l="es">Con asesor</span><span data-l="en">With an advisor</span></h3>
-          <p class="lz-price" data-bd><s class="bd-old" data-l="es">$890.000</s><s class="bd-old" data-l="en">US$269</s><strong data-l="es">$690.000</strong><strong data-l="en">US$199</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
-          <p class="lz-price" data-bd-off hidden><strong data-l="es">$890.000</strong><strong data-l="en">US$269</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
-          <p class="lz-for"><span data-l="es">Para quien prefiere que una persona tome las decisiones contigo.</span><span data-l="en">For those who'd rather have a person make the decisions with them.</span></p>
+          <p class="lz-price"><strong data-l="es">$880.000</strong><strong data-l="en">US$265</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
+          <p class="lz-for"><span data-l="es">Para quien prefiere una persona que decida contigo y te ayude a comprender mejor la herramienta.</span><span data-l="en">For those who'd rather have a person who decides with them and helps them understand the tool better.</span></p>
           <ul class="lz-inc">
             <li class="plus"><span data-l="es">Todo lo del Max, y además:</span><span data-l="en">Everything in Max, plus:</span></li>
             <li><span data-l="es">Un asesor que revisa tus números cada semana y decide las campañas contigo</span><span data-l="en">An advisor who reviews your numbers every week and plans your campaigns with you</span></li>
             <li><span data-l="es">Ajusta los guiones y aprueba cada video antes de publicarlo</span><span data-l="en">Fine-tunes the scripts and approves every video before it goes out</span></li>
             <li><span data-l="es">30 videos al mes</span><span data-l="en">30 videos a month</span></li>
+            <li><span data-l="es">Te ayuda a comprender mejor la herramienta y a sacarle todo el provecho</span><span data-l="en">Helps you understand the tool better and get the most out of it</span></li>
             <li><span data-l="es">1 llamada al mes</span><span data-l="en">1 call a month</span></li>
           </ul>
           <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, quiero el plan Con asesor" data-wa-en="Hi, I want the plan with an advisor (plan Con asesor)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero un asesor</span><span data-l="en">I want an advisor</span></a>
         </article>
       </div>
 
-      <p class="lz-note lz-note-plans"><span data-l="es">Sin permanencia: pagas un mes y trabajamos ese mes. ¿Necesitas más? Suma 5 videos por $49.000 + IVA. La pauta (anuncios pagados) no está incluida: si la quieres, la pagas directo a Meta o Google.</span><span data-l="en">No commitment: you pay for a month and we work that month. Need more? Add 5 videos for US$15. Ads aren't included: if you want them, you pay Meta or Google directly.</span></p>
+      <p class="lz-note lz-note-plans"><span data-l="es">Sin permanencia: pagas un mes y trabajamos ese mes. La pauta (anuncios pagados) no está incluida: si la quieres, la pagas directo a Meta o Google.</span><span data-l="en">No commitment: you pay for a month and we work that month. Ads aren't included: if you want them, you pay Meta or Google directly.</span></p>
 
       <div class="lz-center">
         <a href="paquetes.html" class="btn btn-glass glass"><span data-l="es">Ver todo sobre los planes</span><span data-l="en">See full plan details</span> <svg class="ico"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 5. RESULTADOS: solo casos reales, "en vivo" ============
-       Cifras de Instagram al 30 nov. 2026 (datos del cliente): Hotel Cabaleon 1.384.000 vistas y Mantis 18.680.549.
-       En la página el número sigue subiendo poco a poco: es un ESTIMADO (y así lo dice la tarjeta), que suma el ritmo
-       de los últimos días (data-rate, vistas por día) desde la fecha de los datos (data-at), máximo 7 días; después se queda quieto.
-       Ritmos: Cabaleon 528.270 (19 nov.) → 1.384.000 (30 nov.) ≈ 77.800 por día; Mantis 17.362.668 → 18.680.549 ≈ 119.800 por día.
-       La forma de cada gráfica (data-series: vistas por día, de 0 a 100) está calcada de las estadísticas de Instagram
-       del 21 oct. al 19 nov. 2026 (assets/img/caso-*-vistas.webp, que ya no se muestran).
-       Para actualizar: cambia data-live, data-rate y data-at, los dos .caso-num, el ritmo (.caso-rate) y la fecha de .caso-live.
-       El total de arriba ([data-total]) es la suma de las dos tarjetas: lo calcula lanzamiento.js. -->
-  <section class="section lz-sec" id="resultados">
-    <div class="container">
-      <header class="lz-head">
-        <p class="eyebrow"><span data-l="es">Casos reales</span><span data-l="en">Real cases</span></p>
-        <h2 class="h2"><span data-l="es">Lo que ya <em>logramos.</em></span><span data-l="en">What we've <em>achieved.</em></span></h2>
-        <p class="lz-total" data-l="es"><strong data-total>20.064.549</strong> vistas de video en nuestros casos reales</p>
-        <p class="lz-total" data-l="en"><strong data-total>20,064,549</strong> video views across our real cases</p>
-      </header>
-
-      <div class="casos">
-        <article class="caso glass is-featured" id="caso-hotel" data-live="1384000" data-rate="77800" data-at="2026-11-30T09:00:00-05:00">
-          <div class="caso-top">
-            <span class="lz-tag"><span data-l="es">Caso de éxito</span><span data-l="en">Success story</span></span>
-            <span class="caso-livechip"><span class="pulse" aria-hidden="true"></span><span data-l="es">En vivo · estimado</span><span data-l="en">Live · estimated</span></span>
-          </div>
-          <p class="caso-kicker">Hotel Cabaleon</p>
-          <p class="caso-num" data-l="es">1.384.000</p>
-          <p class="caso-num" data-l="en">1,384,000</p>
-          <p class="caso-txt" data-l="es">vistas de video en <strong>menos de un mes</strong> desde que empezamos la cuenta.</p>
-          <p class="caso-txt" data-l="en">video views in <strong>less than a month</strong> since we started the account.</p>
-          <p class="caso-rate"><span data-l="es">▲ ~78.000 vistas por día</span><span data-l="en">▲ ~78,000 views per day</span></p>
-          <div class="caso-chart" aria-hidden="true" data-series="1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,2,4,8,7,4,7,7,38,100"></div>
-          <p class="caso-live"><span data-l="es">Estimado con el ritmo de los últimos días. Datos de Instagram al 30 de nov. 2026.</span><span data-l="en">Estimated from the pace of recent days. Instagram data as of Nov 30, 2026.</span></p>
-          <a class="btn btn-ig btn-block caso-ig" href="https://www.instagram.com/cabaleonhoteltena/" target="_blank" rel="noopener"><svg class="ico ico-l"><use href="#i-ig"/></svg><span data-l="es">Ver @cabaleonhoteltena</span><span data-l="en">See @cabaleonhoteltena</span></a>
-          <p class="caso-nota"><span data-l="es">Escríbeles y pregúntales por Gotia Studio.</span><span data-l="en">Message them and ask about Gotia Studio.</span></p>
-        </article>
-
-        <article class="caso glass" id="caso-mantis" data-live="18680549" data-rate="119800" data-at="2026-11-30T09:00:00-05:00">
-          <div class="caso-top">
-            <span class="lz-tag"><span data-l="es">Caso de éxito</span><span data-l="en">Success story</span></span>
-            <span class="caso-livechip"><span class="pulse" aria-hidden="true"></span><span data-l="es">En vivo · estimado</span><span data-l="en">Live · estimated</span></span>
-          </div>
-          <p class="caso-kicker">Mantis Pest Control</p>
-          <p class="caso-num" data-l="es">18.680.549</p>
-          <p class="caso-num" data-l="en">18,680,549</p>
-          <!-- +1.000 interesados: dato del cliente (20 nov. 2026) -->
-          <p class="caso-txt" data-l="es">vistas de video y <strong>+1.000 interesados</strong>.</p>
-          <p class="caso-txt" data-l="en">video views and <strong>1,000+ leads</strong>.</p>
-          <p class="caso-rate"><span data-l="es">▲ ~120.000 vistas por día</span><span data-l="en">▲ ~120,000 views per day</span></p>
-          <div class="caso-chart" aria-hidden="true" data-series="0,0,0,0,2,9,5,3,6,11,100,9,7,6,5,5,5,5,5,7,42,14,9,15,19,12,12,9,8,8"></div>
-          <p class="caso-live"><span data-l="es">Estimado con el ritmo de los últimos días. Datos de Instagram al 30 de nov. 2026.</span><span data-l="en">Estimated from the pace of recent days. Instagram data as of Nov 30, 2026.</span></p>
-          <a class="btn btn-ig btn-block caso-ig" href="https://www.instagram.com/mantis_pestcontrol/" target="_blank" rel="noopener"><svg class="ico ico-l"><use href="#i-ig"/></svg><span data-l="es">Ver @mantis_pestcontrol</span><span data-l="en">See @mantis_pestcontrol</span></a>
-        </article>
-      </div>
-
-      <div class="lz-center">
-        <a href="#" class="btn btn-primary" data-wa="Hola, quiero saber cómo lograron sus resultados en video" data-wa-en="Hi, I'd like to know how you got those video results"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Pregúntanos cómo lo hicimos</span><span data-l="en">Ask us how we did it</span></a>
       </div>
     </div>
   </section>
@@ -522,12 +527,12 @@
       </div>
       <div class="faq-list">
         <details class="qa glass">
-          <summary><span data-l="es">¿Y si necesito más videos?</span><span data-l="en">What if I need more videos?</span><span class="qa-icon" aria-hidden="true"></span></summary>
-          <div class="qa-body"><span data-l="es">Puedes sumar 5 videos por $49.000 + IVA cuando quieras, sin cambiar de plan.</span><span data-l="en">You can add 5 videos for US$15 whenever you want, without changing plans.</span></div>
+          <summary><span data-l="es">¿Necesito saber de marketing o de tecnología?</span><span data-l="en">Do I need to know about marketing or technology?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">No. Tus agentes hacen el trabajo por ti. Si quieres que alguien te acompañe, el plan Con asesor también te ayuda a comprender mejor la herramienta.</span><span data-l="en">No. Your agents do the work for you. If you'd like someone by your side, the With an advisor plan also helps you understand the tool better.</span></div>
         </details>
         <details class="qa glass">
           <summary><span data-l="es">¿Qué diferencia hay entre Max y Con asesor?</span><span data-l="en">What's the difference between Max and With an advisor?</span><span class="qa-icon" aria-hidden="true"></span></summary>
-          <div class="qa-body"><span data-l="es">En Max tú decides qué pedir y apruebas cada entrega. Con asesor, una persona revisa tus números cada semana, decide las campañas contigo y aprueba los videos antes de publicarlos.</span><span data-l="en">With Max, you decide what to ask for and approve every delivery. With an advisor, a person reviews your numbers every week, plans your campaigns with you and approves the videos before they go out.</span></div>
+          <div class="qa-body"><span data-l="es">En Max tú decides qué pedir y apruebas cada entrega. Con asesor, una persona revisa tus números cada semana, decide las campañas contigo, aprueba los videos antes de publicarlos y te ayuda a comprender mejor la herramienta.</span><span data-l="en">With Max, you decide what to ask for and approve every delivery. With an advisor, a person reviews your numbers every week, plans your campaigns with you, approves the videos before they go out and helps you understand the tool better.</span></div>
         </details>
         <details class="qa glass">
           <summary><span data-l="es">¿Hay permanencia?</span><span data-l="en">Is there a minimum commitment?</span><span class="qa-icon" aria-hidden="true"></span></summary>
@@ -559,6 +564,189 @@
     </div>
   </section>
 
+  <!-- ============ 8. CADA AGENTE, A FONDO (dic. 2026): justo arriba del footer ============
+       Una pestaña por agente (y el asesor). La burbuja con ojos (.ax-bub) viaja hasta la pestaña elegida, cambia de color
+       y mira hacia donde va; al lado se abre la explicación detallada de ese agente (.ax-panel).
+       Sola, pasa al siguiente agente cada 8 s mientras la sección se ve (el anillo alrededor de la burbuja marca el tiempo);
+       se detiene con el mouse encima y deja de pasar sola en cuanto el visitante toca una pestaña. Lo mueve lanzamiento.js.
+       Para cambiar un texto: cada agente tiene su pestaña (.ax-tab) y su panel (id="ax-p-…"), en español y en inglés.
+       Los planes ("Desde Básico", "Desde Max") son los mismos de #agentes y #precios. -->
+  <section class="section lz-sec ax-sec" id="cada-agente">
+    <div class="container">
+      <header class="lz-head">
+        <p class="eyebrow"><span data-l="es">Conoce a tu equipo</span><span data-l="en">Meet your team</span></p>
+        <h2 class="h2"><span data-l="es">Lo que hace <em>cada agente.</em></span><span data-l="en">What each <em>agent does.</em></span></h2>
+        <p class="lead"><span data-l="es">Toca una burbuja y mira en detalle cómo te ayuda cada uno.</span><span data-l="en">Tap a bubble to see in detail how each one helps you.</span></p>
+      </header>
+
+      <div class="ax-box" data-ax data-ag="contenido">
+        <div class="ax-rail" role="tablist" aria-label="Los agentes" data-aria-en="The agents">
+          <span class="ax-bub" aria-hidden="true">
+            <svg class="ax-ring" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.5" pathLength="100"/></svg>
+            <span class="ag-orb"><i class="ag-eyes"></i></span>
+          </span>
+          <button type="button" class="ax-tab" role="tab" id="ax-t-contenido" aria-controls="ax-p-contenido" aria-selected="true" data-ag="contenido"><span data-l="es">Contenido</span><span data-l="en">Content</span></button>
+          <button type="button" class="ax-tab" role="tab" id="ax-t-videos" aria-controls="ax-p-videos" aria-selected="false" tabindex="-1" data-ag="videos"><span data-l="es">Videos virales</span><span data-l="en">Viral videos</span></button>
+          <button type="button" class="ax-tab" role="tab" id="ax-t-datos" aria-controls="ax-p-datos" aria-selected="false" tabindex="-1" data-ag="datos"><span data-l="es">Datos</span><span data-l="en">Data</span></button>
+          <button type="button" class="ax-tab" role="tab" id="ax-t-web" aria-controls="ax-p-web" aria-selected="false" tabindex="-1" data-ag="web">Web</button>
+          <button type="button" class="ax-tab" role="tab" id="ax-t-google" aria-controls="ax-p-google" aria-selected="false" tabindex="-1" data-ag="google"><span data-l="es">SEO Google</span><span data-l="en">Google SEO</span></button>
+          <button type="button" class="ax-tab" role="tab" id="ax-t-aeo" aria-controls="ax-p-aeo" aria-selected="false" tabindex="-1" data-ag="aeo"><span data-l="es">AEO (IA)</span><span data-l="en">AEO (AI)</span></button>
+          <button type="button" class="ax-tab" role="tab" id="ax-t-whatsapp" aria-controls="ax-p-whatsapp" aria-selected="false" tabindex="-1" data-ag="whatsapp">WhatsApp</button>
+          <button type="button" class="ax-tab" role="tab" id="ax-t-pro" aria-controls="ax-p-pro" aria-selected="false" tabindex="-1" data-ag="pro"><span data-l="es">Videos pro</span><span data-l="en">Pro videos</span><span class="ax-hot" aria-hidden="true">Hot</span></button>
+          <button type="button" class="ax-tab" role="tab" id="ax-t-asesor" aria-controls="ax-p-asesor" aria-selected="false" tabindex="-1" data-ag="asesor"><span data-l="es">Asesor</span><span data-l="en">Advisor</span></button>
+        </div>
+
+        <div class="ax-stage glass">
+          <article class="ax-panel is-on" role="tabpanel" id="ax-p-contenido" aria-labelledby="ax-t-contenido" data-ag="contenido">
+            <div class="ax-head">
+              <span class="ag-orb ax-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
+              <div><h3 class="ax-name"><span data-l="es">Agente de Contenido</span><span data-l="en">Content agent</span></h3><span class="ag-plan"><span data-l="es">Desde Básico</span><span data-l="en">From Basic</span></span></div>
+            </div>
+            <p class="ax-lead"><span data-l="es">Investiga por ti y decide qué te funciona.</span><span data-l="en">It does the research and decides what works for you.</span></p>
+            <p class="ax-txt"><span data-l="es">Se especializa en entender tu negocio. Investiga, compara y toma decisiones para encontrar lo que mejor se adapta y funciona en tu negocio, sin que tengas que investigar tú. Así no pierdes tiempo pensando qué hacer.</span><span data-l="en">It specializes in understanding your business. It researches, compares and makes decisions to find what fits and works best for your business, without you having to do the research. So you don't waste time figuring out what to do.</span></p>
+            <ul class="ax-list">
+              <li><span data-l="es">Entiende lo que vendes y a quién le vendes</span><span data-l="en">Understands what you sell and who you sell to</span></li>
+              <li><span data-l="es">Investiga qué funciona para negocios como el tuyo</span><span data-l="en">Researches what works for businesses like yours</span></li>
+              <li><span data-l="es">Decide qué publicar y te lo deja listo</span><span data-l="en">Decides what to post and gets it ready for you</span></li>
+            </ul>
+            <a href="#" class="btn btn-primary ax-cta" data-wa="Hola, quiero el agente de Contenido" data-wa-en="Hi, I want the Content agent"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero este agente</span><span data-l="en">I want this agent</span></a>
+            <svg class="ico ag-wm" aria-hidden="true"><use href="#i-idea"/></svg>
+          </article>
+
+          <article class="ax-panel" role="tabpanel" id="ax-p-videos" aria-labelledby="ax-t-videos" data-ag="videos">
+            <div class="ax-head">
+              <span class="ag-orb ax-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
+              <div><h3 class="ax-name"><span data-l="es">Agente de Videos virales</span><span data-l="en">Viral videos agent</span></h3><span class="ag-plan"><span data-l="es">Desde Básico</span><span data-l="en">From Basic</span></span></div>
+            </div>
+            <p class="ax-lead"><span data-l="es">Descubre qué te trae más tráfico.</span><span data-l="en">It finds out what brings you the most traffic.</span></p>
+            <p class="ax-txt"><span data-l="es">Se especializa en investigar las redes sociales y descubrir qué es lo que más está llevando tráfico a tu página web. Lo hace de la forma más orgánica posible, para atraer visitas y compras lo antes posible.</span><span data-l="en">It specializes in researching social media and finding out what's driving the most traffic to your website. It does it as organically as possible, to bring in visits and sales as soon as possible.</span></p>
+            <ul class="ax-list">
+              <li><span data-l="es">Investiga qué está funcionando en las redes</span><span data-l="en">Researches what's working on social media</span></li>
+              <li><span data-l="es">Detecta qué lleva más visitas a tu página</span><span data-l="en">Spots what sends the most visits to your website</span></li>
+              <li><span data-l="es">Prioriza lo orgánico, sin depender de anuncios</span><span data-l="en">Puts organic first, without relying on ads</span></li>
+            </ul>
+            <a href="#" class="btn btn-primary ax-cta" data-wa="Hola, quiero el agente de Videos virales" data-wa-en="Hi, I want the Viral videos agent"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero este agente</span><span data-l="en">I want this agent</span></a>
+            <svg class="ico ag-wm" aria-hidden="true"><use href="#i-video"/></svg>
+          </article>
+
+          <article class="ax-panel" role="tabpanel" id="ax-p-datos" aria-labelledby="ax-t-datos" data-ag="datos">
+            <div class="ax-head">
+              <span class="ag-orb ax-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
+              <div><h3 class="ax-name"><span data-l="es">Agente de Datos</span><span data-l="en">Data agent</span></h3><span class="ag-plan"><span data-l="es">Desde Básico</span><span data-l="en">From Basic</span></span></div>
+            </div>
+            <p class="ax-lead"><span data-l="es">Decisiones con números, no a ciegas.</span><span data-l="en">Decisions based on numbers, not guesses.</span></p>
+            <p class="ax-txt"><span data-l="es">Se especializa en revisar los datos que consiguen tus videos y la página web que creas con los otros agentes. Con eso te aconseja qué hacer, para que tomes decisiones basadas en datos.</span><span data-l="en">It specializes in reviewing the numbers your videos and the website you build with the other agents are getting. Then it advises you on what to do, so you make data-driven decisions.</span></p>
+            <ul class="ax-list">
+              <li><span data-l="es">Mide tus videos y tu página web</span><span data-l="en">Measures your videos and your website</span></li>
+              <li><span data-l="es">Te dice qué funcionó y qué no</span><span data-l="en">Tells you what worked and what didn't</span></li>
+              <li><span data-l="es">Te aconseja el siguiente paso</span><span data-l="en">Advises you on the next step</span></li>
+            </ul>
+            <a href="#" class="btn btn-primary ax-cta" data-wa="Hola, quiero el agente de Datos" data-wa-en="Hi, I want the Data agent"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero este agente</span><span data-l="en">I want this agent</span></a>
+            <svg class="ico ag-wm" aria-hidden="true"><use href="#i-data"/></svg>
+          </article>
+
+          <article class="ax-panel" role="tabpanel" id="ax-p-web" aria-labelledby="ax-t-web" data-ag="web">
+            <div class="ax-head">
+              <span class="ag-orb ax-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
+              <div><h3 class="ax-name"><span data-l="es">Agente Web</span><span data-l="en">Web agent</span></h3><span class="ag-plan"><span data-l="es">Desde Básico</span><span data-l="en">From Basic</span></span></div>
+            </div>
+            <p class="ax-lead"><span data-l="es">Hace tu página por ti y te enseña a manejarla.</span><span data-l="en">It builds your website for you and shows you how to run it.</span></p>
+            <p class="ax-txt"><span data-l="es">Te ayuda a crear tu página web, su diseño y sus automatizaciones, y a cambiar lo que quieras. Es un agente que hace todo por ti y te da el paso a paso para que manejes tu página a tu antojo.</span><span data-l="en">It helps you create your website, its design and its automations, and change anything you want. It's an agent that does everything for you and gives you step-by-step instructions so you can run your website your way.</span></p>
+            <ul class="ax-list">
+              <li><span data-l="es">Crea tu página y su diseño</span><span data-l="en">Creates your website and its design</span></li>
+              <li><span data-l="es">Le agrega automatizaciones</span><span data-l="en">Adds automations to it</span></li>
+              <li><span data-l="es">Te da el paso a paso para manejarla tú</span><span data-l="en">Gives you the steps to run it yourself</span></li>
+            </ul>
+            <p class="ax-note"><span data-l="es">En Básico, una página sencilla; en Max, con los cambios que pidas.</span><span data-l="en">On Basic, a simple page; on Max, plus the changes you ask for.</span></p>
+            <a href="#" class="btn btn-primary ax-cta" data-wa="Hola, quiero el agente Web" data-wa-en="Hi, I want the Web agent"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero este agente</span><span data-l="en">I want this agent</span></a>
+            <svg class="ico ag-wm" aria-hidden="true"><use href="#i-code"/></svg>
+          </article>
+
+          <article class="ax-panel" role="tabpanel" id="ax-p-google" aria-labelledby="ax-t-google" data-ag="google">
+            <div class="ax-head">
+              <span class="ag-orb ax-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
+              <div><h3 class="ax-name"><span data-l="es">Agente de SEO Google</span><span data-l="en">Google SEO agent</span></h3><span class="ag-plan"><span data-l="es">Desde Max</span><span data-l="en">From Max</span></span></div>
+            </div>
+            <p class="ax-lead"><span data-l="es">Que te encuentren en Google.</span><span data-l="en">Get found on Google.</span></p>
+            <p class="ax-txt"><span data-l="es">Te ayuda y te aconseja para mejorar tu perfil de Google, con recomendaciones constantes. Posiciona tu negocio con estrategias orgánicas y con SEO en tu propia página web, y te ayuda a arreglar lo que haga falta en ella.</span><span data-l="en">It helps and advises you to improve your Google profile, with ongoing recommendations. It ranks your business with organic strategies and SEO on your own website, and helps you fix whatever it needs.</span></p>
+            <ul class="ax-list">
+              <li><span data-l="es">Mejora tu perfil de Google</span><span data-l="en">Improves your Google profile</span></li>
+              <li><span data-l="es">Te recomienda mejoras constantemente</span><span data-l="en">Recommends improvements all the time</span></li>
+              <li><span data-l="es">Optimiza tu página web para Google</span><span data-l="en">Optimizes your website for Google</span></li>
+            </ul>
+            <a href="#" class="btn btn-primary ax-cta" data-wa="Hola, quiero el agente de SEO Google" data-wa-en="Hi, I want the Google SEO agent"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero este agente</span><span data-l="en">I want this agent</span></a>
+            <svg class="ico ag-wm" aria-hidden="true"><use href="#i-pin"/></svg>
+          </article>
+
+          <article class="ax-panel" role="tabpanel" id="ax-p-aeo" aria-labelledby="ax-t-aeo" data-ag="aeo">
+            <div class="ax-head">
+              <span class="ag-orb ax-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
+              <div><h3 class="ax-name"><span data-l="es">Agente de AEO (IA)</span><span data-l="en">AEO agent (AI)</span></h3><span class="ag-plan"><span data-l="es">Desde Max</span><span data-l="en">From Max</span></span></div>
+            </div>
+            <p class="ax-lead"><span data-l="es">Que la IA recomiende tu negocio.</span><span data-l="en">Get AI to recommend your business.</span></p>
+            <p class="ax-txt"><span data-l="es">Se enfoca en que tu negocio se posicione en las búsquedas de inteligencia artificial, como ChatGPT o Gemini. Así tienes una página web más optimizada para la forma en que hoy se busca.</span><span data-l="en">It focuses on getting your business to show up in AI searches, like ChatGPT or Gemini. That way your website is better optimized for the way people search today.</span></p>
+            <ul class="ax-list">
+              <li><span data-l="es">Prepara tu página para las búsquedas con IA</span><span data-l="en">Gets your website ready for AI search</span></li>
+              <li><span data-l="es">Ordena tu información para que la IA la entienda</span><span data-l="en">Organizes your information so AI understands it</span></li>
+              <li><span data-l="es">Busca que ChatGPT, Gemini y otras te recomienden</span><span data-l="en">Aims to get ChatGPT, Gemini and others to recommend you</span></li>
+            </ul>
+            <a href="#" class="btn btn-primary ax-cta" data-wa="Hola, quiero el agente de AEO (IA)" data-wa-en="Hi, I want the AEO (AI) agent"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero este agente</span><span data-l="en">I want this agent</span></a>
+            <svg class="ico ag-wm" aria-hidden="true"><use href="#i-ai"/></svg>
+          </article>
+
+          <article class="ax-panel" role="tabpanel" id="ax-p-whatsapp" aria-labelledby="ax-t-whatsapp" data-ag="whatsapp">
+            <div class="ax-head">
+              <span class="ag-orb ax-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
+              <div><h3 class="ax-name"><span data-l="es">Agente de WhatsApp</span><span data-l="en">WhatsApp agent</span></h3><span class="ag-plan"><span data-l="es">Desde Max</span><span data-l="en">From Max</span></span></div>
+            </div>
+            <p class="ax-lead"><span data-l="es">Conecta tu página con tu WhatsApp.</span><span data-l="en">It connects your website to your WhatsApp.</span></p>
+            <p class="ax-txt"><span data-l="es">Conecta automatizaciones directas en la página web que creas con los otros agentes. Te ayuda a agregar funciones como seguimientos y automatizaciones, según lo que necesite tu negocio.</span><span data-l="en">It plugs automations straight into the website you build with the other agents. It helps you add features like follow-ups and automations, based on what your business needs.</span></p>
+            <ul class="ax-list">
+              <li><span data-l="es">Botones y formularios en tu página</span><span data-l="en">Buttons and forms on your website</span></li>
+              <li><span data-l="es">Guarda a quien deja sus datos</span><span data-l="en">Saves whoever leaves their details</span></li>
+              <li><span data-l="es">Te ayuda a dar seguimiento a tus clientes</span><span data-l="en">Helps you follow up with your customers</span></li>
+            </ul>
+            <a href="#" class="btn btn-primary ax-cta" data-wa="Hola, quiero el agente de WhatsApp" data-wa-en="Hi, I want the WhatsApp agent"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero este agente</span><span data-l="en">I want this agent</span></a>
+            <svg class="ico ag-wm" aria-hidden="true"><use href="#i-wa"/></svg>
+          </article>
+
+          <article class="ax-panel" role="tabpanel" id="ax-p-pro" aria-labelledby="ax-t-pro" data-ag="pro">
+            <div class="ax-head">
+              <span class="ag-orb ax-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
+              <div><h3 class="ax-name"><span data-l="es">Agente de Videos pro</span><span data-l="en">Pro videos agent</span></h3><span class="ag-plan"><span data-l="es">Desde Max</span><span data-l="en">From Max</span></span></div>
+            </div>
+            <p class="ax-lead"><span data-l="es">Tú pones la idea, el agente hace el video.</span><span data-l="en">You bring the idea, the agent makes the video.</span></p>
+            <p class="ax-txt"><span data-l="es">Con este agente generas videos. Son limitados, pero si eres creativo les sacas mucho provecho. Puedes usar tu voz, la del equipo de Gotia Studio o subir directamente tus propios audios.</span><span data-l="en">With this agent you generate videos. They're limited, but if you're creative you can get a lot out of them. You can use your own voice, the Gotia Studio team's voice, or upload your own audio.</span></p>
+            <ul class="ax-list">
+              <li><span data-l="es">Genera videos a partir de tu idea</span><span data-l="en">Generates videos from your idea</span></li>
+              <li><span data-l="es">Con tu voz, la de nuestro equipo o tus audios</span><span data-l="en">With your voice, our team's or your own audio</span></li>
+              <li><span data-l="es">Voz propia incluida en el plan Con asesor</span><span data-l="en">Custom voice included in the With an advisor plan</span></li>
+            </ul>
+            <a href="#" class="btn btn-primary ax-cta" data-wa="Hola, quiero el agente de Videos pro" data-wa-en="Hi, I want the Pro videos agent"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero este agente</span><span data-l="en">I want this agent</span></a>
+            <svg class="ico ag-wm" aria-hidden="true"><use href="#i-clap"/></svg>
+          </article>
+
+          <article class="ax-panel" role="tabpanel" id="ax-p-asesor" aria-labelledby="ax-t-asesor" data-ag="asesor">
+            <div class="ax-head">
+              <span class="ag-orb ax-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
+              <div><h3 class="ax-name"><span data-l="es">Tu asesor: una persona real</span><span data-l="en">Your advisor: a real person</span></h3><span class="ag-plan"><span data-l="es">Plan Con asesor</span><span data-l="en">With an advisor plan</span></span></div>
+            </div>
+            <p class="ax-lead"><span data-l="es">Lo hacemos todo por ti.</span><span data-l="en">We do it all for you.</span></p>
+            <p class="ax-txt"><span data-l="es">Tienes una persona que te ayuda a gestionar todo: publicamos tu contenido, hacemos todo por ti y te entregamos resultados y objetivos cada mes. También te ayuda a comprender mejor la herramienta. Nos aliamos contigo para darte un servicio premium y más personalizado.</span><span data-l="en">You get a person who helps you manage everything: we post your content, do everything for you and deliver results and goals every month. It also helps you understand the tool better. We partner with you to give you a premium, more personalized service.</span></p>
+            <ul class="ax-list">
+              <li><span data-l="es">Publicamos tu contenido por ti</span><span data-l="en">We post your content for you</span></li>
+              <li><span data-l="es">Resultados y objetivos cada mes</span><span data-l="en">Results and goals every month</span></li>
+              <li><span data-l="es">Te ayuda a comprender mejor la herramienta</span><span data-l="en">Helps you understand the tool better</span></li>
+              <li><span data-l="es">Un servicio premium, hecho a tu medida</span><span data-l="en">A premium service, tailored to you</span></li>
+            </ul>
+            <a href="#" class="btn btn-primary ax-cta" data-wa="Hola, quiero el plan Con asesor" data-wa-en="Hi, I want the plan with an advisor (plan Con asesor)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero un asesor</span><span data-l="en">I want an advisor</span></a>
+            <svg class="ico ag-wm" aria-hidden="true"><use href="#i-user"/></svg>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -573,6 +761,7 @@
         <h3><span data-l="es">Inicio</span><span data-l="en">Home</span></h3>
         <ul>
           <li><a href="#agentes"><span data-l="es">Agentes</span><span data-l="en">Agents</span></a></li>
+          <li><a href="#cada-agente"><span data-l="es">Qué hace cada agente</span><span data-l="en">What each agent does</span></a></li>
           <li><a href="#como-funciona"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a></li>
           <li><a href="#resultados"><span data-l="es">Resultados</span><span data-l="en">Results</span></a></li>
           <li><a href="#faq"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a></li>
@@ -611,6 +800,6 @@
 <script src="supabase-config.js?v=2" defer></script>
 <script src="analytics.js?v=14" defer></script>
 <script src="main.js?v=38" defer></script>
-<script src="lanzamiento.js?v=8" defer></script>
+<script src="lanzamiento.js?v=10" defer></script>
 </body>
 </html>

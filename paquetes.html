@@ -28,7 +28,7 @@
   <!-- la letra Manrope va en la web (sin pedirla a Google): carga antes y sin bloquear -->
   <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=95">
-  <link rel="stylesheet" href="lanzamiento.css?v=26">
+  <link rel="stylesheet" href="lanzamiento.css?v=27">
 
   <script>
     // idioma: el mismo de index.html (español con COP o inglés con USD), aplicado antes de pintar.
@@ -83,7 +83,7 @@
 <body>
 
 <!-- ============ SELECTOR DE IDIOMA: solo en la primera visita (el mismo de index.html) ============
-     En inglés los precios van en USD, fijos y sin IVA: Básico US$49, Max US$129, Con asesor US$269 y 5 videos extra US$15.
+     En inglés los precios van en USD, fijos y sin IVA: Básico US$49, Max US$129 y Con asesor US$265.
      Si cambias un precio en COP, cambia también el de USD (aquí, en index.html y en terminos.html). -->
 <div class="lang-pick" role="dialog" aria-modal="true" aria-labelledby="lang-pick-t">
   <div class="lang-pick-box glass">
@@ -196,7 +196,7 @@
           <span class="lz-tag"><span data-l="es">Recomendado</span><span data-l="en">Recommended</span></span>
           <p class="lz-mode"><span data-l="es">Por tu cuenta</span><span data-l="en">On your own</span></p>
           <h2 class="lz-name" id="t-max">Max</h2>
-          <p class="lz-price" data-bd><s class="bd-old" data-l="es">$449.000</s><s class="bd-old" data-l="en">US$129</s><strong data-l="es">$349.000</strong><strong data-l="en">US$99</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
+          <p class="lz-price" data-bd><s class="bd-old" data-l="es">$449.000</s><s class="bd-old" data-l="en">US$129</s><strong data-l="es">$380.000</strong><strong data-l="en">US$115</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
           <p class="lz-price" data-bd-off hidden><strong data-l="es">$449.000</strong><strong data-l="en">US$129</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
           <p class="lz-for"><span data-l="es">Tu equipo completo: los 8 agentes trabajando para ti.</span><span data-l="en">Your full team: all 8 agents working for you.</span></p>
           <ul class="ag-chips" aria-label="Agentes incluidos" data-aria-en="Agents included">
@@ -219,21 +219,20 @@
         <section class="lz-pack glass spot" id="plan-asesor" aria-labelledby="t-asesor">
           <p class="lz-mode"><span data-l="es">Acompañado</span><span data-l="en">With guidance</span></p>
           <h2 class="lz-name" id="t-asesor"><span data-l="es">Con asesor</span><span data-l="en">With an advisor</span></h2>
-          <p class="lz-price" data-bd><s class="bd-old" data-l="es">$890.000</s><s class="bd-old" data-l="en">US$269</s><strong data-l="es">$690.000</strong><strong data-l="en">US$199</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
-          <p class="lz-price" data-bd-off hidden><strong data-l="es">$890.000</strong><strong data-l="en">US$269</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
-          <p class="lz-for"><span data-l="es">Para quien prefiere que una persona tome las decisiones contigo.</span><span data-l="en">For those who'd rather have a person make the decisions with them.</span></p>
+          <p class="lz-price"><strong data-l="es">$880.000</strong><strong data-l="en">US$265</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
+          <p class="lz-for"><span data-l="es">Para quien prefiere una persona que decida contigo y te ayude a comprender mejor la herramienta.</span><span data-l="en">For those who'd rather have a person who decides with them and helps them understand the tool better.</span></p>
           <ul class="lz-inc">
             <li class="plus"><span data-l="es">Todo lo del Max, y además:</span><span data-l="en">Everything in Max, plus:</span></li>
             <li><span data-l="es">Un asesor que revisa tus números cada semana y decide las campañas contigo</span><span data-l="en">An advisor who reviews your numbers every week and plans your campaigns with you</span></li>
             <li><span data-l="es">Ajusta los guiones y aprueba cada video antes de publicarlo</span><span data-l="en">Fine-tunes the scripts and approves every video before it goes out</span></li>
             <li><span data-l="es">30 videos al mes</span><span data-l="en">30 videos a month</span></li>
+            <li><span data-l="es">Te ayuda a comprender mejor la herramienta y a sacarle todo el provecho</span><span data-l="en">Helps you understand the tool better and get the most out of it</span></li>
             <li><span data-l="es">1 llamada al mes</span><span data-l="en">1 call a month</span></li>
           </ul>
           <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, quiero el plan Con asesor" data-wa-en="Hi, I want the plan with an advisor (plan Con asesor)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero un asesor</span><span data-l="en">I want an advisor</span></a>
         </section>
 
       </div>
-      <p class="lz-note lz-note-plans"><span data-l="es">¿Necesitas más videos? Suma 5 por $49.000 + IVA cuando quieras.</span><span data-l="en">Need more videos? Add 5 for US$15 whenever you want.</span></p>
     </div>
   </section>
 
@@ -263,7 +262,7 @@
       </header>
       <ul class="lz-pay" data-stagger>
         <li class="glass"><small><span data-l="es">Mes a mes</span><span data-l="en">Month to month</span></small><strong><span data-l="es">Al inicio de cada mes</span><span data-l="en">At the start of each month</span></strong><p><span data-l="es">Pagas el mes y arrancamos. Sin permanencia.</span><span data-l="en">You pay for the month and we get started. No commitment.</span></p></li>
-        <li class="glass"><small><span data-l="es">Videos extra</span><span data-l="en">Extra videos</span></small><strong><span data-l="es">5 por $49.000</span><span data-l="en">5 for US$15</span></strong><p><span data-l="es">Cuando necesites más, sin cambiar de plan.</span><span data-l="en">Whenever you need more, without changing plans.</span></p></li>
+        <li class="glass"><small><span data-l="es">Factura</span><span data-l="en">Invoice</span></small><strong><span data-l="es">En cada pago</span><span data-l="en">With every payment</span></strong><p><span data-l="es">Te enviamos la factura o el soporte que corresponda.</span><span data-l="en">We send you the invoice or receipt that applies.</span></p></li>
         <li class="glass"><small><span data-l="es">Medios de pago</span><span data-l="en">Payment methods</span></small><strong><span data-l="es">Como prefieras</span><span data-l="en">Your choice</span></strong><p><span data-l="es">Nequi, Llave Bre-B o QR, transferencia y tarjeta.</span><span data-l="en">Card or bank transfer (and Nequi or Bre-B in Colombia).</span></p></li>
       </ul>
       <p class="lz-note"><span data-l="es">Precios en pesos colombianos (COP) + IVA.</span><span data-l="en">Prices in US dollars (USD).</span></p>
@@ -329,6 +328,6 @@
 <script src="supabase-config.js?v=2" defer></script>
 <script src="analytics.js?v=14" defer></script>
 <script src="main.js?v=38" defer></script>
-<script src="lanzamiento.js?v=8" defer></script>
+<script src="lanzamiento.js?v=9" defer></script>
 </body>
 </html>

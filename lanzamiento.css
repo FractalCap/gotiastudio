@@ -398,3 +398,142 @@ html.lowend .ag-eyes::before, html.lowend .ag-eyes::after { animation: none; }
 .app-list h3 { font-size: 19px; font-weight: 600; letter-spacing: -.025em; line-height: 1.3; }
 .app-list p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--fg-2); }
 .app-list .ag-plan { margin-top: 10px; }
+
+/* ---------- Cada agente, a fondo (dic. 2026): index.html, #cada-agente, justo arriba del footer ----------
+   Las pestañas (.ax-tab) con un puntico del color de cada agente; la burbuja con ojos (.ax-bub) viaja a la pestaña
+   elegida, se aplasta al llegar, mira hacia donde va y toma el color del agente (los colores se funden gracias a @property).
+   A la derecha (debajo en el celular) el cuadro con la explicación detallada (.ax-panel). Lo mueve lanzamiento.js.
+   En el computador las pestañas van en columna; en celular y tablet, en filas centradas. */
+@property --ax-c  { syntax: "<color>"; inherits: true; initial-value: #f59e0b; }
+@property --ax-cl { syntax: "<color>"; inherits: true; initial-value: #fde68a; }
+@property --ax-ct { syntax: "<color>"; inherits: true; initial-value: rgba(245, 158, 11, .13); }
+
+.ax-box {
+  --ax-c: var(--ag); --ax-cl: var(--ag-l); --ax-ct: var(--ag-t);
+  display: grid; gap: 18px; max-width: 1080px; margin-inline: auto;
+  transition: --ax-c .7s var(--ease), --ax-cl .7s var(--ease), --ax-ct .7s var(--ease);
+}
+@media (min-width: 900px) { .ax-box { grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; } }
+
+/* las pestañas: --th alto de la pestaña · --ob tamaño de la burbuja · --in el margen de la burbuja dentro de la pestaña */
+.ax-rail {
+  --th: 42px; --ob: 32px; --in: calc((var(--th) - var(--ob)) / 2);
+  position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+}
+@media (min-width: 900px) { .ax-rail { --th: 50px; --ob: 38px; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 6px; padding-top: 6px; } }
+.ax-tab {
+  position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; height: var(--th);
+  padding: 0 16px 0 calc(var(--in) + var(--ob) + 9px); border: 0; border-radius: 999px; background: none; cursor: pointer;
+  font: inherit; font-size: 14px; font-weight: 500; letter-spacing: -.01em; white-space: nowrap; color: var(--fg-2);
+  box-shadow: inset 0 0 0 1px var(--line-2); -webkit-tap-highlight-color: transparent;
+  transition: color .3s, background .3s, box-shadow .3s;
+}
+@media (min-width: 900px) { .ax-tab { width: 100%; font-size: 15.5px; box-shadow: none; } }
+/* el puntico del color del agente: crece y desaparece bajo la burbuja cuando la pestaña está elegida */
+.ax-tab::before {
+  content: ""; position: absolute; left: calc(var(--in) + var(--ob) / 2 - 5px); top: 50%; width: 10px; height: 10px; margin-top: -5px;
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--ag-l), var(--ag) 70%);
+  transition: transform .45s var(--ease), opacity .3s;
+}
+.ax-tab:not([aria-selected="true"]):hover { color: var(--fg); background: var(--accent-soft); }
+.ax-tab:not([aria-selected="true"]):hover::before { transform: scale(1.35); }
+.ax-tab[aria-selected="true"] { color: var(--fg); box-shadow: none; }
+.ax-tab[aria-selected="true"]::before { transform: scale(2.6); opacity: 0; }
+.ax-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ax-hot {
+  display: inline-flex; align-items: center; height: 18px; padding: 0 7px; border-radius: 999px;
+  font-size: 9.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff;
+  background: linear-gradient(90deg, #d61515, #ff4d2e);
+}
+@media (min-width: 900px) { .ax-hot { margin-left: auto; } }
+
+/* la burbuja que viaja: una píldora de cristal teñida del color del agente, con el personaje a la izquierda */
+.ax-bub {
+  position: absolute; left: 0; top: 0; z-index: 0; width: 0; height: var(--th); border-radius: 999px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .92), rgba(255, 255, 255, .62));
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ax-c) 45%, transparent), 0 16px 30px -16px var(--ax-c), inset 0 1px 0 #fff;
+  transition: transform .7s cubic-bezier(.34, 1.32, .5, 1), width .7s cubic-bezier(.34, 1.32, .5, 1), height .5s var(--ease);
+  will-change: transform;
+}
+.ax-bub::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ax-ct); }
+.ax-snap .ax-bub { transition: none; }
+.ax-bub .ag-orb {
+  --ag: var(--ax-c); --ag-l: var(--ax-cl);
+  position: absolute; z-index: 1; left: var(--in); top: 50%; width: var(--ob); height: var(--ob); margin-top: calc(var(--ob) / -2);
+  animation: none; box-shadow: 0 6px 14px -6px var(--ax-c), inset 0 -3px 6px rgba(0, 0, 0, .14), inset 0 0 0 1px rgba(255, 255, 255, .4);
+}
+.ax-bub .ag-eyes { transform: translate(var(--lx, 0px), var(--ly, 0px)); transition: transform .3s var(--ease); }
+/* el anillo que marca cuándo pasa sola al siguiente agente (8 s, ver lanzamiento.js) */
+.ax-ring {
+  position: absolute; z-index: 1; left: calc(var(--in) - 3px); top: 50%; width: calc(var(--ob) + 6px); height: calc(var(--ob) + 6px);
+  margin-top: calc(var(--ob) / -2 - 3px); transform: rotate(-90deg); overflow: visible;
+}
+.ax-ring circle { fill: none; stroke: var(--ax-c); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: opacity .3s; }
+.ax-box.is-auto .ax-ring circle { opacity: .85; }   /* el avance del anillo lo anima lanzamiento.js */
+
+/* el cuadro de la explicación: el tinte del agente se funde de un color al otro */
+.ax-stage { position: relative; border-radius: var(--r-lg); overflow: hidden; padding: clamp(24px, 3.6vw, 46px); }
+.ax-stage.glass {
+  background-image:
+    radial-gradient(120% 90% at 0% 0%, var(--ax-ct), transparent 62%),
+    radial-gradient(70% 60% at 100% 100%, var(--ax-ct), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, .66), rgba(255, 255, 255, .38));
+}
+:where(html[data-theme="dark"]) .ax-stage.glass {
+  background-image:
+    radial-gradient(120% 90% at 0% 0%, var(--ax-ct), transparent 62%),
+    radial-gradient(70% 60% at 100% 100%, var(--ax-ct), transparent 70%),
+    linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .022));
+}
+:where(html[data-theme="dark"]) .ax-bub { background: linear-gradient(180deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05)); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--ax-c) 55%, transparent), 0 16px 30px -16px var(--ax-c), inset 0 1px 0 rgba(255, 255, 255, .2); }
+
+/* los paneles van uno encima del otro: el cuadro toma la altura del más largo y no salta al cambiar */
+.ax-stage { display: grid; }
+.ax-panel {
+  grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start;
+  visibility: hidden; opacity: 0; transition: opacity .25s, visibility 0s linear .25s;
+}
+.ax-panel.is-on { visibility: visible; opacity: 1; transition: opacity .3s; }
+.ax-panel > :not(.ag-wm) { position: relative; z-index: 1; }
+.ax-head { display: flex; align-items: center; gap: 16px; }
+.ax-head > div { display: grid; justify-items: start; gap: 8px; }
+.ax-orb { width: 64px; height: 64px; }
+@media (min-width: 900px) { .ax-orb { width: 72px; height: 72px; } }
+.ax-name { font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; line-height: 1.3; color: var(--ag-d); }
+:where(html[data-theme="dark"]) .ax-name { color: var(--ag-l); }
+.ax-head .ag-plan { margin-top: 0; }
+.ax-lead { margin-top: 22px; font-size: clamp(26px, 3vw, 38px); line-height: 1.08; letter-spacing: -.035em; font-weight: 500; color: var(--fg); text-wrap: balance; max-width: 20em; }
+.ax-txt { margin-top: 14px; font-size: 16px; line-height: 1.6; color: var(--fg-2); max-width: 54ch; }
+.ax-list { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 10px; align-self: stretch; }
+.ax-list li { position: relative; padding-left: 30px; font-size: 15px; line-height: 1.45; color: var(--fg); }
+.ax-list li::before {
+  content: ""; position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--ag) var(--check) center / 12px no-repeat; box-shadow: 0 6px 12px -6px var(--ag);
+}
+@media (min-width: 640px) {
+  .ax-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ax-list li { display: grid; align-content: start; gap: 10px; padding: 14px 16px; border-radius: var(--r-sm); background: rgba(255, 255, 255, .5); box-shadow: inset 0 0 0 1px var(--line); }
+  .ax-list li::before { position: static; }
+  :where(html[data-theme="dark"]) .ax-list li { background: rgba(255, 255, 255, .04); }
+}
+.ax-note { margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: var(--fg-3); }
+.ax-cta { margin-top: 24px; }
+@media (max-width: 420px) { .ax-cta { align-self: stretch; } }
+.ax-stage .ag-wm { width: 200px; height: 200px; right: -26px; bottom: -30px; }
+
+/* al abrir un agente: su burbuja salta, el texto sube en cascada y el logo de fondo entra girando.
+   Con transiciones (no @keyframes): la web va en versión Esencial (html.lite), que apaga las animaciones con @keyframes */
+.ax-panel > :not(.ag-wm) { opacity: 0; transform: translate3d(0, 14px, 0); transition: opacity .2s, transform .2s; }
+.ax-panel.is-on > :not(.ag-wm) { opacity: 1; transform: none; transition: opacity .5s var(--ease), transform .6s var(--ease); }
+.ax-panel.is-on > :nth-child(2) { transition-delay: .06s; }
+.ax-panel.is-on > :nth-child(3) { transition-delay: .12s; }
+.ax-panel.is-on > :nth-child(4) { transition-delay: .18s; }
+.ax-panel.is-on > :nth-child(5) { transition-delay: .24s; }
+.ax-panel.is-on > :nth-child(6) { transition-delay: .3s; }
+.ax-orb { animation: none; transform: scale(.3) rotate(-14deg); transition: transform .2s; }
+.ax-panel.is-on .ax-orb { transform: none; transition: transform .75s cubic-bezier(.34, 1.56, .64, 1) .05s; }
+.ax-stage .ag-wm { opacity: 0; transform: translate(24px, 24px) rotate(-12deg); transition: opacity .2s, transform .2s; }
+.ax-panel.is-on .ag-wm { opacity: .07; transform: none; transition: opacity 1s var(--ease), transform 1s var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .ax-box, .ax-bub, .ax-bub .ag-eyes, .ax-panel, .ax-panel *, .ax-tab, .ax-tab::before { transition: none !important; }
+}

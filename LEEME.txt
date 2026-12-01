@@ -1,13 +1,13 @@
-La oferta al dia con la app (WhatsApp con lista de clientes, Agente Gotia y resultados cada 12 horas) - archivos para subir a GitHub
+La web al día (1 dic. 2026): agentes de IA, Black Days hasta el 12 de dic. (Básico $129.000 y Max $380.000;
+Con asesor $880.000 fijo), casos en vivo y la sección de cada agente. Incluye también lo de la carpeta _subir-app.
 
-Sube estos 6 archivos a la RAIZ del repositorio, junto a los demas (alla no hay carpetas),
-y reemplaza los que ya estan:
+Sube estos 7 archivos a la RAÍZ del repositorio, junto a los demás (allá no hay carpetas),
+y reemplaza los que ya están:
   index.html
   paquetes.html
   terminos.html
   admin.html
   admin.js
   lanzamiento.css
-
-Si todavia no habias subido la carpeta _subir-agentes, sube tambien de alli: lanzamiento.js
+  lanzamiento.js
 (Este LEEME.txt no se sube.)

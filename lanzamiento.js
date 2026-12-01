@@ -14,7 +14,7 @@
   setTimeout(() => { shown = true; paint(); }, 600);
 })();
 
-/* Black Days de los agentes: Básico $129.000, Max $349.000 y Con asesor $690.000 (antes $169.000, $449.000 y $890.000).
+/* Black Days de los agentes: Básico $129.000 y Max $380.000 (antes $169.000 y $449.000). Con asesor ($880.000) no entra.
    Termina el 12 de dic. de 2026 a las 23:59 (hora de Colombia), 12 días después de lanzarlo (30 nov.). Al pasar la fecha, las piezas [data-bd] se esconden
    y vuelven las [data-bd-off] (los precios normales), sin tocar el HTML. La cuenta regresiva va en [data-bd-count].
    La oferta de antes (Pack Lanzamiento, 26 nov. – 6 dic.) está en lanzamiento.js.pre-agentes.bak */
@@ -212,4 +212,134 @@
     start(en.target);
   }), { threshold: 0.35 });
   cards.forEach((c) => io.observe(c));
+})();
+
+/* Cada agente, a fondo (index.html, #cada-agente, justo arriba del footer):
+   - Pestañas accesibles (role="tab"): con el mouse, con el dedo o con las flechas del teclado.
+   - La burbuja con ojos (.ax-bub) viaja hasta la pestaña elegida: se aplasta y rebota al llegar, mira hacia donde va
+     y cambia de color (el color lo funde el CSS). Se recoloca sola si cambia el tamaño de la ventana o el idioma.
+   - Mientras la sección se ve, pasa sola al siguiente agente cada 8 s (DUR; lo marca el anillo alrededor de la burbuja).
+     Se pausa con el mouse encima o con el foco dentro, y deja de pasar sola en cuanto el visitante elige un agente
+     o toca el cuadro. El anillo y el rebote van con element.animate(): la web va en versión Esencial (html.lite),
+     que apaga las animaciones con @keyframes del CSS.
+   - Con movimiento reducido o en la versión liviana (html.lowend) no pasa sola y todo cambia sin animación. */
+(() => {
+  const box = document.querySelector('[data-ax]');
+  if (!box) return;
+  const rail = box.querySelector('.ax-rail');
+  const bub = box.querySelector('.ax-bub');
+  const orb = bub && bub.querySelector('.ag-orb');
+  const ring = bub && bub.querySelector('.ax-ring circle');
+  const tabs = [...box.querySelectorAll('.ax-tab')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  if (!rail || !bub || !tabs.length || panels.some((p) => !p)) return;
+  const still = document.documentElement.classList.contains('lowend') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DUR = 8000;
+  let cur = -1, lookTimer = 0, ringAnim = null;
+  let auto = !still, inView = false, hover = false;
+
+  // la burbuja, encima de la pestaña elegida (instant: sin viajar, al cargar o al cambiar el tamaño)
+  const place = (instant) => {
+    const t = tabs[cur];
+    if (!t) return;
+    if (instant) box.classList.add('ax-snap');
+    bub.style.width = t.offsetWidth + 'px';
+    bub.style.height = t.offsetHeight + 'px';
+    bub.style.transform = `translate(${t.offsetLeft}px, ${t.offsetTop}px)`;
+    if (instant) { void bub.offsetWidth; box.classList.remove('ax-snap'); }
+  };
+
+  // pasar sola: solo mientras la sección se ve, sin el mouse encima y sin el foco dentro
+  const paintPause = () => {
+    const paused = !inView || hover || box.contains(document.activeElement);
+    box.classList.toggle('is-paused', paused);
+    if (ringAnim && ringAnim.playState !== 'finished') { if (paused) ringAnim.pause(); else ringAnim.play(); }
+  };
+  const stopAuto = () => {
+    auto = false;
+    box.classList.remove('is-auto');
+    if (ringAnim) { ringAnim.cancel(); ringAnim = null; }
+  };
+  // el anillo se llena en DUR y, al cerrarse, la burbuja viaja al siguiente agente
+  const startRing = () => {
+    if (ringAnim) { ringAnim.cancel(); ringAnim = null; }
+    if (!auto || !ring || !ring.animate) return;
+    ringAnim = ring.animate([{ strokeDashoffset: '100' }, { strokeDashoffset: '0' }], { duration: DUR, easing: 'linear', fill: 'forwards' });
+    ringAnim.onfinish = () => { if (auto) select(cur + 1, false); };
+    paintPause();
+  };
+
+  const select = (i, focus) => {
+    i = (i + tabs.length) % tabs.length;
+    if (i === cur) return;
+    const from = tabs[cur], to = tabs[i];
+    cur = i;
+    tabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[k].classList.toggle('is-on', on);
+    });
+    box.dataset.ag = to.dataset.ag;
+    if (from && !still) {
+      // mira hacia donde va y, al llegar, se aplasta y rebota como una gota
+      const dx = to.offsetLeft - from.offsetLeft, dy = to.offsetTop - from.offsetTop, len = Math.hypot(dx, dy) || 1;
+      bub.style.setProperty('--lx', (dx / len * 2.6).toFixed(2) + 'px');
+      bub.style.setProperty('--ly', (dy / len * 2.2).toFixed(2) + 'px');
+      clearTimeout(lookTimer);
+      lookTimer = setTimeout(() => { bub.style.removeProperty('--lx'); bub.style.removeProperty('--ly'); }, 750);
+      if (orb && orb.animate) {
+        orb.animate([
+          { transform: 'scale(1, 1)' },
+          { transform: 'scale(1.16, .86)', offset: 0.2 },
+          { transform: 'scale(.9, 1.1)', offset: 0.55 },
+          { transform: 'scale(1.05, .96)', offset: 0.8 },
+          { transform: 'scale(1, 1)' }
+        ], { duration: 760, easing: 'ease-out' });
+      }
+    }
+    place(!from);
+    if (focus) to.focus();
+    startRing();
+  };
+
+  if (auto) {
+    box.classList.add('is-auto');
+    paintPause();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { inView = e.isIntersecting; paintPause(); }, { threshold: 0.4 }).observe(box);
+    } else { inView = true; paintPause(); }
+    box.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; paintPause(); } });
+    box.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; paintPause(); } });
+    box.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') stopAuto(); });   // en el celular: al tocar, se queda donde está
+    box.addEventListener('focusin', paintPause);
+    box.addEventListener('focusout', () => setTimeout(paintPause, 0));
+  }
+
+  tabs.forEach((t, i) => t.addEventListener('click', () => { stopAuto(); select(i, false); }));
+  rail.addEventListener('keydown', (e) => {
+    const k = e.key;
+    let i = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown') i = cur + 1;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp') i = cur - 1;
+    else if (k === 'Home') i = 0;
+    else if (k === 'End') i = tabs.length - 1;
+    if (i === null) return;
+    e.preventDefault();
+    stopAuto();
+    select(i, true);
+  });
+
+  // empieza en la pestaña marcada en el HTML (la primera)
+  select(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')), false);
+
+  // se recoloca si cambia el tamaño de algo (ventana, letra cargada, idioma)
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => place(true));
+    ro.observe(rail);
+    tabs.forEach((t) => ro.observe(t));
+  } else {
+    addEventListener('resize', () => place(true));
+  }
+  document.addEventListener('gotia:lang', () => place(true));
 })();

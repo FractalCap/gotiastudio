@@ -31,8 +31,8 @@
   // ---------- nombres para mostrar ----------
   // las secciones de index.html y paquetes.html desde dic. 2026 (agentes de IA), en el orden de la página
   const SECTIONS = [
-    ['top', 'Portada'], ['agentes', 'Los agentes'], ['como-funciona', 'Cómo funciona'],
-    ['app', 'La app'], ['precios', 'Planes'], ['resultados', 'Resultados'], ['faq', 'Preguntas'], ['contacto', 'Contacto']
+    ['top', 'Portada'], ['resultados', 'Resultados'], ['agentes', 'Los agentes'], ['como-funciona', 'Cómo funciona'],
+    ['app', 'La app'], ['precios', 'Planes'], ['faq', 'Preguntas'], ['contacto', 'Contacto'], ['cada-agente', 'Cada agente, a fondo']
   ];
   const SLIDES = [
     ['top', 'Portada'], ['planes', 'Los 3 planes'], ['plan-basico', 'Básico'], ['plan-max', 'Max'],
@@ -68,7 +68,7 @@
     // los planes de hoy (dic. 2026): los agentes de IA, al mes. Van primero: el primero que coincide gana
     { name: 'Básico', group: 'Packs', price: 169000, ids: ['plan-basico'], re: /plan B[aá]sico/i },
     { name: 'Max', group: 'Packs', price: 449000, ids: ['plan-max'], re: /plan Max\b/i },
-    { name: 'Con asesor', group: 'Packs', price: 890000, ids: ['plan-asesor'], re: /plan Con asesor/i },
+    { name: 'Con asesor', group: 'Packs', price: 880000, ids: ['plan-asesor'], re: /plan Con asesor/i },
     // los planes del lanzamiento (nov. 2026)
     { name: 'Pack Lanzamiento', group: 'Lanzamiento', price: 890000, ids: ['plan-lanzamiento'], re: /Pack Lanzamiento/i },
     { name: 'Pack con Reservas', group: 'Lanzamiento', price: 1990000, ids: ['plan-reservas'], re: /Pack con Reservas/i },
@@ -507,7 +507,7 @@
     const HOME_DROP = { 'como-funciona': 0.04, faq: 0.05 };
     const PL_STAY = (id) => (/^plan-/.test(id) ? 16 : id === 'planes' ? 3 : 7);
     const TABS_DEMO = {};   // paquetes.html ya no tiene ejemplos animados
-    const FAQ = [['¿Y si necesito más videos?', 30], ['¿Qué diferencia hay entre Max y Con asesor?', 24], ['¿Hay permanencia?', 18], ['¿Me prometen resultados?', 16], ['¿Tengo que pagar pauta?', 12]];
+    const FAQ = [['¿Necesito saber de marketing o de tecnología?', 30], ['¿Qué diferencia hay entre Max y Con asesor?', 24], ['¿Hay permanencia?', 18], ['¿Me prometen resultados?', 16], ['¿Tengo que pagar pauta?', 12]];
     const TUTOS = [];       // el inicio ya no tiene tutoriales
     const ECO = [['Google', 30], ['Instagram', 26], ['TikTok', 14], ['Facebook', 8], ['Automatizaciones', 10], ['Panel de administrador', 6], ['Datos verificables', 4], ['Contenido con IA', 6]];
     const HOME_CONTACT = [
