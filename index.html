@@ -30,7 +30,7 @@
   <link rel="preload" href="g-glass-alpha-480.webp" as="image" type="image/webp" fetchpriority="high"
         imagesrcset="g-glass-alpha-480.webp 480w, g-glass-alpha.webp?v=2 648w" imagesizes="(max-width: 860px) 160px, 30vw">
   <link rel="stylesheet" href="styles.css?v=95">
-  <link rel="stylesheet" href="lanzamiento.css?v=25">
+  <link rel="stylesheet" href="lanzamiento.css?v=26">
 
   <script>
     // idioma: español (precios en COP) o inglés (USD). Se aplica antes de pintar, sin destello;
@@ -134,6 +134,8 @@
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 3.5l1.6 4.4L16 9.5l-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
   <symbol id="i-clap" viewBox="0 0 24 24"><path d="M4 10h16v8.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 10l-.6-2.6a1.5 1.5 0 0 1 1.1-1.8l12.7-3a1.5 1.5 0 0 1 1.8 1.1L19.6 6 4 10"/><path d="M8.2 5.4l2.6 3M13 4.3l2.6 3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V17A2.5 2.5 0 0 1 4 14.5z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
   <symbol id="i-data" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="5" width="3" height="12" rx="1"/><rect x="16" y="8.5" width="3" height="8.5" rx="1"/></symbol>
@@ -227,7 +229,7 @@
       <header class="lz-head">
         <p class="eyebrow"><span data-l="es">Tu equipo de IA</span><span data-l="en">Your AI team</span></p>
         <h2 class="h2"><span data-l="es">Cada burbuja, <em>un agente que te ayuda.</em></span><span data-l="en">Each bubble, <em>an agent that helps you.</em></span></h2>
-        <p class="lead"><span data-l="es">Le pides lo que necesitas y lo hace por ti, con la voz y el estilo de tu negocio.</span><span data-l="en">Ask for what you need and it does it for you, in your business's voice and style.</span></p>
+        <p class="lead"><span data-l="es">Cada agente se entrena con tu negocio: aprende lo que vendes, tus precios y tu forma de hablar, y responde con eso.</span><span data-l="en">Each agent is trained on your business: it learns what you sell, your prices and how you speak, and answers with that.</span></p>
       </header>
 
       <div class="ag-grid">
@@ -282,8 +284,8 @@
         <article class="ag-card glass" data-ag="whatsapp">
           <span class="ag-orb" aria-hidden="true"><i class="ag-eyes"></i></span>
           <h3>WhatsApp</h3>
-          <p><span data-l="es">Respuestas automáticas para que ningún cliente se quede sin respuesta.</span><span data-l="en">Automatic replies so no customer is left waiting.</span></p>
-          <p class="ag-ask"><span data-l="es">“Responde las preguntas de siempre”</span><span data-l="en">“Answer the usual questions”</span></p>
+          <p><span data-l="es">Pone botones y formularios en la página que te hacemos, guarda a quien deja sus datos y te ayuda a darle seguimiento por WhatsApp.</span><span data-l="en">Adds buttons and forms to the website we build for you, saves whoever leaves their details and helps you follow up on WhatsApp.</span></p>
+          <p class="ag-ask"><span data-l="es">“Haz seguimiento a mis clientes”</span><span data-l="en">“Follow up with my customers”</span></p>
           <span class="ag-plan"><span data-l="es">Desde Max</span><span data-l="en">From Max</span></span>
           <svg class="ico ag-wm" aria-hidden="true"><use href="#i-wa"/></svg>
         </article>
@@ -312,7 +314,7 @@
 
   <!-- ============ 3. CÓMO FUNCIONA: 3 pasos ============
        los círculos se encienden uno tras otro mientras se ven (main.js, #steps).
-       Los pedidos llegan por WhatsApp; cuando el panel de clientes tenga las burbujas, cambia "muy pronto" -->
+       Los pedidos llegan por WhatsApp; cuando la app esté lista, quita "muy pronto" aquí, en #app y en los planes (.lz-soon) -->
   <section class="section lz-sec" id="como-funciona">
     <div class="container">
       <header class="lz-head">
@@ -331,15 +333,36 @@
           <span class="step-dot"><svg class="ico"><use href="#i-idea"/></svg></span>
           <small>02</small>
           <h3><span data-l="es">Pides lo que necesitas</span><span data-l="en">You ask for what you need</span></h3>
-          <p><span data-l="es">Un video, ideas, un reporte o un cambio en tu página. Pides por WhatsApp y, muy pronto, también desde tu panel.</span><span data-l="en">A video, ideas, a report or a change to your website. You ask on WhatsApp and, very soon, from your dashboard too.</span></p>
+          <p><span data-l="es">Un video, ideas, un reporte o un cambio en tu página. Pides por WhatsApp y, muy pronto, también desde tu app.</span><span data-l="en">A video, ideas, a report or a change to your website. You ask on WhatsApp and, very soon, from your app too.</span></p>
         </article>
         <article class="step">
           <span class="step-dot"><svg class="ico"><use href="#i-check"/></svg></span>
           <small>03</small>
           <h3><span data-l="es">Lo apruebas con un toque</span><span data-l="en">You approve it with one tap</span></h3>
-          <p><span data-l="es">Tu agente lo hace y tú decides si se publica.</span><span data-l="en">Your agent does it and you decide whether it goes live.</span></p>
+          <p><span data-l="es">Tu agente lo hace, tú decides si se publica y te decimos en pasos cortos qué hacer después.</span><span data-l="en">Your agent does it, you decide whether it goes live, and we tell you in short steps what to do next.</span></p>
         </article>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ 3b. LA APP ============
+       Aún no está abierta para clientes: por eso dice "Muy pronto" (.lz-soon). Así se verá: carpeta demo-agentes/.
+       Cuando esté lista, quita los .lz-soon de aquí, de #precios y de paquetes.html, y ajusta el punto 3 de terminos.html. -->
+  <section class="section lz-sec" id="app">
+    <div class="container">
+      <header class="lz-head">
+        <p class="eyebrow"><span data-l="es">Tu app</span><span data-l="en">Your app</span> <span class="lz-soon"><span data-l="es">Muy pronto</span><span data-l="en">Coming soon</span></span></p>
+        <h2 class="h2"><span data-l="es">Todo, <em>en un solo lugar.</em></span><span data-l="en">Everything <em>in one place.</em></span></h2>
+        <p class="lead"><span data-l="es">Mientras llega, pides por WhatsApp y tu equipo trabaja igual.</span><span data-l="en">Until it arrives, you ask on WhatsApp and your team works just the same.</span></p>
+      </header>
+      <ul class="app-list">
+        <li><span class="icon-bubble"><svg class="ico"><use href="#i-chat"/></svg></span><div><h3><span data-l="es">Un solo chat</span><span data-l="en">One single chat</span></h3><p><span data-l="es">Eliges el agente, o Gotia elige por ti.</span><span data-l="en">You pick the agent, or Gotia picks for you.</span></p></div></li>
+        <li><span class="icon-bubble"><svg class="ico"><use href="#i-cal"/></svg></span><div><h3><span data-l="es">Tu calendario</span><span data-l="en">Your calendar</span></h3><p><span data-l="es">Apruebas con un toque y ves qué sale cada día.</span><span data-l="en">Approve with one tap and see what goes out each day.</span></p></div></li>
+        <li><span class="icon-bubble"><svg class="ico"><use href="#i-check"/></svg></span><div><h3><span data-l="es">Qué hacer después</span><span data-l="en">What to do next</span></h3><p><span data-l="es">Al terminar cada tarea, una guía de 3 pasos.</span><span data-l="en">After every task, a 3-step guide.</span></p></div></li>
+        <li><span class="icon-bubble"><svg class="ico"><use href="#i-data"/></svg></span><div><h3><span data-l="es">Tus resultados</span><span data-l="en">Your results</span></h3><p><span data-l="es">Lo que has logrado con Gotia, actualizado cada 12 horas.</span><span data-l="en">What you've achieved with Gotia, updated every 12 hours.</span></p></div></li>
+        <li><span class="icon-bubble"><svg class="ico"><use href="#i-user"/></svg></span><div><h3><span data-l="es">Tus clientes</span><span data-l="en">Your customers</span></h3><p><span data-l="es">Quien deja sus datos en tu página queda guardado, listo para darle seguimiento.</span><span data-l="en">Whoever leaves their details on your website is saved, ready for follow-up.</span></p><span class="ag-plan"><span data-l="es">Desde Max</span><span data-l="en">From Max</span></span></div></li>
+        <li><span class="icon-bubble"><svg class="ico"><use href="#i-ai"/></svg></span><div><h3><span data-l="es">Agente Gotia</span><span data-l="en">Gotia Agent</span></h3><p><span data-l="es">Conoce tu negocio y te dice qué hacer y en qué orden.</span><span data-l="en">It knows your business and tells you what to do and in what order.</span></p><span class="ag-plan"><span data-l="es">Desde Max</span><span data-l="en">From Max</span></span></div></li>
+      </ul>
     </div>
   </section>
 
@@ -374,6 +397,7 @@
             <li><span data-l="es">12 publicaciones al mes: ideas, textos y diseños</span><span data-l="en">12 posts a month: ideas, captions and designs</span></li>
             <li><span data-l="es">Tu página web básica: una sección, con dominio y conectada a tu WhatsApp</span><span data-l="en">Your basic website: one section, with its own domain and connected to your WhatsApp</span></li>
             <li><span data-l="es">Reporte de tus datos cada mes</span><span data-l="en">A report on your data every month</span></li>
+            <li><span data-l="es">La app de Gotia: chat, calendario y resultados cada 12 horas</span><span data-l="en">The Gotia app: chat, calendar and results every 12 hours</span> <span class="lz-soon"><span data-l="es">Muy pronto</span><span data-l="en">Coming soon</span></span></li>
             <li><span data-l="es">Entrega el mismo día</span><span data-l="en">Same-day delivery</span></li>
           </ul>
           <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, quiero el plan Básico de agentes" data-wa-en="Hi, I want the Basic agents plan (plan Básico)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero el Básico</span><span data-l="en">I want Basic</span></a>
@@ -396,7 +420,8 @@
             <li><span data-l="es">Tu página con dominio y los cambios que pidas</span><span data-l="en">Your website with its own domain, plus the changes you ask for</span></li>
             <li><span data-l="es">Posicionamiento SEO en Google: tu página optimizada, Google Maps y respuestas a tus reseñas</span><span data-l="en">Google SEO: your website optimized, Google Maps and replies to your reviews</span></li>
             <li><span data-l="es">Posicionamiento AEO: tu negocio listo para que ChatGPT, Gemini y otras IA lo encuentren y lo recomienden</span><span data-l="en">AEO: your business ready for ChatGPT, Gemini and other AI tools to find and recommend it</span></li>
-            <li><span data-l="es">Respuestas automáticas en WhatsApp</span><span data-l="en">Automatic replies on WhatsApp</span></li>
+            <li><span data-l="es">WhatsApp en tu página: botones y formularios, tu lista de clientes y seguimiento</span><span data-l="en">WhatsApp on your website: buttons and forms, your customer list and follow-up</span></li>
+            <li><span data-l="es">La app de Gotia, con Agente Gotia: te dice qué paso sigue</span><span data-l="en">The Gotia app, with Gotia Agent: it tells you the next step</span> <span class="lz-soon"><span data-l="es">Muy pronto</span><span data-l="en">Coming soon</span></span></li>
             <li><span data-l="es">Reporte semanal y entrega el mismo día</span><span data-l="en">Weekly report and same-day delivery</span></li>
           </ul>
           <a href="#" class="btn btn-primary btn-block" data-wa="Hola, quiero el plan Max de agentes" data-wa-en="Hi, I want the Max agents plan (plan Max)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero el Max</span><span data-l="en">I want Max</span></a>

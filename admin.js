@@ -29,14 +29,14 @@
   try { full = localStorage.getItem('gotia-adm-full') === '1'; } catch (e) {}
 
   // ---------- nombres para mostrar ----------
-  // las secciones de index.html y paquetes.html desde nov. 2026 (lanzamiento), en el orden de la página
+  // las secciones de index.html y paquetes.html desde dic. 2026 (agentes de IA), en el orden de la página
   const SECTIONS = [
-    ['top', 'Portada'], ['resultados', 'Resultados'], ['como-funciona', 'Cómo funciona'],
-    ['precios', 'Precio'], ['faq', 'Preguntas'], ['contacto', 'Contacto']
+    ['top', 'Portada'], ['agentes', 'Los agentes'], ['como-funciona', 'Cómo funciona'],
+    ['app', 'La app'], ['precios', 'Planes'], ['resultados', 'Resultados'], ['faq', 'Preguntas'], ['contacto', 'Contacto']
   ];
   const SLIDES = [
-    ['top', 'Portada'], ['planes', 'Los 4 planes'], ['plan-lanzamiento', 'Pack Lanzamiento'], ['plan-reservas', 'Pack con Reservas'],
-    ['plan-ya-tengo', 'Ya tengo página'], ['plan-aceleradora', 'Aceleradora'], ['reglas', 'Las reglas'], ['como-se-paga', 'Cómo se paga'],
+    ['top', 'Portada'], ['planes', 'Los 3 planes'], ['plan-basico', 'Básico'], ['plan-max', 'Max'],
+    ['plan-asesor', 'Con asesor'], ['reglas', 'Las reglas'], ['como-se-paga', 'Cómo se paga'],
     ['contacto', 'Escríbenos']
   ];
   // las de antes (hasta nov. 2026): solo para nombrar las visitas viejas
@@ -46,6 +46,8 @@
     ['packs', 'Paquetes'], ['equipo', 'Equipo']
   ];
   const OLD_SLIDES = [
+    // los 4 planes del lanzamiento (nov. 2026), quitados el 30 nov. 2026
+    ['plan-lanzamiento', 'Pack Lanzamiento'], ['plan-reservas', 'Pack con Reservas'], ['plan-ya-tengo', 'Ya tengo página'], ['plan-aceleradora', 'Aceleradora'],
     ['plan-anual', 'Año completo'],   // quitado el 24 nov. 2026
     ['top', 'Portada'], ['auto-inicio', 'Automatizar · 2 pasos'], ['casos', 'Casos de éxito'], ['paso-1', 'Paso 1 · Tu paquete'],
     ['ejemplo-presencia', 'Presencia · recorrido'], ['plan-presencia', 'Presencia · qué incluye'],
@@ -63,13 +65,18 @@
   const GUIDE_RE = /^([hp]):Guía en audio · (.+)$/;
   // price: el precio de paquetes.html, para sugerir el valor de cada venta
   const OFFERS = [
-    { name: 'Pack Lanzamiento', group: 'Packs', price: 890000, ids: ['plan-lanzamiento'], re: /Pack Lanzamiento/i },
-    { name: 'Pack con Reservas', group: 'Packs', price: 1990000, ids: ['plan-reservas'], re: /Pack con Reservas/i },
-    { name: 'Ya tengo página', group: 'Packs', price: 300000, ids: ['plan-ya-tengo'], re: /ya tengo p[aá]gina|otro proveedor y quiero arrancar/i },
-    { name: 'Aceleradora', group: 'Packs', price: 3500000, ids: ['plan-aceleradora'], re: /Aceleradora/i },
+    // los planes de hoy (dic. 2026): los agentes de IA, al mes. Van primero: el primero que coincide gana
+    { name: 'Básico', group: 'Packs', price: 169000, ids: ['plan-basico'], re: /plan B[aá]sico/i },
+    { name: 'Max', group: 'Packs', price: 449000, ids: ['plan-max'], re: /plan Max\b/i },
+    { name: 'Con asesor', group: 'Packs', price: 890000, ids: ['plan-asesor'], re: /plan Con asesor/i },
+    // los planes del lanzamiento (nov. 2026)
+    { name: 'Pack Lanzamiento', group: 'Lanzamiento', price: 890000, ids: ['plan-lanzamiento'], re: /Pack Lanzamiento/i },
+    { name: 'Pack con Reservas', group: 'Lanzamiento', price: 1990000, ids: ['plan-reservas'], re: /Pack con Reservas/i },
+    { name: 'Ya tengo página', group: 'Lanzamiento', price: 300000, ids: ['plan-ya-tengo'], re: /ya tengo p[aá]gina|otro proveedor y quiero arrancar/i },
+    { name: 'Aceleradora', group: 'Lanzamiento', price: 3500000, ids: ['plan-aceleradora'], re: /Aceleradora/i },
     // Año completo (nov. 2026): el Pack Lanzamiento + 12 meses en un pago. Tiene 3 precios según la mensualidad
     // ($9.290.000, $11.090.000 o $15.290.000): aquí va el menor; en cada contacto se puede cambiar el valor
-    { name: 'Año completo', group: 'Packs', price: 9290000, ids: ['plan-anual'], re: /A[ñn]o completo/i },
+    { name: 'Año completo', group: 'Lanzamiento', price: 9290000, ids: ['plan-anual'], re: /A[ñn]o completo/i },
     // el catálogo de antes (hasta nov. 2026)
     { name: 'Presencia', group: 'Paquetes', price: 1390000, ids: ['ejemplo-presencia', 'plan-presencia'], re: /\bpaquete Presencia\b/i },
     { name: 'Automático', group: 'Paquetes', price: 1790000, ids: ['ejemplo-automatico', 'plan-automatico'], re: /\bpaquete Autom[aá]tico\b/i },
@@ -90,8 +97,8 @@
     { name: 'Panel de administrador', group: 'Servicios de la web principal', price: 0, ids: [], re: /panel de administrador/i },
     { name: 'Datos verificables', group: 'Servicios de la web principal', price: 0, ids: [], re: /datos verificables/i }
   ];
-  // "ven un plan": los 4 de hoy y los paquetes de página de antes
-  const WEB_PLANS = ['Pack Lanzamiento', 'Pack con Reservas', 'Ya tengo página', 'Aceleradora', 'Año completo', 'Presencia', 'Automático', 'Negocio', 'Emprende']
+  // "ven un plan": los 3 de hoy y los de antes
+  const WEB_PLANS = ['Básico', 'Max', 'Con asesor', 'Pack Lanzamiento', 'Pack con Reservas', 'Ya tengo página', 'Aceleradora', 'Año completo', 'Presencia', 'Automático', 'Negocio', 'Emprende']
     .map((name) => OFFERS.findIndex((o) => o.name === name));
   const NAMES = new Map([...[...OLD_SECTIONS, ...SECTIONS].map(([id, t]) => ['h:' + id, t]), ...[...OLD_SLIDES, ...SLIDES].map(([id, t]) => ['p:' + id, t])]);
   const CONTACT = /^(WhatsApp|Instagram|Correo|Formulario|Llamada)/;
@@ -496,21 +503,24 @@
     const DEV = [[{ device: 'móvil', q: 0.9, load: [1500, 4400] }, 63], [{ device: 'computador', q: 1.15, load: [700, 2100] }, 31], [{ device: 'tablet', q: 1, load: [1100, 3000] }, 6]];
     const TZ = [['America/Bogota', 86], ['America/Mexico_City', 4], ['America/New_York', 3], ['America/Lima', 2], ['Europe/Madrid', 2], ['America/Panama', 1.5], ['America/Santiago', 1.5]];
     const LANG = [['es-CO', 72], ['es-419', 12], ['es', 8], ['en-US', 5], ['es-MX', 3]];
-    const HOME_STAY = { top: 6, resultados: 10, 'como-funciona': 12, precios: 20, faq: 12, contacto: 8 };
+    const HOME_STAY = { top: 6, agentes: 14, 'como-funciona': 10, app: 8, precios: 20, resultados: 10, faq: 12, contacto: 8 };
     const HOME_DROP = { 'como-funciona': 0.04, faq: 0.05 };
     const PL_STAY = (id) => (/^plan-/.test(id) ? 16 : id === 'planes' ? 3 : 7);
     const TABS_DEMO = {};   // paquetes.html ya no tiene ejemplos animados
-    const FAQ = [['¿Cuánto debo invertir en pauta?', 30], ['¿Y si ya tengo página?', 22], ['¿Qué pasa si no sigo después de los 14 días?', 20], ['¿Prometen que me vuelvo viral?', 16], ['¿Usan inteligencia artificial?', 12]];
+    const FAQ = [['¿Y si necesito más videos?', 30], ['¿Qué diferencia hay entre Max y Con asesor?', 24], ['¿Hay permanencia?', 18], ['¿Me prometen resultados?', 16], ['¿Tengo que pagar pauta?', 12]];
     const TUTOS = [];       // el inicio ya no tiene tutoriales
     const ECO = [['Google', 30], ['Instagram', 26], ['TikTok', 14], ['Facebook', 8], ['Automatizaciones', 10], ['Panel de administrador', 6], ['Datos verificables', 4], ['Contenido con IA', 6]];
     const HOME_CONTACT = [
-      ['WhatsApp · Hola, quiero el Pack Lanzamiento', 40], ['WhatsApp · Hola, quiero saber cómo lograron sus resultados en video', 14],
-      ['WhatsApp · Hola, quiero lanzar mi negocio', 10], ['WhatsApp · Hola, tengo una pregunta sobre el Pack Lanzamiento', 8],
-      ['WhatsApp · Hola, vi la web y tengo una pregunta', 8], ['WhatsApp · Hola, mi página la hizo otro proveedor y quiero arrancar', 5],
-      ['WhatsApp · Hola, quiero el Año completo', 6],
+      ['WhatsApp · Hola, quiero mi equipo de agentes de IA', 40], ['WhatsApp · Hola, quiero el plan Max de agentes', 16],
+      ['WhatsApp · Hola, quiero el plan Básico de agentes', 12], ['WhatsApp · Hola, quiero saber cómo lograron sus resultados en video', 10],
+      ['WhatsApp · Hola, tengo una pregunta sobre los agentes de IA', 8], ['WhatsApp · Hola, vi la web y tengo una pregunta', 8],
+      ['WhatsApp · Hola, quiero el plan Con asesor', 6],
       ['Instagram', 10], ['Correo', 2]
     ];
     const PL_WA = {
+      'Básico': 'Hola, quiero el plan Básico de agentes',
+      'Max': 'Hola, quiero el plan Max de agentes',
+      'Con asesor': 'Hola, quiero el plan Con asesor',
       'Pack Lanzamiento': 'Hola, quiero el Pack Lanzamiento',
       'Pack con Reservas': 'Hola, quiero el Pack con Reservas',
       'Ya tengo página': 'Hola, ya tengo página con Gotiastudio y quiero arrancar',
@@ -532,7 +542,7 @@
       'Automatizar otra página': 'Mi página la hizo otro proveedor y quiero automatizarla',
       'Proyecto a medida': 'Quiero una cotización de un proyecto a medida (web, redes y Google Ads)'
     };
-    const PL_INTENT = { 'Pack Lanzamiento': 2.2, 'Pack con Reservas': 1.1, 'Ya tengo página': 0.6, 'Aceleradora': 0.4, 'Año completo': 0.5, 'Presencia': 1.3, 'Automático': 1.9, 'Negocio': 1.1, 'Emprende': 1.2, 'Cuidado': 0.7, 'Cuidado Automático': 0.6, 'Cuidado Negocio': 0.5, 'Visible': 0.6, 'Redes': 0.7, 'Crecimiento': 0.4, 'Mide': 0.5, 'Une': 0.6, 'Decide': 0.3, 'Automatizar otra página': 0.5, 'Proyecto a medida': 0.15 };
+    const PL_INTENT = { 'Básico': 1.6, 'Max': 2.2, 'Con asesor': 0.8, 'Pack Lanzamiento': 2.2, 'Pack con Reservas': 1.1, 'Ya tengo página': 0.6, 'Aceleradora': 0.4, 'Año completo': 0.5, 'Presencia': 1.3, 'Automático': 1.9, 'Negocio': 1.1, 'Emprende': 1.2, 'Cuidado': 0.7, 'Cuidado Automático': 0.6, 'Cuidado Negocio': 0.5, 'Visible': 0.6, 'Redes': 0.7, 'Crecimiento': 0.4, 'Mide': 0.5, 'Une': 0.6, 'Decide': 0.3, 'Automatizar otra página': 0.5, 'Proyecto a medida': 0.15 };
 
     const out = [], visitors = [], visits = new Map(), now = Date.now(), today = startOf(new Date());
     const make = (t, opts) => {
@@ -994,8 +1004,8 @@
     const has = (id) => (s) => s.sec.has('p:' + id);
     return [
       ['Abren los precios', P.length],
-      ['Ven el Pack Lanzamiento', P.filter(has('plan-lanzamiento')).length],
-      ['Ven los 4 planes', P.filter((s) => ['plan-lanzamiento', 'plan-reservas', 'plan-ya-tengo', 'plan-aceleradora'].every((id) => s.sec.has('p:' + id))).length],
+      ['Ven el Max', P.filter(has('plan-max')).length],
+      ['Ven los 3 planes', P.filter((s) => ['plan-basico', 'plan-max', 'plan-asesor'].every((id) => s.sec.has('p:' + id))).length],
       ['Ven las reglas', P.filter(has('reglas')).length],
       ['Ven cómo se paga', P.filter(has('como-se-paga')).length],
       ['Llegan al final', P.filter(has('contacto')).length],

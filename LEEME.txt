@@ -1,9 +1,13 @@
-Black Days (Pack Lanzamiento a $590.000 hasta el 6 dic. 2026): archivos para subir a GitHub
+La oferta al dia con la app (WhatsApp con lista de clientes, Agente Gotia y resultados cada 12 horas) - archivos para subir a GitHub
 
-Sube estos 4 archivos a la RAÍZ del repositorio, junto a los demás (allá no hay carpetas),
-y reemplaza los que ya están:
+Sube estos 6 archivos a la RAIZ del repositorio, junto a los demas (alla no hay carpetas),
+y reemplaza los que ya estan:
   index.html
   paquetes.html
+  terminos.html
+  admin.html
+  admin.js
   lanzamiento.css
-  lanzamiento.js
+
+Si todavia no habias subido la carpeta _subir-agentes, sube tambien de alli: lanzamiento.js
 (Este LEEME.txt no se sube.)

@@ -385,3 +385,16 @@ html.lowend .ag-eyes::before, html.lowend .ag-eyes::after { animation: none; }
   pointer-events: none; z-index: 2;
 }
 .ag-card:nth-child(9) { --blink: -3.3s; }
+
+/* ---------- La app (dic. 2026): 6 cosas en un solo lugar, y la etiqueta "Muy pronto" ---------- */
+.lz-soon {
+  display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; vertical-align: 1px; white-space: nowrap;
+  font-size: 12px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--accent); background: var(--accent-soft);
+}
+.app-list { list-style: none; margin: 0 auto; padding: 0; max-width: 1080px; display: grid; grid-template-columns: 1fr; gap: 26px; }
+@media (min-width: 640px) { .app-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 28px; } }
+@media (min-width: 980px) { .app-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; } }
+.app-list li { display: flex; gap: 16px; align-items: flex-start; }
+.app-list h3 { font-size: 19px; font-weight: 600; letter-spacing: -.025em; line-height: 1.3; }
+.app-list p { margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--fg-2); }
+.app-list .ag-plan { margin-top: 10px; }
