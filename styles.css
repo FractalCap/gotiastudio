@@ -2585,7 +2585,7 @@ html.lowend .svc-card, html.lowend .svc.is-pinned .svc-card { transform: none; o
    animaciones lentas; solo quita los desplazamientos de entrada y frena el resto. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js [data-reveal], .js [data-hero], .js .hero-title .w { transform: none; }
+  html.js:not(.anim) [data-reveal], html.js:not(.anim) [data-hero], html.js:not(.anim) .hero-title .w { transform: none; }
   .marquee-track { animation-duration: 96s; }
   .bubble { animation-duration: calc(var(--dur, 12s) * 1.5); }
   .pack-orb { animation-duration: 11s; }

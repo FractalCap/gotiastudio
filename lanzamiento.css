@@ -267,7 +267,7 @@
 .ag-card:nth-child(6) .ag-orb { animation-delay: -3s; }
 @keyframes ag-bob { to { transform: translateY(-6px); } }
 html.lowend .ag-orb { animation: none; }
-@media (prefers-reduced-motion: reduce) { .ag-orb { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.anim) .ag-orb { animation: none; } }
 
 /* ---------- Los personajes: solo ojos, de burbuja ----------
    <span class="ag-orb"><i class="ag-eyes"></i></span>
@@ -302,7 +302,7 @@ html.lowend .ag-orb { animation: none; }
 .ag-card:nth-child(7), .hero-ag li:nth-child(7) { --blink: -5.1s; }
 .ag-card:nth-child(8) { --blink: -1.2s; }
 html.lowend .ag-eyes::before, html.lowend .ag-eyes::after { animation: none; }
-@media (prefers-reduced-motion: reduce) { .ag-eyes::before, .ag-eyes::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.anim) .ag-eyes::before, html:not(.anim) .ag-eyes::after { animation: none; } }
 
 /* ---------- Casos reales (dic. 2026): el número que sube, la gráfica y el botón de Instagram ----------
    lanzamiento.js arma la gráfica (.caso-chart, con data-series) y hace subir el número (.caso-num) al verse. */
@@ -326,7 +326,7 @@ html.lowend .ag-eyes::before, html.lowend .ag-eyes::after { animation: none; }
 }
 .btn-ig:hover { filter: brightness(1.06) saturate(1.05); box-shadow: 0 18px 44px -12px rgba(204, 35, 102, .8), inset 0 1px 0 rgba(255, 255, 255, .4); }
 .caso .caso-ig { margin-top: 6px; }
-@media (prefers-reduced-motion: reduce) { .caso-chart .c-ring, .caso-live .pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.anim) .caso-chart .c-ring, html:not(.anim) .caso-live .pulse { animation: none; } }
 
 /* ---------- Black Days de los agentes (hasta el 12 dic. 2026; la fecha está en lanzamiento.js) ---------- */
 [data-bd][hidden], [data-bd-off][hidden] { display: none !important; }
@@ -358,7 +358,7 @@ html.lowend .ag-eyes::before, html.lowend .ag-eyes::after { animation: none; }
 .od-s { display: block; transition: transform 1.1s cubic-bezier(.22, .9, .25, 1); will-change: transform; }
 .od-s > span { display: block; height: 1em; line-height: 1em; }
 .od-still .od-s { transition: none !important; }
-@media (prefers-reduced-motion: reduce) { .od-s { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.anim) .od-s { transition: none; } }
 .caso .caso-num { line-height: 1; }
 .caso-top { justify-self: stretch; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .caso-livechip {
@@ -373,7 +373,7 @@ html.lowend .ag-eyes::before, html.lowend .ag-eyes::after { animation: none; }
 }
 :where(html[data-theme="dark"]) .caso-rate { color: #4ade80; background: rgba(34, 197, 94, .18); }
 .caso .caso-live { display: block; font-size: 12px; line-height: 1.5; color: var(--fg-3); }
-@media (prefers-reduced-motion: reduce) { .caso-livechip .pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html:not(.anim) .caso-livechip .pulse { animation: none; } }
 
 /* ---------- El agente estrella (videos profesionales): la cinta roja "HOT" en la esquina de arriba a la derecha ---------- */
 .ag-card.has-hot { overflow: hidden; box-shadow: 0 0 0 1.5px rgba(239, 35, 35, .5), 0 26px 60px -30px rgba(239, 35, 35, .55); }
@@ -535,7 +535,7 @@ html.lowend .ag-eyes::before, html.lowend .ag-eyes::after { animation: none; }
 .ax-stage .ag-wm { opacity: 0; transform: translate(24px, 24px) rotate(-12deg); transition: opacity .2s, transform .2s; }
 .ax-panel.is-on .ag-wm { opacity: .07; transform: none; transition: opacity 1s var(--ease), transform 1s var(--ease); }
 @media (prefers-reduced-motion: reduce) {
-  .ax-box, .ax-bub, .ax-bub .ag-eyes, .ax-panel, .ax-panel *, .ax-tab, .ax-tab::before { transition: none !important; }
+  html:not(.anim) .ax-box, html:not(.anim) .ax-bub, html:not(.anim) .ax-bub .ag-eyes, html:not(.anim) .ax-panel, html:not(.anim) .ax-panel *, html:not(.anim) .ax-tab, html:not(.anim) .ax-tab::before { transition: none !important; }
 }
 
 /* ---------- Modo animado (html.anim): el botón junto al logo y lo que se mueve ----------
@@ -571,8 +571,85 @@ html.anim .hero-ag li:nth-child(6) { animation-delay: 1.4s; }
 html.anim .hero-ag li:nth-child(7) { animation-delay: 1.48s; }
 html.anim .hero-ag li:nth-child(8) { animation-delay: 1.56s; }
 @keyframes anim-chip { from { opacity: 0; transform: translateY(12px) scale(.85); } to { opacity: 1; transform: none; } }
-/* las burbujas de los agentes flotan un poco más */
-html.anim .ag-card .ag-orb { animation-duration: 3.6s; }
-@media (prefers-reduced-motion: reduce) {
-  html.anim .hero-g img, html.anim .hero-g-halo, html.anim .hero-ag li, .anim-toggle[aria-pressed="true"] .ico { animation: none; }
+
+/* ---------- Modo animado, a fondo: los efectos que se suman al encender el botón ----------
+   Todo va bajo html.anim, así que sin el botón la web sigue quieta y rápida. */
+
+/* las burbujas de los agentes: flotan y se estiran un poco al subir; el borde iridiscente gira */
+html.anim .ag-card .ag-orb { animation: anim-orb 4.2s ease-in-out infinite; animation-delay: var(--blink, 0s); }
+html.anim .hero-ag .ag-orb { animation: anim-orb-sm 3.2s ease-in-out infinite; animation-delay: var(--blink, 0s); }
+html.anim .ag-orb::before { animation: irid-spin 9s linear infinite; }
+@keyframes anim-orb { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-8px) scale(1.035, .975); } }
+@keyframes anim-orb-sm { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+/* los ojos siguen al cursor (en celular miran alrededor): lanzamiento.js pone --lx y --ly en cada burbuja */
+.ag-eyes { transition: translate .35s cubic-bezier(.3, .7, .3, 1); }
+html.anim .ag-orb .ag-eyes { translate: var(--lx, 0px) var(--ly, 0px); }
+
+/* las tarjetas se elevan al pasar el mouse (translate, para no pisar la entrada al bajar) */
+html.anim .ag-card, html.anim .lz-pack, html.anim .caso {
+  transition: opacity 1s var(--ease) var(--d, 0s), transform 1.2s var(--ease) var(--d, 0s), filter 1s var(--ease) var(--d, 0s),
+    translate .45s var(--ease), box-shadow .45s var(--ease);
 }
+html.anim .ag-card:hover, html.anim .lz-pack:hover, html.anim .caso:hover { translate: 0 -6px; }
+html.anim .ag-card:hover { box-shadow: 0 30px 60px -32px var(--ag), inset 0 0 0 1px rgba(255, 255, 255, .55); }
+html.anim .ag-card:hover .ag-orb { animation-duration: 1.2s; }
+html.anim .ag-card .ag-wm { transition: transform .7s var(--ease), opacity .7s var(--ease); }
+html.anim .ag-card:hover .ag-wm { transform: rotate(-8deg) scale(1.1); opacity: .12; }
+
+/* el plan recomendado, el caso estrella y el agente HOT: un brillo que respira */
+html.anim .lz-pack.is-featured, html.anim .caso.is-featured { animation: anim-glow 3.6s ease-in-out infinite alternate; }
+html.anim .ag-card.has-hot { animation: anim-hot 2.6s ease-in-out infinite alternate; }
+@keyframes anim-glow {
+  from { box-shadow: 0 0 0 1.5px var(--accent), 0 30px 80px -30px rgba(31, 111, 229, .45); }
+  to { box-shadow: 0 0 0 1.5px #8b5cf6, 0 30px 90px -24px rgba(139, 92, 246, .6); }
+}
+@keyframes anim-hot {
+  from { box-shadow: 0 0 0 1.5px rgba(239, 35, 35, .45), 0 26px 60px -30px rgba(239, 35, 35, .5); }
+  to { box-shadow: 0 0 0 1.5px rgba(255, 77, 46, .8), 0 26px 70px -22px rgba(255, 77, 46, .7); }
+}
+
+/* un brillo que recorre los botones principales y las etiquetas */
+html.anim .btn-primary, html.anim .btn-ig, html.anim .lz-tag { overflow: hidden; isolation: isolate; }
+html.anim .lz-tag { position: relative; }
+html.anim .btn-primary::after, html.anim .btn-ig::after, html.anim .lz-tag::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .5), transparent);
+  transform: skewX(-18deg); animation: anim-shine 4.8s ease-in-out infinite;
+}
+html.anim .lz-tag::after { animation-delay: 1.6s; }
+@keyframes anim-shine { 0%, 64% { left: -60%; } 100% { left: 135%; } }
+
+/* el título de la portada: las palabras resaltadas con un degradado que se mueve */
+html.anim .lz-hero .hero-title em .w {
+  background: linear-gradient(90deg, #1f6fe5, #8b5cf6, #ec4899, #1f6fe5); background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  animation: anim-shimmer 7s linear infinite;
+  padding-bottom: .16em; margin-bottom: -.16em;   /* que el degradado cubra la j y la g completas */
+}
+@keyframes anim-shimmer { to { background-position: 300% 0; } }
+/* la "G": profundidad al bajar (lanzamiento.js pone --py) */
+html.anim .hero-g img { translate: 0 var(--py, 0px); }
+
+/* burbujas de cristal que suben por el fondo (lanzamiento.js arma .anim-sky al encender) */
+.anim-sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.anim-sky i {
+  position: absolute; bottom: -100px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; opacity: var(--o, .7);
+  background:
+    radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .95) 0 5%, rgba(255, 255, 255, .3) 12%, transparent 30%),
+    radial-gradient(circle at 70% 80%, rgba(90, 110, 255, .25), transparent 45%),
+    radial-gradient(circle at 26% 72%, rgba(255, 60, 190, .16), transparent 40%);
+  box-shadow: inset 0 0 calc(var(--s) * .18) rgba(80, 120, 255, .22), inset 0 0 0 1px rgba(80, 130, 230, .2), 0 0 calc(var(--s) * .4) rgba(140, 90, 255, .16);
+  animation: anim-rise var(--t) linear var(--dl) infinite, anim-sway calc(var(--t) / 5) ease-in-out var(--dl) infinite alternate;
+}
+:where(html[data-theme="dark"]) .anim-sky i { box-shadow: inset 0 0 calc(var(--s) * .2) rgba(140, 160, 255, .25), inset 0 0 0 1px rgba(255, 255, 255, .14), 0 0 calc(var(--s) * .5) rgba(160, 90, 255, .25); }
+html:not(.anim) .anim-sky { display: none; }
+@keyframes anim-rise { from { translate: 0 0; } to { translate: 0 calc(-100vh - 200px); } }
+@keyframes anim-sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+
+/* la barra de avance de la página, arriba */
+.anim-progress {
+  position: fixed; left: 0; top: 0; z-index: 300; width: 100%; height: 3px; pointer-events: none;
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+  background: linear-gradient(90deg, #4b9dff, #8b5cf6, #ec4899);
+}
+html:not(.anim) .anim-progress { display: none; }

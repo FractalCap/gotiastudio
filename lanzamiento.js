@@ -58,7 +58,7 @@
   const cards = [...document.querySelectorAll('[data-live]')];
   const totals = document.querySelectorAll('[data-total]');
   if (!cards.length) return;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('anim');
   const fmt = { es: new Intl.NumberFormat('de-DE'), en: new Intl.NumberFormat('en-US') };
   const langOf = (n) => ((n.getAttribute('data-l') || (n.closest('[data-l]') || n).getAttribute('data-l')) === 'en' ? 'en' : 'es');
   const MAX_AHEAD = 7 * 864e5;
@@ -233,7 +233,7 @@
   const tabs = [...box.querySelectorAll('.ax-tab')];
   const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
   if (!rail || !bub || !tabs.length || panels.some((p) => !p)) return;
-  const still = document.documentElement.classList.contains('lowend') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = (document.documentElement.classList.contains('lowend') || matchMedia('(prefers-reduced-motion: reduce)').matches) && !document.documentElement.classList.contains('anim');
   const DUR = 8000;
   let cur = -1, lookTimer = 0, ringAnim = null;
   let auto = !still, inView = false, hover = false;
@@ -406,4 +406,91 @@
     try { localStorage.setItem('gotia-anim', turnOn ? '1' : '0'); } catch (e) {}
     if (turnOn) on(); else off();
   });
+})();
+
+/* Modo animado, a fondo (index.html): lo que necesita JavaScript.
+   - Los ojos de las burbujas siguen al cursor; en pantallas táctiles miran alrededor solos.
+   - Burbujas de cristal que suben por el fondo (.anim-sky) y la barra de avance de arriba (.anim-progress).
+   - La "G" del hero baja más despacio que la página (profundidad, --py).
+   Todo arranca al encender el botón y se detiene al apagarlo. */
+(() => {
+  if (!document.querySelector('[data-anim-toggle]')) return;
+  const root = document.documentElement;
+  const isOn = () => root.classList.contains('anim');
+  const touch = matchMedia('(hover: none)').matches;
+  let sky = null, bar = null, heroG = document.querySelector('.hero-g'), wander = 0, raf = 0, mx = -1, my = -1;
+
+  // los ojos: miran hacia el cursor, hasta un 6 % del ancho de la burbuja
+  const look = () => {
+    raf = 0;
+    document.querySelectorAll('.ag-orb').forEach((o) => {
+      const r = o.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
+      const dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 260), max = r.width * 0.06;
+      o.style.setProperty('--lx', (dx / d * max * k).toFixed(2) + 'px');
+      o.style.setProperty('--ly', (dy / d * max * k).toFixed(2) + 'px');
+    });
+  };
+  addEventListener('pointermove', (e) => {
+    if (!isOn() || e.pointerType === 'touch') return;
+    mx = e.clientX; my = e.clientY;
+    if (!raf) raf = requestAnimationFrame(look);
+  }, { passive: true });
+  // en celular: cada burbuja mira hacia un lado distinto de vez en cuando
+  const wanderOnce = () => document.querySelectorAll('.ag-orb').forEach((o) => {
+    const max = (o.offsetWidth || 40) * 0.06, a = Math.random() * Math.PI * 2, k = Math.random() < 0.25 ? 0 : 1;
+    o.style.setProperty('--lx', (Math.cos(a) * max * k).toFixed(2) + 'px');
+    o.style.setProperty('--ly', (Math.sin(a) * max * k * 0.7).toFixed(2) + 'px');
+  });
+
+  // las burbujas del fondo: tamaños, lugares y velocidades distintas
+  const makeSky = () => {
+    if (sky) return;
+    sky = document.createElement('div');
+    sky.className = 'anim-sky';
+    sky.setAttribute('aria-hidden', 'true');
+    const n = innerWidth < 700 ? 8 : 14;
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement('i'), size = 14 + Math.round(Math.random() * 58), t = 20 + Math.random() * 24;
+      b.style.cssText = `--x:${(Math.random() * 96).toFixed(1)}%;--s:${size}px;--t:${t.toFixed(1)}s;--dl:${(-Math.random() * t).toFixed(1)}s;--o:${(0.45 + Math.random() * 0.4).toFixed(2)}`;
+      sky.appendChild(b);
+    }
+    const amb = document.querySelector('.ambient');
+    if (amb) amb.after(sky); else document.body.prepend(sky);
+    bar = document.createElement('div');
+    bar.className = 'anim-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+  };
+  const dropSky = () => { if (sky) sky.remove(); if (bar) bar.remove(); sky = bar = null; };
+
+  // al bajar: la barra de avance y la profundidad de la "G"
+  let ticking = false;
+  const onScroll = () => {
+    if (!isOn() || ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (bar) bar.style.setProperty('--p', max > 0 ? (scrollY / max).toFixed(4) : 0);
+      if (heroG && scrollY < innerHeight * 1.4) heroG.style.setProperty('--py', (scrollY * 0.18).toFixed(1) + 'px');
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  const sync = () => {
+    if (isOn()) {
+      makeSky();
+      onScroll();
+      if (touch && !wander) { wanderOnce(); wander = setInterval(wanderOnce, 2600); }
+    } else {
+      dropSky();
+      clearInterval(wander); wander = 0;
+      document.querySelectorAll('.ag-orb').forEach((o) => { o.style.removeProperty('--lx'); o.style.removeProperty('--ly'); });
+      if (heroG) heroG.style.removeProperty('--py');
+    }
+  };
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['class'] });
+  sync();
 })();
