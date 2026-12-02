@@ -35,8 +35,8 @@
     ['app', 'La app'], ['precios', 'Planes'], ['faq', 'Preguntas'], ['contacto', 'Contacto'], ['cada-agente', 'Cada agente, a fondo']
   ];
   const SLIDES = [
-    ['top', 'Portada'], ['planes', 'Los 3 planes'], ['plan-basico', 'Básico'], ['plan-max', 'Max'],
-    ['plan-asesor', 'Con asesor'], ['reglas', 'Las reglas'], ['como-se-paga', 'Cómo se paga'],
+    ['top', 'Portada'], ['planes', 'Los planes'], ['plan-basico', 'Básico'], ['plan-max', 'Max'],
+    ['plan-plus', 'Max Plus'], ['plan-asesor', 'Con asesor'], ['reglas', 'Las reglas'], ['como-se-paga', 'Cómo se paga'],
     ['contacto', 'Escríbenos']
   ];
   // las de antes (hasta nov. 2026): solo para nombrar las visitas viejas
@@ -67,6 +67,7 @@
   const OFFERS = [
     // los planes de hoy (dic. 2026): los agentes de IA, al mes. Van primero: el primero que coincide gana
     { name: 'Básico', group: 'Packs', price: 169000, ids: ['plan-basico'], re: /plan B[aá]sico/i },
+    { name: 'Max Plus', group: 'Packs', price: 590000, ids: ['plan-plus'], re: /plan Max Plus/i },
     { name: 'Max', group: 'Packs', price: 449000, ids: ['plan-max'], re: /plan Max\b/i },
     { name: 'Con asesor', group: 'Packs', price: 880000, ids: ['plan-asesor'], re: /plan Con asesor/i },
     // los planes del lanzamiento (nov. 2026)
@@ -98,7 +99,7 @@
     { name: 'Datos verificables', group: 'Servicios de la web principal', price: 0, ids: [], re: /datos verificables/i }
   ];
   // "ven un plan": los 3 de hoy y los de antes
-  const WEB_PLANS = ['Básico', 'Max', 'Con asesor', 'Pack Lanzamiento', 'Pack con Reservas', 'Ya tengo página', 'Aceleradora', 'Año completo', 'Presencia', 'Automático', 'Negocio', 'Emprende']
+  const WEB_PLANS = ['Básico', 'Max', 'Max Plus', 'Con asesor', 'Pack Lanzamiento', 'Pack con Reservas', 'Ya tengo página', 'Aceleradora', 'Año completo', 'Presencia', 'Automático', 'Negocio', 'Emprende']
     .map((name) => OFFERS.findIndex((o) => o.name === name));
   const NAMES = new Map([...[...OLD_SECTIONS, ...SECTIONS].map(([id, t]) => ['h:' + id, t]), ...[...OLD_SLIDES, ...SLIDES].map(([id, t]) => ['p:' + id, t])]);
   const CONTACT = /^(WhatsApp|Instagram|Correo|Formulario|Llamada)/;
@@ -520,6 +521,7 @@
     const PL_WA = {
       'Básico': 'Hola, quiero el plan Básico de agentes',
       'Max': 'Hola, quiero el plan Max de agentes',
+      'Max Plus': 'Hola, quiero el plan Max Plus de agentes',
       'Con asesor': 'Hola, quiero el plan Con asesor',
       'Pack Lanzamiento': 'Hola, quiero el Pack Lanzamiento',
       'Pack con Reservas': 'Hola, quiero el Pack con Reservas',
@@ -542,7 +544,7 @@
       'Automatizar otra página': 'Mi página la hizo otro proveedor y quiero automatizarla',
       'Proyecto a medida': 'Quiero una cotización de un proyecto a medida (web, redes y Google Ads)'
     };
-    const PL_INTENT = { 'Básico': 1.6, 'Max': 2.2, 'Con asesor': 0.8, 'Pack Lanzamiento': 2.2, 'Pack con Reservas': 1.1, 'Ya tengo página': 0.6, 'Aceleradora': 0.4, 'Año completo': 0.5, 'Presencia': 1.3, 'Automático': 1.9, 'Negocio': 1.1, 'Emprende': 1.2, 'Cuidado': 0.7, 'Cuidado Automático': 0.6, 'Cuidado Negocio': 0.5, 'Visible': 0.6, 'Redes': 0.7, 'Crecimiento': 0.4, 'Mide': 0.5, 'Une': 0.6, 'Decide': 0.3, 'Automatizar otra página': 0.5, 'Proyecto a medida': 0.15 };
+    const PL_INTENT = { 'Básico': 1.6, 'Max': 2.2, 'Max Plus': 1.1, 'Con asesor': 0.8, 'Pack Lanzamiento': 2.2, 'Pack con Reservas': 1.1, 'Ya tengo página': 0.6, 'Aceleradora': 0.4, 'Año completo': 0.5, 'Presencia': 1.3, 'Automático': 1.9, 'Negocio': 1.1, 'Emprende': 1.2, 'Cuidado': 0.7, 'Cuidado Automático': 0.6, 'Cuidado Negocio': 0.5, 'Visible': 0.6, 'Redes': 0.7, 'Crecimiento': 0.4, 'Mide': 0.5, 'Une': 0.6, 'Decide': 0.3, 'Automatizar otra página': 0.5, 'Proyecto a medida': 0.15 };
 
     const out = [], visitors = [], visits = new Map(), now = Date.now(), today = startOf(new Date());
     const make = (t, opts) => {

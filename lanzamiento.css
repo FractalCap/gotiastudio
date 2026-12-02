@@ -136,6 +136,23 @@
 .lz-ideal { font-size: 14.5px; color: var(--fg-2); }
 .lz-small { font-size: 13.5px; color: var(--fg-3); }
 .lz-small a, .lz-line a, .lz-ig a, .lz-faq .lead a, .qa-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(31, 111, 229, .35); }
+/* "Lo que incluye el plan" (dic. 2026): las cantidades que deciden la compra y los usos cada 5 horas
+   (los mismos de demo-agentes/contenido.js, LIMITES y PLANES: Básico 15, Max 40, Con asesor 80) */
+.lz-box { padding: 14px 16px 16px; border-radius: var(--r-sm); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--line-2); }
+.lz-box-t { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-3); margin-bottom: 10px; }
+.lz-box ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.lz-box li { display: flex; align-items: flex-start; gap: 10px; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--fg); }
+.lz-box li .ico { width: 19px; height: 19px; margin-top: 1px; color: var(--accent); }
+.lz-box li.lz-use { padding-top: 10px; border-top: 1px solid var(--line-2); font-weight: 500; color: var(--fg-2); }
+.lz-box li.lz-use b { font-weight: 700; color: var(--fg); }
+/* Con asesor (dic. 2026): debajo de Básico, Max y Max Plus, a todo el ancho (.lz-wide).
+   A la izquierda el nombre, el precio y el botón; a la derecha el recuadro y la lista (.lz-side) */
+.lz-side { display: grid; gap: 14px; align-content: start; }
+@media (min-width: 780px) {
+  .lz-wide > .lz-side { grid-area: list; }
+  .lz-adv { grid-template-rows: auto 1fr auto; }
+}
+@media (min-width: 780px) and (max-width: 979px) { .lz-packs-3 > .lz-wide { display: flex; } }
 .lz-pack .btn { margin-top: auto; }
 .lz-pack .lz-push { margin-top: auto; }
 .lz-pack .lz-push + .btn { margin-top: 0; }

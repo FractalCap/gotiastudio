@@ -6,7 +6,7 @@
   <title>Planes y precios — Gotiastudio</title>
   <!-- Página privada: no sale en Google. La enlaza la web principal ("Ver precios") y se comparte por WhatsApp o Instagram. -->
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="description" content="Elige tu equipo de agentes de IA: Básico, Max o Con asesor. Al mes, sin permanencia. Solo hay cupo para 20 negocios. Precios en COP + IVA.">
+  <meta name="description" content="Elige tu equipo de agentes de IA: Básico, Max, Max Plus o Con asesor. Al mes, sin permanencia. Solo hay cupo para 20 negocios. Precios en COP + IVA.">
   <meta name="theme-color" content="#eaf3ff">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
@@ -28,7 +28,7 @@
   <!-- la letra Manrope va en la web (sin pedirla a Google): carga antes y sin bloquear -->
   <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=97">
-  <link rel="stylesheet" href="lanzamiento.css?v=31">
+  <link rel="stylesheet" href="lanzamiento.css?v=33">
 
   <script>
     // idioma: el mismo de index.html (español con COP o inglés con USD), aplicado antes de pintar.
@@ -83,7 +83,7 @@
 <body>
 
 <!-- ============ SELECTOR DE IDIOMA: solo en la primera visita (el mismo de index.html) ============
-     En inglés los precios van en USD, fijos y sin IVA: Básico US$49, Max US$129 y Con asesor US$265.
+     En inglés los precios van en USD, fijos y sin IVA: Básico US$49, Max US$129, Max Plus US$169 y Con asesor US$265.
      Si cambias un precio en COP, cambia también el de USD (aquí, en index.html y en terminos.html). -->
 <div class="lang-pick" role="dialog" aria-modal="true" aria-labelledby="lang-pick-t">
   <div class="lang-pick-box glass">
@@ -106,6 +106,8 @@
   <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 3.5l1.6 4.4L16 9.5l-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M17.5 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
   <symbol id="i-clap" viewBox="0 0 24 24"><path d="M4 10h16v8.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 10l-.6-2.6a1.5 1.5 0 0 1 1.1-1.8l12.7-3a1.5 1.5 0 0 1 1.8 1.1L19.6 6 4 10"/><path d="M8.2 5.4l2.6 3M13 4.3l2.6 3"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-idea" viewBox="0 0 24 24"><path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></symbol>
   <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.1"/></symbol>
@@ -168,7 +170,7 @@
   <!-- ============ 2. LOS 3 PLANES ============
        Las mismas tarjetas (y los mismos precios) que en index.html (#precios): si cambias uno, cambia el otro.
        Cada tarjeta es una <section> con id: así analytics.js cuenta cuántas la vieron (admin.html, "Pantalla por pantalla"). -->
-  <section class="lz-sec" id="planes" aria-label="Los 3 planes" style="padding-top:0">
+  <section class="lz-sec" id="planes" aria-label="Los planes" style="padding-top:0">
     <div class="container">
       <div class="lz-packs lz-packs-3" data-stagger>
 
@@ -178,12 +180,19 @@
           <p class="lz-price" data-bd><s class="bd-old" data-l="es">$169.000</s><s class="bd-old" data-l="en">US$49</s><strong data-l="es">$129.000</strong><strong data-l="en">US$39</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
           <p class="lz-price" data-bd-off hidden><strong data-l="es">$169.000</strong><strong data-l="en">US$49</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
           <p class="lz-for"><span data-l="es">Para tener contenido constante sin pensar en qué publicar.</span><span data-l="en">For steady content without wondering what to post.</span></p>
+          <div class="lz-box">
+            <p class="lz-box-t"><span data-l="es">Lo que incluye el plan</span><span data-l="en">What the plan includes</span></p>
+            <ul>
+              <li><svg class="ico"><use href="#i-video"/></svg><span data-l="es">8 videos 2D al mes, listos para publicar</span><span data-l="en">8 2D videos a month, ready to post</span></li>
+              <li><svg class="ico"><use href="#i-idea"/></svg><span data-l="es">12 publicaciones al mes</span><span data-l="en">12 posts a month</span></li>
+              <li><svg class="ico"><use href="#i-ai"/></svg><span data-l="es">4 agentes trabajando para ti</span><span data-l="en">4 agents working for you</span></li>
+              <li class="lz-use"><svg class="ico"><use href="#i-clock"/></svg><span data-l="es"><b>15 usos</b> cada 5 horas</span><span data-l="en"><b>15 uses</b> every 5 hours</span></li>
+            </ul>
+          </div>
           <ul class="ag-chips" aria-label="Agentes incluidos" data-aria-en="Agents included">
             <li data-ag="contenido"><span data-l="es">Contenido</span><span data-l="en">Content</span></li><li data-ag="videos"><span data-l="es">Videos virales</span><span data-l="en">Viral videos</span></li><li data-ag="datos"><span data-l="es">Datos</span><span data-l="en">Data</span></li><li data-ag="web">Web</li>
           </ul>
           <ul class="lz-inc">
-            <li><span data-l="es">8 videos al mes, listos para publicar</span><span data-l="en">8 videos a month, ready to post</span></li>
-            <li><span data-l="es">12 publicaciones al mes: ideas, textos y diseños</span><span data-l="en">12 posts a month: ideas, captions and designs</span></li>
             <li><span data-l="es">Tu página web básica: una sección, con dominio y conectada a tu WhatsApp</span><span data-l="en">Your basic website: one section, with its own domain and connected to your WhatsApp</span></li>
             <li><span data-l="es">Reporte de tus datos cada mes</span><span data-l="en">A report on your data every month</span></li>
             <li><span data-l="es">La app de Gotia: chat, calendario y resultados cada 12 horas</span><span data-l="en">The Gotia app: chat, calendar and results every 12 hours</span> <span class="lz-soon"><span data-l="es">Muy pronto</span><span data-l="en">Coming soon</span></span></li>
@@ -199,13 +208,20 @@
           <p class="lz-price" data-bd><s class="bd-old" data-l="es">$449.000</s><s class="bd-old" data-l="en">US$129</s><strong data-l="es">$380.000</strong><strong data-l="en">US$115</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
           <p class="lz-price" data-bd-off hidden><strong data-l="es">$449.000</strong><strong data-l="en">US$129</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
           <p class="lz-for"><span data-l="es">Tu equipo completo: los 8 agentes trabajando para ti.</span><span data-l="en">Your full team: all 8 agents working for you.</span></p>
+          <div class="lz-box">
+            <p class="lz-box-t"><span data-l="es">Lo que incluye el plan</span><span data-l="en">What the plan includes</span></p>
+            <ul>
+              <li><svg class="ico"><use href="#i-video"/></svg><span data-l="es">20 videos al mes en 3D, realistas o animados</span><span data-l="en">20 videos a month in 3D, realistic or animated</span></li>
+              <li><svg class="ico"><use href="#i-idea"/></svg><span data-l="es">30 publicaciones al mes</span><span data-l="en">30 posts a month</span></li>
+              <li><svg class="ico"><use href="#i-ai"/></svg><span data-l="es">Los 8 agentes trabajando para ti</span><span data-l="en">All 8 agents working for you</span></li>
+              <li class="lz-use"><svg class="ico"><use href="#i-clock"/></svg><span data-l="es"><b>40 usos</b> cada 5 horas</span><span data-l="en"><b>40 uses</b> every 5 hours</span></li>
+            </ul>
+          </div>
           <ul class="ag-chips" aria-label="Agentes incluidos" data-aria-en="Agents included">
             <li data-ag="contenido"><span data-l="es">Contenido</span><span data-l="en">Content</span></li><li data-ag="videos"><span data-l="es">Videos virales</span><span data-l="en">Viral videos</span></li><li data-ag="datos"><span data-l="es">Datos</span><span data-l="en">Data</span></li><li data-ag="web">Web</li><li data-ag="google"><span data-l="es">SEO Google</span><span data-l="en">Google SEO</span></li><li data-ag="aeo"><span data-l="es">AEO (IA)</span><span data-l="en">AEO (AI)</span></li><li data-ag="whatsapp">WhatsApp</li><li data-ag="pro"><span data-l="es">Videos pro</span><span data-l="en">Pro videos</span></li>
           </ul>
           <ul class="lz-inc">
-            <li><span data-l="es">20 videos al mes, publicados por ti en 2 redes</span><span data-l="en">20 videos a month, posted for you on 2 social networks</span></li>
-            <li><span data-l="es">Videos profesionales: edición pensada para volverse viral</span><span data-l="en">Pro videos: editing built to go viral</span></li>
-            <li><span data-l="es">30 publicaciones al mes</span><span data-l="en">30 posts a month</span></li>
+            <li><span data-l="es">Videos virales con estilos únicos, publicados por ti en 2 redes</span><span data-l="en">Viral videos in unique styles, posted for you on 2 networks</span></li>
             <li><span data-l="es">Tu página con dominio y los cambios que pidas</span><span data-l="en">Your website with its own domain, plus the changes you ask for</span></li>
             <li><span data-l="es">Posicionamiento SEO en Google: tu página optimizada, Google Maps y respuestas a tus reseñas</span><span data-l="en">Google SEO: your website optimized, Google Maps and replies to your reviews</span></li>
             <li><span data-l="es">Posicionamiento AEO: tu negocio listo para que ChatGPT, Gemini y otras IA lo encuentren y lo recomienden</span><span data-l="en">AEO: your business ready for ChatGPT, Gemini and other AI tools to find and recommend it</span></li>
@@ -216,19 +232,57 @@
           <a href="#" class="btn btn-primary btn-block" data-wa="Hola, quiero el plan Max de agentes" data-wa-en="Hi, I want the Max agents plan (plan Max)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero el Max</span><span data-l="en">I want Max</span></a>
         </section>
 
-        <section class="lz-pack glass spot" id="plan-asesor" aria-labelledby="t-asesor">
-          <p class="lz-mode"><span data-l="es">Acompañado</span><span data-l="en">With guidance</span></p>
-          <h2 class="lz-name" id="t-asesor"><span data-l="es">Con asesor</span><span data-l="en">With an advisor</span></h2>
-          <p class="lz-price"><strong data-l="es">$880.000</strong><strong data-l="en">US$265</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
-          <p class="lz-for"><span data-l="es">Para quien prefiere una persona que decida contigo y te ayude a comprender mejor la herramienta.</span><span data-l="en">For those who'd rather have a person who decides with them and helps them understand the tool better.</span></p>
+        <section class="lz-pack glass spot" id="plan-plus" aria-labelledby="t-plus">
+          <p class="lz-mode"><span data-l="es">Por tu cuenta</span><span data-l="en">On your own</span></p>
+          <h2 class="lz-name" id="t-plus">Max Plus</h2>
+          <p class="lz-price" data-bd><s class="bd-old" data-l="es">$590.000</s><s class="bd-old" data-l="en">US$169</s><strong data-l="es">$490.000</strong><strong data-l="en">US$145</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
+          <p class="lz-price" data-bd-off hidden><strong data-l="es">$590.000</strong><strong data-l="en">US$169</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
+          <p class="lz-for"><span data-l="es">Para publicar casi todos los días y lanzar campañas con todo tu equipo.</span><span data-l="en">For posting almost every day and running campaigns with your whole team.</span></p>
+          <div class="lz-box">
+            <p class="lz-box-t"><span data-l="es">Lo que incluye el plan</span><span data-l="en">What the plan includes</span></p>
+            <ul>
+              <li><svg class="ico"><use href="#i-video"/></svg><span data-l="es">30 videos al mes en 3D, realistas o animados</span><span data-l="en">30 videos a month in 3D, realistic or animated</span></li>
+              <li><svg class="ico"><use href="#i-idea"/></svg><span data-l="es">45 publicaciones al mes</span><span data-l="en">45 posts a month</span></li>
+              <li><svg class="ico"><use href="#i-ai"/></svg><span data-l="es">Los 8 agentes, publicando en 3 redes</span><span data-l="en">All 8 agents, posting on 3 networks</span></li>
+              <li class="lz-use"><svg class="ico"><use href="#i-clock"/></svg><span data-l="es"><b>60 usos</b> cada 5 horas</span><span data-l="en"><b>60 uses</b> every 5 hours</span></li>
+            </ul>
+          </div>
+          <ul class="ag-chips" aria-label="Agentes incluidos" data-aria-en="Agents included">
+            <li data-ag="contenido"><span data-l="es">Contenido</span><span data-l="en">Content</span></li><li data-ag="videos"><span data-l="es">Videos virales</span><span data-l="en">Viral videos</span></li><li data-ag="datos"><span data-l="es">Datos</span><span data-l="en">Data</span></li><li data-ag="web">Web</li><li data-ag="google"><span data-l="es">SEO Google</span><span data-l="en">Google SEO</span></li><li data-ag="aeo"><span data-l="es">AEO (IA)</span><span data-l="en">AEO (AI)</span></li><li data-ag="whatsapp">WhatsApp</li><li data-ag="pro"><span data-l="es">Videos pro</span><span data-l="en">Pro videos</span></li>
+          </ul>
           <ul class="lz-inc">
             <li class="plus"><span data-l="es">Todo lo del Max, y además:</span><span data-l="en">Everything in Max, plus:</span></li>
-            <li><span data-l="es">Un asesor que revisa tus números cada semana y decide las campañas contigo</span><span data-l="en">An advisor who reviews your numbers every week and plans your campaigns with you</span></li>
-            <li><span data-l="es">Ajusta los guiones y aprueba cada video antes de publicarlo</span><span data-l="en">Fine-tunes the scripts and approves every video before it goes out</span></li>
-            <li><span data-l="es">30 videos al mes</span><span data-l="en">30 videos a month</span></li>
-            <li><span data-l="es">Te ayuda a comprender mejor la herramienta y a sacarle todo el provecho</span><span data-l="en">Helps you understand the tool better and get the most out of it</span></li>
-            <li><span data-l="es">1 llamada al mes</span><span data-l="en">1 call a month</span></li>
+            <li><span data-l="es">Tus videos y publicaciones, publicados por ti en 3 redes</span><span data-l="en">Your videos and posts, published for you on 3 networks</span></li>
+            <li><span data-l="es">Campañas con todo tu equipo: los 8 agentes trabajan juntos en tu promoción</span><span data-l="en">Campaigns with your whole team: all 8 agents work together on your promotion</span></li>
+            <li><span data-l="es">Tus pedidos van primero en la fila</span><span data-l="en">Your requests go first in line</span></li>
           </ul>
+          <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, quiero el plan Max Plus de agentes" data-wa-en="Hi, I want the Max Plus agents plan (plan Max Plus)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero el Max Plus</span><span data-l="en">I want Max Plus</span></a>
+        </section>
+
+        <section class="lz-pack glass spot lz-wide lz-adv" id="plan-asesor" aria-labelledby="t-asesor">
+          <div class="lz-main">
+            <p class="lz-mode"><span data-l="es">Acompañado</span><span data-l="en">With guidance</span></p>
+            <h2 class="lz-name" id="t-asesor"><span data-l="es">Con asesor</span><span data-l="en">With an advisor</span></h2>
+            <p class="lz-price"><strong data-l="es">$880.000</strong><strong data-l="en">US$265</strong><span data-l="es">COP + IVA · al mes</span><span data-l="en">USD · per month</span></p>
+            <p class="lz-for"><span data-l="es">Para quien prefiere una persona que decida contigo y te ayude a comprender mejor la herramienta.</span><span data-l="en">For those who'd rather have a person who decides with them and helps them understand the tool better.</span></p>
+          </div>
+          <div class="lz-side">
+            <div class="lz-box">
+              <p class="lz-box-t"><span data-l="es">Lo que incluye el plan</span><span data-l="en">What the plan includes</span></p>
+              <ul>
+                <li><svg class="ico"><use href="#i-video"/></svg><span data-l="es">30 videos al mes en 3D, realistas o animados</span><span data-l="en">30 videos a month in 3D, realistic or animated</span></li>
+                <li><svg class="ico"><use href="#i-idea"/></svg><span data-l="es">45 publicaciones al mes, en 3 redes</span><span data-l="en">45 posts a month, on 3 networks</span></li>
+                <li><svg class="ico"><use href="#i-user"/></svg><span data-l="es">Los 8 agentes + 1 asesor y 1 llamada al mes</span><span data-l="en">All 8 agents + 1 advisor and 1 call a month</span></li>
+                <li class="lz-use"><svg class="ico"><use href="#i-clock"/></svg><span data-l="es"><b>80 usos</b> cada 5 horas</span><span data-l="en"><b>80 uses</b> every 5 hours</span></li>
+              </ul>
+            </div>
+            <ul class="lz-inc">
+              <li class="plus"><span data-l="es">Todo lo del Max Plus, y además:</span><span data-l="en">Everything in Max Plus, plus:</span></li>
+              <li><span data-l="es">Un asesor que revisa tus números cada semana y decide las campañas contigo</span><span data-l="en">An advisor who reviews your numbers every week and plans your campaigns with you</span></li>
+              <li><span data-l="es">Ajusta los guiones y aprueba cada video antes de publicarlo</span><span data-l="en">Fine-tunes the scripts and approves every video before it goes out</span></li>
+              <li><span data-l="es">Te ayuda a comprender mejor la herramienta y a sacarle todo el provecho</span><span data-l="en">Helps you understand the tool better and get the most out of it</span></li>
+            </ul>
+          </div>
           <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, quiero el plan Con asesor" data-wa-en="Hi, I want the plan with an advisor (plan Con asesor)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero un asesor</span><span data-l="en">I want an advisor</span></a>
         </section>
 
@@ -246,6 +300,7 @@
       <ul class="lz-rules" data-stagger>
         <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-user"/></svg></span><span data-l="es">Atendemos máximo 20 negocios a la vez: si no hay cupo, te anotamos en la lista de espera.</span><span data-l="en">We work with 20 businesses at most: if there's no spot, we add you to the waiting list.</span></li>
         <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-card"/></svg></span><span data-l="es">Sin permanencia: pagas un mes y trabajamos ese mes. Si no quieres seguir, no pagas el siguiente.</span><span data-l="en">No commitment: you pay for a month and we work that month. If you don't want to continue, you don't pay for the next one.</span></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-clock"/></svg></span><span data-l="es">Un uso es un pedido a tus agentes; los pedidos más grandes, como un video, gastan más. Tus usos se renuevan por completo cada 5 horas. Aprobar, editar, descargar y mover tu calendario no gastan usos.</span><span data-l="en">A use is one request to your agents; bigger requests, like a video, take more. Your uses fully refill every 5 hours. Approving, editing, downloading and moving your calendar don't use any.</span></li>
         <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-video"/></svg></span><span data-l="es">Los videos y publicaciones de cada mes son de ese mes: los que no uses no pasan al siguiente.</span><span data-l="en">Each month's videos and posts belong to that month: the ones you don't use don't carry over.</span></li>
         <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-shield"/></svg></span><span data-l="es">Tu página, tu dominio, tus redes y tus datos son tuyos.</span><span data-l="en">Your website, your domain, your social accounts and your data are yours.</span></li>
         <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-info"/></svg></span><span data-l="es">La pauta no es obligatoria: tenemos estrategias orgánicas. Si la quieres, va aparte, pagada directo a Meta o Google.</span><span data-l="en">Ads are optional: we have organic strategies. If you want them, they're paid separately, directly to Meta or Google.</span></li>
@@ -300,6 +355,7 @@
         <ul>
           <li><a href="#plan-basico"><span data-l="es">Básico</span><span data-l="en">Basic</span></a></li>
           <li><a href="#plan-max">Max</a></li>
+          <li><a href="#plan-plus">Max Plus</a></li>
           <li><a href="#plan-asesor"><span data-l="es">Con asesor</span><span data-l="en">With an advisor</span></a></li>
         </ul>
       </div>

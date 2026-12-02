@@ -14,7 +14,7 @@
   setTimeout(() => { shown = true; paint(); }, 600);
 })();
 
-/* Black Days de los agentes: Básico $129.000 y Max $380.000 (antes $169.000 y $449.000). Con asesor ($880.000) no entra.
+/* Black Days de los agentes: Básico $129.000, Max $380.000 y Max Plus $490.000 (antes $169.000, $449.000 y $590.000). Con asesor ($880.000) no entra.
    Termina el 12 de dic. de 2026 a las 23:59 (hora de Colombia), 12 días después de lanzarlo (30 nov.). Al pasar la fecha, las piezas [data-bd] se esconden
    y vuelven las [data-bd-off] (los precios normales), sin tocar el HTML. La cuenta regresiva va en [data-bd-count].
    La oferta de antes (Pack Lanzamiento, 26 nov. – 6 dic.) está en lanzamiento.js.pre-agentes.bak */
