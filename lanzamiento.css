@@ -82,6 +82,9 @@
 /* ---------- Tarjetas de planes ---------- */
 .lz-packs { display: grid; grid-template-columns: 1fr; gap: 16px; max-width: 1080px; margin-inline: auto; align-items: stretch; }
 @media (min-width: 780px) { .lz-packs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* los 3 planes: uno debajo del otro hasta que caben los tres */
+.lz-packs.lz-3 { grid-template-columns: 1fr; max-width: 620px; }
+@media (min-width: 1000px) { .lz-packs.lz-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 1180px; } }
 .lz-solo { max-width: 560px; margin-inline: auto; }
 
 .lz-pack {
@@ -176,17 +179,47 @@
 .lz-unico p + p { margin-top: 6px; }
 .lz-unico b { letter-spacing: .01em; }
 
-/* ---------- Black Days (oferta del Pack Lanzamiento; la fecha de cierre está en lanzamiento.js) ---------- */
-[data-bd][hidden], [data-bd-off][hidden] { display: none !important; }
-.bd-box { display: grid; gap: 10px; justify-items: start; }
-.bd-badge, .bd-chip {
-  display: inline-flex; align-items: center; border-radius: 999px; font-weight: 700; letter-spacing: .04em;
-  color: #fff; background: #0b0b0c; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
-}
-.bd-badge { height: 28px; padding: 0 12px; font-size: 12px; text-transform: uppercase; }
-.bd-chip { padding: 2px 9px; font-size: 11.5px; text-transform: uppercase; margin-right: 2px; }
-:where(html[data-theme="dark"]) .bd-badge, :where(html[data-theme="dark"]) .bd-chip { color: #000; background: #fff; }
+/* el precio normal, tachado, al lado del de hoy (Lanzamiento) */
 .lz-price .bd-old { font-size: clamp(18px, 2vw, 22px); color: var(--fg-3); text-decoration-thickness: 2px; font-variant-numeric: tabular-nums; }
-.lz-hero-note s { color: var(--fg-3); }
-.bd-timer { font-size: 14px; color: var(--fg-2); }
-.bd-timer b, .lz-hero-note [data-bd-count] { color: var(--fg); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* la forma de pago del plan, sin cifra (el precio se da por WhatsApp) */
+.lz-mode { margin-top: -6px; font-size: 15px; font-weight: 500; color: var(--fg-2); }
+
+/* páginas por nicho (hoteles, glampings, plagas, futbol): la etiqueta encima del título */
+.lz-nicho { margin-bottom: 18px; color: var(--accent); font-weight: 500; }
+.lz-nicho .ico { width: 18px; height: 18px; }
+@media (max-width: 860px) { .lz-nicho { margin-bottom: 12px; } .lz-nicho ~ .lz-hero-note { margin-right: 76px; } }   /* sin quedar debajo del botón flotante */
+
+/* ---------- Botones: llamativos con suavidad (2 dic. 2026) ----------
+   1) al pasar el mouse suben 2 px y al tocarlos se hunden un poco;
+   2) los de "Elegir…" y "Ver planes" van con un tono azul y borde, para que se vean como botones;
+   3) un brillo lento cruza los botones principales cada 7 segundos (no en la versión Lite ni con "reducir movimiento"). */
+.btn { transition: transform .6s var(--ease), translate .35s var(--ease), scale .2s var(--ease), background .3s, box-shadow .4s, color .3s; }
+.btn:active { scale: .97; }
+@media (hover: hover) { .btn:hover { translate: 0 -2px; } }
+.btn:hover .ico-l { transform: scale(1.12); }
+
+.lz-hero .btn-primary, .lz-pack .btn, .lz-center .btn, .lz-final .btn { --h: 56px; font-size: 16px; font-weight: 600; }
+
+.lz-hero .btn-glass, .lz-pack .btn-glass, .lz-center .btn-glass {
+  color: var(--accent); background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 12px 30px -18px rgba(31, 111, 229, .55);
+}
+.lz-hero .btn-glass::before, .lz-pack .btn-glass::before, .lz-center .btn-glass::before { content: none; }
+@media (hover: hover) {
+  .lz-pack .btn-glass:hover, .lz-hero .btn-glass:hover, .lz-center .btn-glass:hover { color: #fff; background: var(--accent); }
+  html[data-theme="dark"] :is(.lz-pack, .lz-hero, .lz-center) .btn-glass:hover { color: #000; }
+}
+
+:is(.lz-hero, .lz-pack, .lz-center, .lz-final) .btn-primary::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(110deg, transparent 42%, rgba(255, 255, 255, .38) 50%, transparent 58%) 130% 0 / 300% 100% no-repeat;
+  animation: lz-brillo 7s ease-in-out 2s infinite;
+}
+html[data-theme="dark"] :is(.lz-hero, .lz-pack, .lz-center, .lz-final) .btn-primary::after { background-image: linear-gradient(110deg, transparent 42%, rgba(31, 111, 229, .22) 50%, transparent 58%); }
+@keyframes lz-brillo { 0% { background-position: 130% 0; } 24%, 100% { background-position: -30% 0; } }
+html.lowend .btn-primary::after { content: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after { content: none !important; }
+  .btn:hover { translate: none; }
+}

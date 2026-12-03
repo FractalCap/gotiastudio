@@ -183,7 +183,7 @@
     });
   }
 
-  const navLinks = $$('.nav-links a');
+  const navLinks = $$('.nav-links a[href^="#"]');   // los enlaces a otras páginas (Blog) no cuentan
   const sectionIO = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;

@@ -5,10 +5,41 @@
   <url>
     <loc>https://gotiastudio.it.com/</loc>
   </url>
+  <!-- páginas por nicho: no se enlazan desde el inicio, pero sí salen en Google -->
+  <url>
+    <loc>https://gotiastudio.it.com/hoteles.html</loc>
+  </url>
+  <url>
+    <loc>https://gotiastudio.it.com/glampings.html</loc>
+  </url>
+  <url>
+    <loc>https://gotiastudio.it.com/plagas.html</loc>
+  </url>
+  <url>
+    <loc>https://gotiastudio.it.com/futbol.html</loc>
+  </url>
   <url>
     <loc>https://gotiastudio.it.com/politica-de-datos.html</loc>
   </url>
   <url>
     <loc>https://gotiastudio.it.com/terminos.html</loc>
   </url>
+  <!-- blog:inicio --><!-- lo escribe _armar-blog.py -->
+  <url>
+    <loc>https://gotiastudio.it.com/blog.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gotiastudio.it.com/como-atraer-clientes-a-mi-negocio.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gotiastudio.it.com/posicionamiento-web-trafico-y-trafficker.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.html</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <!-- blog:fin -->
 </urlset>

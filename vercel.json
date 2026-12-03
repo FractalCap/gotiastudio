@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/hoteles",
+      "destination": "/hoteles.html"
+    },
+    {
+      "source": "/glampings",
+      "destination": "/glampings.html"
+    },
+    {
+      "source": "/plagas",
+      "destination": "/plagas.html"
+    },
+    {
+      "source": "/futbol",
+      "destination": "/futbol.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/blog.html"
+    }
+  ]
+}

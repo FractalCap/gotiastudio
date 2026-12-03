@@ -1,0 +1,492 @@
+<!doctype html>
+<!-- Página por nicho. La arma _armar-nichos.py: cambia los textos allá, no aquí. No se enlaza desde index.html. -->
+<html lang="es" data-en-title="Get more people messaging your glamping — Gotiastudio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Más personas escribiendo a tu glamping — Gotiastudio</title>
+  <meta name="description" content="Para glampings, domos y cabañas: que te encuentren en Google, Maps y redes y te escriban por WhatsApp para reservar. Pide la demo de tu glamping.">
+  <meta name="theme-color" content="#eaf3ff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Que encuentren tu glamping y te escriban para reservar.">
+  <meta property="og:description" content="Para glampings, domos y cabañas: que te encuentren en Google, Maps y redes y te escriban por WhatsApp para reservar. Pide la demo de tu glamping.">
+  <!-- Vista previa al compartir por WhatsApp. La imagen es og-imagen.jpg,
+       que en la carpeta de GitHub queda en la raíz: por eso la ruta completa es /og-imagen.jpg -->
+  <link rel="canonical" href="https://gotiastudio.it.com/glampings.html">
+  <meta property="og:url" content="https://gotiastudio.it.com/glampings.html">
+  <meta property="og:site_name" content="Gotiastudio">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://gotiastudio.it.com/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Página web para tu negocio, conectada a tu WhatsApp · Gotiastudio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Que encuentren tu glamping y te escriban para reservar.">
+  <meta name="twitter:description" content="Para glampings, domos y cabañas: que te encuentren en Google, Maps y redes y te escriban por WhatsApp para reservar. Pide la demo de tu glamping.">
+  <meta name="twitter:image" content="https://gotiastudio.it.com/og-imagen.jpg">
+  <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-192.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+
+  <!-- la letra Manrope va en la web (sin pedirla a Google): carga antes y sin bloquear -->
+  <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="g-glass-alpha-480.webp" as="image" type="image/webp" fetchpriority="high"
+        imagesrcset="g-glass-alpha-480.webp 480w, g-glass-alpha.webp?v=2 648w" imagesizes="(max-width: 860px) 160px, 30vw">
+  <link rel="stylesheet" href="styles.css?v=95">
+  <link rel="stylesheet" href="lanzamiento.css?v=16">
+
+  <script>
+    // idioma: español o inglés. Se aplica antes de pintar, sin destello;
+    // aquí no se pregunta: empieza en español y se cambia con el botón EN. ?lang=en|es en el enlace lo fija.
+    (function () {
+      var r = document.documentElement, q = null, l = null;
+      r.dataset.esTitle = document.title;
+      try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+      if (q !== 'es' && q !== 'en') q = null;
+      try {
+        if (q) localStorage.setItem('gotia-lang', q);
+        l = q || localStorage.getItem('gotia-lang');
+      } catch (e) { l = q; }
+      if (l === 'en') { r.classList.add('lang-en'); r.lang = 'en'; document.title = r.dataset.enTitle; }
+    })();
+  </script>
+  <script>
+    // Desde nov. 2026 la web tiene una sola versión: la simple y rápida (html.lite), sin pantalla
+    // de carga ni 3D. Con un equipo de gama media-baja, internet lento o ahorro de datos, además
+    // todo quieto y sin desenfoques (html.lowend). La misma prueba está en paquetes.html.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js', 'lite');
+      var gotia = window.gotia = window.gotia || {};
+      function lowEnd() {
+        var n = navigator, c = n.connection || {};
+        var mq = function (q) { return matchMedia(q).matches; };
+        if (c.saveData || mq('(prefers-reduced-data: reduce)')) return 'ahorro de datos';
+        if (/2g|3g/.test(c.effectiveType || '')) return 'internet lento';
+        if (mq('(prefers-reduced-motion: reduce)')) return 'movimiento reducido';
+        if (n.deviceMemory && n.deviceMemory <= 4) return 'poca memoria';
+        // los equipos de Apple no dicen sus núcleos reales: ahí decide la prueba de fluidez (main.js)
+        var cores = n.hardwareConcurrency || 8;
+        if (!/Mac|iPhone|iPad|iPod/.test(n.platform || '') && cores <= (mq('(pointer: coarse)') ? 4 : 2)) return 'procesador';
+        try {
+          if (localStorage.getItem('gotia-gpu') === 'bajo') return 'gráficos';
+          if (Date.now() - Number(localStorage.getItem('gotia-lento')) < 2592e6) return 'iba lento';   // 30 días
+        } catch (e) {}
+        return '';
+      }
+      gotia.low = lowEnd();
+      if (gotia.low) root.classList.add('lowend');
+      // los enlaces viejos con ?version=3d|lite|esencial ya no cambian nada: se limpia la dirección
+      try {
+        sessionStorage.removeItem('gotia-version');
+        var params = new URLSearchParams(location.search);
+        if (params.has('version')) {
+          params.delete('version');
+          var rest = params.toString();
+          history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+        }
+      } catch (e) {}
+    })();
+    // modo negro: si el visitante lo eligió antes, se aplica antes de pintar nada (sin destello claro)
+    try {
+      if (localStorage.getItem('gotia-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#000000';
+        document.querySelector('meta[name="color-scheme"]').content = 'dark';
+      }
+    } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "name": "Más personas escribiendo a tu glamping",
+   "description": "Para glampings, domos y cabañas: que te encuentren en Google, Maps y redes y te escriban por WhatsApp para reservar. Pide la demo de tu glamping.",
+   "url": "https://gotiastudio.it.com/glampings.html",
+   "areaServed": "Colombia",
+   "audience": {
+    "@type": "BusinessAudience",
+    "name": "Glampings, domos y cabañas"
+   },
+   "provider": {
+    "@type": "Organization",
+    "@id": "https://gotiastudio.it.com/#organizacion",
+    "name": "Gotiastudio",
+    "alternateName": "Gotia Studio",
+    "url": "https://gotiastudio.it.com/",
+    "logo": "https://gotiastudio.it.com/favicon-192.png",
+    "image": "https://gotiastudio.it.com/og-imagen.jpg",
+    "description": "Agencia en Colombia para negocios locales: que te encuentren en Google, Google Maps y redes, te escriban por WhatsApp y no se te escape ningún cliente.",
+    "email": "gotiastudiocontacto@gmail.com",
+    "telephone": "+573027809730",
+    "areaServed": "Colombia",
+    "sameAs": [
+     "https://www.instagram.com/gotiastudio/"
+    ],
+    "contactPoint": {
+     "@type": "ContactPoint",
+     "contactType": "customer service",
+     "telephone": "+573027809730",
+     "email": "gotiastudiocontacto@gmail.com",
+     "availableLanguage": [
+      "es",
+      "en"
+     ]
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Esto reemplaza a Airbnb o Booking?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Es un camino más: las personas te escriben directo a tu WhatsApp y tú cierras la reserva. Puedes seguir en esas plataformas al mismo tiempo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Y si es difícil llegar a mi glamping?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Revisamos contigo que la ubicación en Google Maps sea la correcta y ponemos en tu página cómo llegar, paso a paso."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Tengo que pagar algo cada mes?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Con Lanzamiento, no: es un pago único. Crecimiento y Aceleradora son mensuales y sin permanencia: si no quieres seguir, no pagas el mes siguiente."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Me garantizan resultados?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No prometemos una cifra, porque también depende de tu negocio y de plataformas como Google. Sí te mostramos cuántas personas te visitaron y te escribieron: cada 3 días en Lanzamiento, cada mes en Crecimiento y cada semana en Aceleradora."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+<!-- ============ SVG sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="5" width="3" height="12" rx="1"/><rect x="16" y="8.5" width="3" height="8.5" rx="1"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.3 8.3 0 1 1 8.3 19z"/><path d="M9.2 8.6c-.2 2.9 3.1 6.3 6.1 6.2l.9-1.6-1.9-1-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1-1-1.9z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5L7 7M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18.5V6M3 15.5h18M21 18.5v-5a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="2"/></symbol>
+  <symbol id="i-tent" viewBox="0 0 24 24"><path d="M12 5L3 19.5h18zM12 11l-4 8.5M12 11l4 8.5M10.8 3.2L12 5l1.2-1.8"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="11.5" rx="4"/><path d="M9.5 8.3a2.5 2.5 0 0 1 5 0M12 11v8M8 12H4M8 16l-3.5 2M16 12h4M16 16l3.5 2M9.5 5L8 3M14.5 5L16 3"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2l3.6 2.6-1.4 4.2H9.8l-1.4-4.2zM12 8.2V3.5M15.6 10.8l4.5-1.5M14.2 15l2.7 3.9M9.8 15l-2.7 3.9M8.4 10.8L3.9 9.3"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span data-l="es">Saltar al contenido</span><span data-l="en">Skip to content</span></a>
+
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <nav class="nav-inner glass" aria-label="Principal">
+    <a href="#top" class="brand" aria-label="Gotiastudio, inicio" data-aria-en="Gotiastudio, home">
+      <img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async">
+      <span class="brand-word">Gotia<span>studio</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#como-funciona"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a></li>
+      <li><a href="#resultados"><span data-l="es">Resultados</span><span data-l="en">Results</span></a></li>
+      <li><a href="#ideas"><span data-l="es">Ideas</span><span data-l="en">Ideas</span></a></li>
+      <li><a href="#precios"><span data-l="es">Planes</span><span data-l="en">Plans</span></a></li>
+      <li><a href="#faq"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a></li>
+    </ul>
+    <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar a inglés" data-aria-en="Switch to Spanish" title="Español / English"><span data-l="es">EN</span><span data-l="en">ES</span></button>
+    <button class="theme-toggle" type="button" aria-label="Modo negro" data-aria-en="Dark mode" aria-pressed="false" title="Cambiar a negro">
+      <svg class="ico ico-moon"><use href="#i-moon"/></svg>
+      <svg class="ico ico-sun"><use href="#i-sun"/></svg>
+    </button>
+    <a href="#" class="btn btn-primary btn-sm nav-cta" data-wa="Hola, tengo un glamping y quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I have a glamping and I want to see the demo for my business. It&#x27;s called: "><span data-l="es">Ver mi demo</span><span data-l="en">See my demo</span></a>
+    <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu glass" id="mobile-menu">
+    <a href="#como-funciona"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a>
+    <a href="#resultados"><span data-l="es">Resultados</span><span data-l="en">Results</span></a>
+    <a href="#ideas"><span data-l="es">Ideas</span><span data-l="en">Ideas</span></a>
+    <a href="#precios"><span data-l="es">Planes</span><span data-l="en">Plans</span></a>
+    <a href="#faq"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a>
+    <a href="#" class="btn btn-primary" data-wa="Hola, tengo un glamping y quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I have a glamping and I want to see the demo for my business. It&#x27;s called: "><span data-l="es">Quiero ver la demo de mi glamping</span><span data-l="en">I want to see my glamping demo</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 1. PORTADA ============ -->
+  <section class="hero lz-hero" id="top">
+    <!-- la "G" de cristal de la marca, como imagen fija -->
+    <div class="hero-g" aria-hidden="true">
+      <i class="hero-g-halo"></i>
+      <img src="g-glass-alpha.webp?v=2" srcset="g-glass-alpha-480.webp 480w, g-glass-alpha.webp?v=2 648w" sizes="(max-width: 860px) 160px, 30vw" alt="" width="648" height="608" decoding="async" fetchpriority="high">
+      <span class="lb" style="--s:13cqw;left:92%;top:4%"></span>
+      <span class="lb far" style="--s:8cqw;left:6%;top:90%"></span>
+      <span class="lb" style="--s:4cqw;left:24%;top:2%"></span>
+      <span class="lb" style="--s:3cqw;left:97%;top:72%"></span>
+    </div>
+
+    <div class="container hero-content">
+      <p class="chip glass lz-nicho" data-hero style="--i:1"><svg class="ico"><use href="#i-tent"/></svg><span data-l="es">Para glampings, domos y cabañas</span><span data-l="en">For glampings, domes and cabins</span></p>
+      <h1 class="hero-title" data-split><span data-l="es">Que encuentren tu glamping y <em>te escriban para reservar.</em></span><span data-l="en">Get your glamping found and <em>get booking messages.</em></span></h1>
+      <p class="hero-lead" data-hero style="--i:3"><span data-l="es">Trabajamos para que tu glamping aparezca en Google, Google Maps y redes, y para que las preguntas lleguen directo a tu WhatsApp, con respuesta al instante. Primero te lo mostramos con tu propio glamping.</span><span data-l="en">We work so your glamping shows up on Google, Google Maps and social media, and questions come straight to your WhatsApp with an instant reply. First, we show you with your own glamping.</span></p>
+      <div class="hero-actions" data-hero style="--i:4">
+        <a href="#" class="btn btn-primary" data-wa="Hola, tengo un glamping y quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I have a glamping and I want to see the demo for my business. It&#x27;s called: "><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero ver la demo de mi glamping</span><span data-l="en">I want to see my glamping demo</span></a>
+        <a href="#precios" class="btn btn-glass glass"><span data-l="es">Ver planes</span><span data-l="en">See plans</span> <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="lz-hero-note" data-hero style="--i:5"><span class="pulse" aria-hidden="true"></span><span><span data-l="es"><strong>+200 posibles clientes</strong> para Hotel Cabaleon en 9 días de contenido</span><span data-l="en"><strong>200+ potential customers</strong> for Hotel Cabaleon in 9 days of content</span></span></p>
+    </div>
+  </section>
+
+  <!-- ============ 2. CÓMO FUNCIONA ============ -->
+  <section class="section lz-sec" id="como-funciona">
+    <div class="container">
+      <header class="lz-head">
+        <p class="eyebrow"><span data-l="es">3 pasos</span><span data-l="en">3 steps</span></p>
+        <h2 class="h2"><span data-l="es">Cómo <em>funciona.</em></span><span data-l="en">How it <em>works.</em></span></h2>
+      </header>
+      <div class="steps steps-3" id="steps">
+        <div class="steps-line" aria-hidden="true"></div>
+        <article class="step">
+          <span class="step-dot"><svg class="ico"><use href="#i-search"/></svg></span>
+          <small>01</small>
+          <h3><span data-l="es">Te encuentran</span><span data-l="en">They find you</span></h3>
+          <p><span data-l="es">“Glamping con jacuzzi”, “plan romántico cerca de mí”: trabajamos para que el tuyo aparezca en Google, Google Maps y redes.</span><span data-l="en">“Glamping with a hot tub”, “romantic getaway near me”: we work so yours shows up on Google, Google Maps and social media.</span></p>
+        </article>
+        <article class="step">
+          <span class="step-dot"><svg class="ico"><use href="#i-wa"/></svg></span>
+          <small>02</small>
+          <h3><span data-l="es">Te escriben</span><span data-l="en">They message you</span></h3>
+          <p><span data-l="es">“¿Qué incluye?” “¿Tienen libre el sábado?” “¿Cómo llego?” Todo llega a tu WhatsApp, con una respuesta automática al instante.</span><span data-l="en">“What's included?” “Is Saturday available?” “How do I get there?” It all reaches your WhatsApp, with an instant automatic reply.</span></p>
+        </article>
+        <article class="step">
+          <span class="step-dot"><svg class="ico"><use href="#i-cal"/></svg></span>
+          <small>03</small>
+          <h3><span data-l="es">No se te escapan</span><span data-l="en">They don't slip away</span></h3>
+          <p><span data-l="es">Desde Crecimiento: un recordatorio a quien preguntó y no reservó y, después de la estadía, pedimos la reseña.</span><span data-l="en">From Growth: a reminder for those who asked but didn't book and, after the stay, we ask for the review.</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. RESULTADOS (los mismos de index.html) ============ -->
+  <section class="section lz-sec" id="resultados">
+    <div class="container">
+      <header class="lz-head">
+        <p class="eyebrow"><span data-l="es">Caso real</span><span data-l="en">Real case</span></p>
+        <h2 class="h2"><span data-l="es">Lo que ya <em>logramos.</em></span><span data-l="en">What we've <em>achieved.</em></span></h2>
+      </header>
+      <div class="casos">
+        <article class="caso glass is-featured" id="caso-hotel">
+          <span class="lz-tag"><span data-l="es">Hotel</span><span data-l="en">Hotel</span></span>
+          <p class="caso-kicker">Hotel Cabaleon</p>
+          <p class="caso-num" data-l="es">+200</p>
+          <p class="caso-num" data-l="en">200+</p>
+          <!-- +200 posibles clientes en 9 días de contenido: dato de Gotiastudio (2 dic. 2026). Seguidores y vistas: la cuenta llevaba 2 semanas (20 nov. 2026) -->
+          <p class="caso-txt" data-l="es"><strong>posibles clientes</strong> en solo 9 días de contenido.</p>
+          <p class="caso-txt" data-l="en"><strong>potential customers</strong> in just 9 days of content.</p>
+          <p class="caso-nota"><span data-l="es">Además, 905 seguidores nuevos y 528.270 vistas de video en 2 semanas. Escríbeles y pregúntales por Gotia Studio.</span><span data-l="en">Plus 905 new followers and 528,270 video views in 2 weeks. Message them and ask about Gotia Studio.</span></p>
+          <a class="btn btn-glass glass btn-sm caso-ig" href="https://www.instagram.com/cabaleonhoteltena/" target="_blank" rel="noopener"><svg class="ico ico-l"><use href="#i-ig"/></svg>@cabaleonhoteltena</a>
+        </article>
+      </div>
+      <div class="lz-center">
+        <a href="#" class="btn btn-primary" data-wa="Hola, quiero ver las capturas y saber cómo lograron sus resultados" data-wa-en="Hi, I'd like to see the screenshots and know how you got those results"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Pídenos las capturas</span><span data-l="en">Ask us for the screenshots</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. IDEAS PARA ESTE NICHO ============ -->
+  <section class="section lz-sec" id="ideas">
+    <div class="container">
+      <header class="lz-head">
+        <p class="eyebrow"><span data-l="es">Ideas</span><span data-l="en">Ideas</span></p>
+        <h2 class="h2"><span data-l="es">Pensado <em>para un glamping.</em></span><span data-l="en">Made <em>for a glamping.</em></span></h2>
+      </header>
+      <div class="lz-packs">
+        <article class="lz-pack glass">
+          <h3 class="lz-name"><span data-l="es">Tu página</span><span data-l="en">Your website</span></h3>
+          <p class="lz-for"><span data-l="es">Lo que puede mostrar:</span><span data-l="en">What it can show:</span></p>
+          <ul class="lz-inc">
+            <li><span data-l="es">Cada domo o cabaña, con sus fotos</span><span data-l="en">Each dome or cabin, with its photos</span></li>
+            <li><span data-l="es">Lo que incluye la noche</span><span data-l="en">What's included in the stay</span></li>
+            <li><span data-l="es">Cómo llegar y cómo está la vía</span><span data-l="en">How to get there and road conditions</span></li>
+            <li><span data-l="es">Planes de aniversario, cumpleaños o pedida de mano</span><span data-l="en">Anniversary, birthday or proposal packages</span></li>
+            <li><span data-l="es">Clima y qué llevar</span><span data-l="en">Weather and what to bring</span></li>
+            <li><span data-l="es">Tu Registro Nacional de Turismo a la vista</span><span data-l="en">Your tourism registration, in plain sight</span></li>
+          </ul>
+        </article>
+        <article class="lz-pack glass">
+          <h3 class="lz-name"><span data-l="es">Tus videos</span><span data-l="en">Your videos</span></h3>
+          <p class="lz-for"><span data-l="es">El plan Lanzamiento trae 15. Algunas ideas:</span><span data-l="en">The Launch plan includes 15. Some ideas:</span></p>
+          <ul class="lz-inc">
+            <li><span data-l="es">La llegada: del carro al domo</span><span data-l="en">The arrival: from the car to the dome</span></li>
+            <li><span data-l="es">La noche, la fogata y las estrellas</span><span data-l="en">The night, the campfire and the stars</span></li>
+            <li><span data-l="es">El desayuno con esa vista</span><span data-l="en">Breakfast with that view</span></li>
+            <li><span data-l="es">24 horas en tu glamping</span><span data-l="en">24 hours at your glamping</span></li>
+            <li><span data-l="es">Así se prepara una sorpresa de aniversario</span><span data-l="en">How an anniversary surprise is set up</span></li>
+            <li><span data-l="es">Lo que nadie te cuenta antes de ir a un glamping</span><span data-l="en">What nobody tells you before going glamping</span></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. LOS 3 PLANES, en corto (completos en paquetes.html) ============ -->
+  <section class="section lz-sec" id="precios">
+    <div class="container">
+      <header class="lz-head">
+        <p class="eyebrow"><span data-l="es">Planes</span><span data-l="en">Plans</span></p>
+        <h2 class="h2"><span data-l="es">Elige <em>cómo empezar.</em></span><span data-l="en">Choose <em>how to start.</em></span></h2>
+        <p class="lead"><span data-l="es">Toca el que más te sirva y te enviamos el precio por WhatsApp.</span><span data-l="en">Tap the one that suits you best and we'll send you the price on WhatsApp.</span></p>
+      </header>
+      <div class="lz-packs lz-3">
+        <article class="lz-pack glass">
+          <h3 class="lz-name"><span data-l="es">Lanzamiento</span><span data-l="en">Launch</span></h3>
+          <p class="lz-mode"><span data-l="es">Pago único</span><span data-l="en">One-time payment</span></p>
+          <p class="lz-for"><span data-l="es">Para que te empiecen a encontrar y a escribir, con tu página y 15 videos para publicar en redes.</span><span data-l="en">So people start finding you and messaging you, with your website and 15 videos to post on social media.</span></p>
+          <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, tengo un glamping y elegí el plan Lanzamiento. ¿Me cuentas el precio?" data-wa-en="Hi, I have a glamping and I chose the Launch plan (Lanzamiento). Can you tell me the price?"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Elegir Lanzamiento</span><span data-l="en">Choose Launch</span></a>
+        </article>
+        <article class="lz-pack glass is-featured">
+          <span class="lz-tag"><span data-l="es">Recomendado</span><span data-l="en">Recommended</span></span>
+          <h3 class="lz-name"><span data-l="es">Crecimiento</span><span data-l="en">Growth</span></h3>
+          <p class="lz-mode"><span data-l="es">Al mes, sin permanencia</span><span data-l="en">Per month, no commitment</span></p>
+          <p class="lz-for"><span data-l="es">Para que te sigan encontrando cada mes y todos tus interesados reciban seguimiento.</span><span data-l="en">So people keep finding you every month and every lead gets a follow-up.</span></p>
+          <a href="#" class="btn btn-primary btn-block" data-wa="Hola, tengo un glamping y elegí el plan Crecimiento. ¿Me cuentas el precio?" data-wa-en="Hi, I have a glamping and I chose the Growth plan (Crecimiento). Can you tell me the price?"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Elegir Crecimiento</span><span data-l="en">Choose Growth</span></a>
+        </article>
+        <article class="lz-pack glass">
+          <h3 class="lz-name"><span data-l="es">Aceleradora</span><span data-l="en">Accelerator</span></h3>
+          <p class="lz-mode"><span data-l="es">Al mes, sin permanencia</span><span data-l="en">Per month, no commitment</span></p>
+          <p class="lz-for"><span data-l="es">Para crecer rápido: de 60 a 90 videos al mes en 4 redes y manejo de tus anuncios (el presupuesto va aparte).</span><span data-l="en">To grow fast: 60 to 90 videos a month on 4 social networks and ad management (the budget is separate).</span></p>
+          <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, tengo un glamping y elegí el plan Aceleradora. ¿Me cuentas el precio?" data-wa-en="Hi, I have a glamping and I chose the Accelerator plan (Aceleradora). Can you tell me the price?"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Elegir Aceleradora</span><span data-l="en">Choose Accelerator</span></a>
+        </article>
+      </div>
+      <p class="lz-line"><span data-l="es">¿Necesitas reservas, catálogo o pagos en línea? Lo hacemos a la medida.</span><span data-l="en">Need bookings, a catalog or online payments? We make it custom.</span> <a href="#" data-wa="Hola, necesito algo a la medida (reservas, catálogo o pagos en línea)" data-wa-en="Hi, I need something custom (bookings, catalog or online payments)"><span data-l="es">Escríbenos.</span><span data-l="en">Message us.</span></a></p>
+      <div class="lz-center">
+        <a href="paquetes.html" class="btn btn-glass glass"><span data-l="es">Todo lo que incluye cada plan</span><span data-l="en">Everything each plan includes</span> <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. PREGUNTAS (las mismas van en los datos para Google, en el <head>) ============ -->
+  <section class="section lz-sec" id="faq">
+    <div class="container faq lz-faq">
+      <div class="faq-copy">
+        <p class="eyebrow"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></p>
+        <h2 class="h2"><span data-l="es">Lo que más nos <em>preguntan.</em></span><span data-l="en">What people <em>ask us most.</em></span></h2>
+        <p class="lead"><span data-l="es">¿Otra duda?</span><span data-l="en">Another question?</span> <a href="#" data-wa="Hola, tengo un glamping y tengo una pregunta" data-wa-en="Hi, I have a glamping and I have a question"><span data-l="es">Escríbenos por WhatsApp</span><span data-l="en">Message us on WhatsApp</span></a>.</p>
+      </div>
+      <div class="faq-list">
+        <details class="qa glass">
+          <summary><span data-l="es">¿Esto reemplaza a Airbnb o Booking?</span><span data-l="en">Does this replace Airbnb or Booking?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">No. Es un camino más: las personas te escriben directo a tu WhatsApp y tú cierras la reserva. Puedes seguir en esas plataformas al mismo tiempo.</span><span data-l="en">No. It's one more channel: people message you directly on WhatsApp and you close the booking. You can stay on those platforms at the same time.</span></div>
+        </details>
+        <details class="qa glass">
+          <summary><span data-l="es">¿Y si es difícil llegar a mi glamping?</span><span data-l="en">What if my glamping is hard to reach?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">Revisamos contigo que la ubicación en Google Maps sea la correcta y ponemos en tu página cómo llegar, paso a paso.</span><span data-l="en">We check with you that the Google Maps location is right, and your website explains how to get there, step by step.</span></div>
+        </details>
+        <details class="qa glass">
+          <summary><span data-l="es">¿Tengo que pagar algo cada mes?</span><span data-l="en">Do I have to pay anything monthly?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">Con Lanzamiento, no: es un pago único. Crecimiento y Aceleradora son mensuales y sin permanencia: si no quieres seguir, no pagas el mes siguiente.</span><span data-l="en">Not with Launch: it's a one-time payment. Growth and Accelerator are monthly with no commitment: if you don't want to continue, you don't pay for the next month.</span></div>
+        </details>
+        <details class="qa glass">
+          <summary><span data-l="es">¿Me garantizan resultados?</span><span data-l="en">Do you guarantee results?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">No prometemos una cifra, porque también depende de tu negocio y de plataformas como Google. Sí te mostramos cuántas personas te visitaron y te escribieron: cada 3 días en Lanzamiento, cada mes en Crecimiento y cada semana en Aceleradora.</span><span data-l="en">We don't promise a number, because it also depends on your business and on platforms like Google. We do show you how many people visited and messaged you: every 3 days with Launch, monthly with Growth and weekly with Accelerator.</span></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. CIERRE ============ -->
+  <section class="section lz-sec" id="contacto">
+    <div class="container">
+      <div class="lz-final glass">
+        <span class="bubble" style="--s:160px;right:-70px;top:-80px" aria-hidden="true"></span>
+        <span class="bubble" style="--s:56px;left:-18px;bottom:-22px;--dur:10s" aria-hidden="true"></span>
+        <h2 class="h2"><span data-l="es">Mira primero cómo se vería <em>tu glamping.</em></span><span data-l="en">First, see how <em>your glamping</em> would look.</span></h2>
+        <a href="#" class="btn btn-primary" data-wa="Hola, tengo un glamping y quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I have a glamping and I want to see the demo for my business. It&#x27;s called: "><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero ver la demo de mi glamping</span><span data-l="en">I want to see my glamping demo</span></a>
+        <p class="lz-ig"><span data-l="es">o en Instagram:</span><span data-l="en">or on Instagram:</span> <a href="#" data-ig><span data-ig-user>@gotiastudio</span></a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand"><img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async"><span class="brand-word">Gotia<span>studio</span></span></a>
+        <p><span data-l="es">Que te encuentren, te escriban y no se te escape ningún cliente.</span><span data-l="en">Get found, get messages and let no customer slip away.</span></p>
+      </div>
+      <div>
+        <h3><span data-l="es">En esta página</span><span data-l="en">On this page</span></h3>
+        <ul>
+          <li><a href="#como-funciona"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a></li>
+          <li><a href="#resultados"><span data-l="es">Resultados</span><span data-l="en">Results</span></a></li>
+          <li><a href="#ideas"><span data-l="es">Ideas</span><span data-l="en">Ideas</span></a></li>
+          <li><a href="#precios"><span data-l="es">Planes</span><span data-l="en">Plans</span></a></li>
+          <li><a href="#faq"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="es">Planes</span><span data-l="en">Plans</span></h3>
+        <ul>
+          <li><a href="paquetes.html#plan-lanzamiento"><span data-l="es">Lanzamiento</span><span data-l="en">Launch</span></a></li>
+          <li><a href="paquetes.html#plan-crecimiento"><span data-l="es">Crecimiento</span><span data-l="en">Growth</span></a></li>
+          <li><a href="paquetes.html#plan-aceleradora"><span data-l="es">Aceleradora</span><span data-l="en">Accelerator</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="es">Contacto</span><span data-l="en">Contact</span></h3>
+        <ul>
+          <li><a href="#" data-wa="Hola, quiero más información" data-wa-en="Hi, I'd like more information">WhatsApp</a></li>
+          <li><a href="#" data-ig>Instagram</a></li>
+          <li><a href="mailto:gotiastudiocontacto@gmail.com">gotiastudiocontacto@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Gotiastudio</div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Gotiastudio. <span data-l="es">Todos los derechos reservados.</span><span data-l="en">All rights reserved.</span></span>
+      <span class="footer-legal"><a href="politica-de-datos.html"><span data-l="es">Política de datos</span><span data-l="en">Privacy policy (in Spanish)</span></a> · <a href="terminos.html"><span data-l="es">Términos y condiciones</span><span data-l="en">Terms and conditions</span></a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" data-wa="Hola, tengo un glamping y tengo una pregunta" data-wa-en="Hi, I have a glamping and I have a question" aria-label="¿Dudas? Escríbenos por WhatsApp" data-aria-en="Questions? Message us on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg><span><span data-l="es">¿Dudas? Escríbenos</span><span data-l="en">Questions? Message us</span></span></a>
+
+<script src="idioma.js?v=1" defer></script>
+<script src="contacto.js?v=6" defer></script>
+<script src="supabase-config.js?v=2" defer></script>
+<script src="analytics.js?v=14" defer></script>
+<script src="main.js?v=39" defer></script>
+<script src="lanzamiento.js?v=4" defer></script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!doctype html>
+<!-- La arma _armar-blog.py: cambia los textos allá, no aquí. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marketing digital y CRM para negocios: guía práctica</title>
+  <meta name="description" content="Marketing digital y CRM para negocios locales: qué es un CRM, cuándo lo necesitas, qué debe guardar y cómo usarlo para no perder más clientes.">
+  <link rel="canonical" href="https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.html">
+  <meta name="theme-color" content="#eaf3ff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Marketing digital y CRM para negocios: guía práctica">
+  <meta property="og:description" content="Marketing digital y CRM para negocios locales: qué es un CRM, cuándo lo necesitas, qué debe guardar y cómo usarlo para no perder más clientes.">
+  <meta property="og:url" content="https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.html">
+  <meta property="og:site_name" content="Gotiastudio">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Esquema: los mensajes de Google, redes, anuncios y recomendados se guardan en un CRM">
+  <meta property="article:published_time" content="2026-12-03">
+  <meta name="author" content="Equipo Gotia Studio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Marketing digital y CRM para negocios: guía práctica">
+  <meta name="twitter:description" content="Marketing digital y CRM para negocios locales: qué es un CRM, cuándo lo necesitas, qué debe guardar y cómo usarlo para no perder más clientes.">
+  <meta name="twitter:image" content="https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.jpg">
+  <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-192.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+
+  <!-- la letra Manrope va en la web (sin pedirla a Google): carga antes y sin bloquear -->
+  <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=95">
+  <link rel="stylesheet" href="lanzamiento.css?v=16">
+  <link rel="stylesheet" href="blog.css?v=2">
+
+  <script>
+    // Desde nov. 2026 la web tiene una sola versión: la simple y rápida (html.lite), sin pantalla
+    // de carga ni 3D. Con un equipo de gama media-baja, internet lento o ahorro de datos, además
+    // todo quieto y sin desenfoques (html.lowend). Copiado de index.html.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js', 'lite');
+      var gotia = window.gotia = window.gotia || {};
+      function lowEnd() {
+        var n = navigator, c = n.connection || {};
+        var mq = function (q) { return matchMedia(q).matches; };
+        if (c.saveData || mq('(prefers-reduced-data: reduce)')) return 'ahorro de datos';
+        if (/2g|3g/.test(c.effectiveType || '')) return 'internet lento';
+        if (mq('(prefers-reduced-motion: reduce)')) return 'movimiento reducido';
+        if (n.deviceMemory && n.deviceMemory <= 4) return 'poca memoria';
+        // los equipos de Apple no dicen sus núcleos reales: ahí decide la prueba de fluidez (main.js)
+        var cores = n.hardwareConcurrency || 8;
+        if (!/Mac|iPhone|iPad|iPod/.test(n.platform || '') && cores <= (mq('(pointer: coarse)') ? 4 : 2)) return 'procesador';
+        try {
+          if (localStorage.getItem('gotia-gpu') === 'bajo') return 'gráficos';
+          if (Date.now() - Number(localStorage.getItem('gotia-lento')) < 2592e6) return 'iba lento';   // 30 días
+        } catch (e) {}
+        return '';
+      }
+      gotia.low = lowEnd();
+      if (gotia.low) root.classList.add('lowend');
+      // los enlaces viejos con ?version=3d|lite|esencial ya no cambian nada: se limpia la dirección
+      try {
+        sessionStorage.removeItem('gotia-version');
+        var params = new URLSearchParams(location.search);
+        if (params.has('version')) {
+          params.delete('version');
+          var rest = params.toString();
+          history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+        }
+      } catch (e) {}
+    })();
+    // modo negro: si el visitante lo eligió antes, se aplica antes de pintar nada (sin destello claro)
+    try {
+      if (localStorage.getItem('gotia-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#000000';
+        document.querySelector('meta[name="color-scheme"]').content = 'dark';
+      }
+    } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://gotiastudio.it.com/#organizacion",
+   "name": "Gotiastudio",
+   "alternateName": "Gotia Studio",
+   "url": "https://gotiastudio.it.com/",
+   "logo": "https://gotiastudio.it.com/favicon-192.png",
+   "image": "https://gotiastudio.it.com/og-imagen.jpg",
+   "description": "Agencia en Colombia para negocios locales: que te encuentren en Google, Google Maps y redes, te escriban por WhatsApp y no se te escape ningún cliente.",
+   "email": "gotiastudiocontacto@gmail.com",
+   "telephone": "+573027809730",
+   "areaServed": "Colombia",
+   "sameAs": [
+    "https://www.instagram.com/gotiastudio/"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+573027809730",
+    "email": "gotiastudiocontacto@gmail.com",
+    "availableLanguage": [
+     "es",
+     "en"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://gotiastudio.it.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://gotiastudio.it.com/blog.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Marketing digital y CRM para negocios: que no se te pierda ningún cliente",
+     "item": "https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.html"
+    }
+   ]
+  },
+  {
+   "@type": "BlogPosting",
+   "@id": "https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.html#articulo",
+   "mainEntityOfPage": "https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.html",
+   "headline": "Marketing digital y CRM para negocios: guía práctica",
+   "description": "Marketing digital y CRM para negocios locales: qué es un CRM, cuándo lo necesitas, qué debe guardar y cómo usarlo para no perder más clientes.",
+   "inLanguage": "es-CO",
+   "image": "https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.jpg",
+   "datePublished": "2026-12-03",
+   "dateModified": "2026-12-03",
+   "wordCount": 1257,
+   "author": {
+    "@type": "Organization",
+    "name": "Equipo Gotia Studio",
+    "url": "https://gotiastudio.it.com/"
+   },
+   "publisher": {
+    "@id": "https://gotiastudio.it.com/#organizacion"
+   },
+   "isPartOf": {
+    "@type": "Blog",
+    "@id": "https://gotiastudio.it.com/blog.html#blog",
+    "name": "Blog de Gotiastudio"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Qué es un CRM en palabras simples?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Es un sistema para guardar a tus clientes e interesados en un solo lugar, con lo que preguntaron, en qué va cada uno y cuándo debes volver a escribirles."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Un negocio pequeño necesita un CRM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí, si recibes más mensajes de los que puedes recordar. No tiene que ser complicado: una lista con nombre, WhatsApp, necesidad, estado y próximo paso ya ayuda."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿WhatsApp Business es un CRM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No del todo. Tiene etiquetas y respuestas rápidas que ayudan a organizarte, pero no está hecho para ver con facilidad de dónde llegó cada cliente ni cuántos compraron."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué es un CRM personalizado?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Es un CRM armado con los pasos y los datos de tu negocio. Por ejemplo, un hotel ve fechas y huéspedes, y una empresa de control de plagas ve visitas y refuerzos."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué plan de Gotia Studio incluye CRM?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "El plan Crecimiento incluye CRM personalizado. El plan Aceleradora trae todo lo de Crecimiento y además CRM automatizado, que guarda a cada interesado y hace el seguimiento solo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo ayuda un CRM a mi marketing digital?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Te muestra qué canal trae clientes que compran, no solo mensajes. Con eso decides mejor si poner más esfuerzo en Google, en videos o en anuncios."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+<!-- ============ SVG sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="5" width="3" height="12" rx="1"/><rect x="16" y="8.5" width="3" height="8.5" rx="1"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.3 8.3 0 1 1 8.3 19z"/><path d="M9.2 8.6c-.2 2.9 3.1 6.3 6.1 6.2l.9-1.6-1.9-1-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1-1-1.9z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5L7 7M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <nav class="nav-inner glass" aria-label="Principal">
+    <a href="index.html" class="brand" aria-label="Gotiastudio, inicio">
+      <img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async">
+      <span class="brand-word">Gotia<span>studio</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#resultados">Resultados</a></li>
+      <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+      <li><a href="index.html#precios">Planes</a></li>
+      <li><a href="index.html#faq">Preguntas</a></li>
+      <li><a href="index.html#socios">Socios</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+    </ul>
+    <button class="theme-toggle" type="button" aria-label="Modo negro" aria-pressed="false" title="Cambiar a negro">
+      <svg class="ico ico-moon"><use href="#i-moon"/></svg>
+      <svg class="ico ico-sun"><use href="#i-sun"/></svg>
+    </button>
+    <a href="#" class="btn btn-primary btn-sm nav-cta" data-wa="Hola, quiero ver la demo de mi negocio. Se llama: ">Ver mi demo</a>
+    <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu glass" id="mobile-menu">
+    <a href="index.html#resultados">Resultados</a>
+    <a href="index.html#como-funciona">Cómo funciona</a>
+    <a href="index.html#precios">Planes</a>
+    <a href="paquetes.html">Todo sobre los planes</a>
+    <a href="index.html#faq">Preguntas</a>
+    <a href="index.html#socios">Conviértete en socio</a>
+    <a href="blog.html" aria-current="page">Blog</a>
+    <a href="#" class="btn btn-primary" data-wa="Hola, quiero ver la demo de mi negocio. Se llama: ">Quiero ver la demo de mi negocio</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <article class="bl-top container" id="articulo">
+    <div class="bl-wrap">
+      <nav class="bl-crumbs" aria-label="Ruta"><a href="index.html">Inicio</a><span aria-hidden="true">/</span><a href="blog.html">Blog</a></nav>
+      <h1>Marketing digital y CRM para negocios: <em>que no se te pierda ningún cliente</em></h1>
+      <p class="bl-meta"><span>Por Equipo Gotia Studio</span><span><time datetime="2026-12-03">3 de diciembre de 2026</time></span><span>6 min de lectura</span></p>
+      <div class="bl-body">
+<div class="bl-answer"><small>Respuesta corta</small><p>El marketing digital trae interesados y el CRM los organiza: guarda quién te escribió, qué necesita, de dónde llegó y cuándo volver a escribirle. Puedes empezar con una hoja de cálculo y pasar a un CRM personalizado cuando lleguen más mensajes.</p></div>
+<p>El <b>marketing digital</b> trae personas interesadas y el <b>CRM</b> evita que se te pierdan. Muchos negocios invierten en lo primero y olvidan lo segundo: llegan mensajes, se contestan algunos y el resto queda enterrado en el chat. En esta guía vas a ver cómo unir las dos cosas, aunque hoy solo tengas un celular y un cuaderno.</p>
+<img class="bl-cover" src="marketing-digital-y-crm-para-negocios.webp" alt="Esquema: los mensajes de Google, redes, anuncios y recomendados se guardan en un CRM" width="1200" height="630" loading="lazy" decoding="async">
+<nav class="bl-toc glass" aria-label="Contenido"><small>Contenido</small><ol>
+<li><a href="#marketing">Qué es el marketing digital para un negocio local</a></li>
+<li><a href="#crm">Qué es un CRM y para qué sirve</a></li>
+<li><a href="#senales">Señales de que tu negocio necesita un CRM</a></li>
+<li><a href="#datos">Qué debe guardar el CRM de un negocio pequeño</a></li>
+<li><a href="#personalizado">CRM personalizado o genérico: cuál elegir</a></li>
+<li><a href="#unir">Cómo unir marketing, posicionamiento y CRM</a></li>
+<li><a href="#mensajes">Mensajes de seguimiento que puedes copiar</a></li>
+<li><a href="#plan">Plan de una semana para organizar tus clientes</a></li>
+<li><a href="#errores">Errores comunes con el marketing y el CRM</a></li>
+<li><a href="#preguntas">Preguntas frecuentes</a></li>
+</ol></nav>
+
+
+<h2 id="marketing">Qué es el marketing digital para un negocio local</h2>
+<p><b>El marketing digital es todo lo que haces en internet para que te encuentren, confíen en ti y te compren.</b> No es solo publicar en Instagram. Para un negocio local se divide en cinco piezas:</p>
+<ol>
+<li><b>Posicionamiento:</b> aparecer en Google, en Google Maps y en las respuestas de la inteligencia artificial.</li>
+<li><b>Contenido:</b> videos, fotos y artículos que responden lo que tu cliente se pregunta.</li>
+<li><b>Anuncios:</b> pagar para llegar más rápido a las personas correctas.</li>
+<li><b>Conversación:</b> responder bien y a tiempo por WhatsApp.</li>
+<li><b>Seguimiento:</b> volver a escribirle a quien preguntó y no decidió.</li>
+</ol>
+<p>Las tres primeras traen gente. Las dos últimas la convierten en clientes, y ahí es donde entra el CRM.</p>
+
+<h2 id="crm">Qué es un CRM y para qué sirve</h2>
+<p><b>Un CRM es un sistema donde guardas a tus clientes e interesados, con lo que preguntaron, en qué va cada uno y cuándo debes volver a escribirles.</b> Las siglas vienen del inglés <i>Customer Relationship Management</i>, que significa gestión de la relación con los clientes.</p>
+<p>Dicho de otra forma: es la memoria de tu negocio. Con un CRM puedes responder en segundos preguntas como estas:</p>
+<ul>
+<li>¿A quién le cotizamos esta semana y no ha contestado?</li>
+<li>¿De dónde llegan los clientes que sí compran?</li>
+<li>¿A quién le toca la próxima vacuna, fumigación o mantenimiento?</li>
+<li>¿Qué habló este cliente con la otra persona del equipo?</li>
+</ul>
+
+<h2 id="senales">Señales de que tu negocio necesita un CRM</h2>
+<ul>
+<li>Buscas conversaciones viejas subiendo por el chat.</li>
+<li>Dos personas del equipo le responden lo mismo al mismo cliente, o no le responde ninguna.</li>
+<li>Cotizas y después se te olvida preguntar qué decidió.</li>
+<li>No sabes cuántas personas te escribieron el mes pasado.</li>
+<li>Si se daña el celular, pierdes los contactos.</li>
+</ul>
+<p>Si te identificas con dos o más, ya es hora de organizarte.</p>
+
+<h2 id="datos">Qué debe guardar el CRM de un negocio pequeño</h2>
+<p>Empieza con lo mínimo. Un CRM lleno de casillas que nadie llena no sirve.</p>
+<ol>
+<li><b>Nombre y WhatsApp.</b></li>
+<li><b>Qué necesita:</b> el servicio, la fecha o el producto.</li>
+<li><b>De dónde llegó:</b> Google, Maps, Instagram, TikTok, un anuncio o un recomendado.</li>
+<li><b>En qué va:</b> nuevo, cotizado, en seguimiento, cliente o no por ahora.</li>
+<li><b>Próximo paso y fecha:</b> por ejemplo, “escribirle el jueves”.</li>
+<li><b>Notas:</b> “viaja con su perro”, “prefiere la tarde”.</li>
+</ol>
+<p>Pide solo los datos que vas a usar y cuéntale a la persona para qué los guardas. En Colombia, la Ley 1581 de 2012 pide autorización para tratar datos personales, y un cliente puede pedirte que los corrijas o los borres.</p>
+
+<h2 id="personalizado">CRM personalizado o genérico: cuál elegir</h2>
+<h3>Una hoja de cálculo</h3>
+<p>Sirve para empezar hoy y es gratis. Se queda corta cuando llegan muchos mensajes o trabajan varias personas.</p>
+<h3>Un CRM genérico</h3>
+<p>Son programas listos para usar, con muchas funciones. Funcionan bien si tienes tiempo de configurarlos y de aprenderlos. Revisa el costo por usuario y si se conecta con tu WhatsApp.</p>
+<h3>Un CRM personalizado</h3>
+<p>Se arma con las palabras y los pasos de tu negocio. Un hotel ve fechas y número de huéspedes; una empresa de control de plagas ve el tipo de plaga, la visita y el próximo refuerzo; una escuela de fútbol ve la categoría y la clase de prueba. Como muestra solo lo que necesitas, es más fácil que el equipo lo use.</p>
+
+<aside class="bl-cta glass">
+<p><b>¿Quieres un CRM hecho para tu negocio?</b>El plan Crecimiento incluye CRM personalizado, seguimiento automático por WhatsApp y trabajo en Google mes a mes.</p>
+<a href="paquetes.html#plan-crecimiento" class="btn btn-primary">Ver el plan Crecimiento <svg class="ico"><use href="#i-arrow"/></svg></a>
+</aside>
+
+<h2 id="unir">Cómo unir marketing, posicionamiento y CRM</h2>
+<p>Piensa en un camino con cinco pasos:</p>
+<ol>
+<li><b>Te encuentran.</b> Por tu posicionamiento en Google, un video o un anuncio. Si no tienes claro cómo funciona cada uno, lee <a href="posicionamiento-web-trafico-y-trafficker.html">posicionamiento web, tráfico y qué hace un trafficker</a>.</li>
+<li><b>Te escriben.</b> Todo lleva al mismo WhatsApp, con una bienvenida automática.</li>
+<li><b>Los guardas.</b> Cada persona entra al CRM con su origen y lo que necesita.</li>
+<li><b>Haces seguimiento.</b> Un recordatorio si no contestó y otro mensaje a los pocos días.</li>
+<li><b>Aprendes.</b> Miras qué canal trajo clientes de verdad y pones ahí tu tiempo y tu dinero.</li>
+</ol>
+<p>El paso cinco cambia la forma de invertir. Puede pasar que Instagram te traiga más mensajes, pero que los de Google compren más. Sin un registro, nunca lo sabrías.</p>
+
+<h2 id="mensajes">Mensajes de seguimiento que puedes copiar</h2>
+<ul>
+<li><b>Al día siguiente:</b> “Hola, Laura. Ayer preguntaste por la cabaña para dos. ¿Te ayudo con alguna duda de las fechas?”</li>
+<li><b>A los pocos días:</b> “Hola, Laura. ¿Sigues buscando para ese fin de semana o lo dejamos para otra fecha?”</li>
+<li><b>Después del servicio:</b> “Gracias por venir, Laura. ¿Nos dejas una reseña en Google? Nos ayuda mucho.”</li>
+<li><b>Cuando toca volver:</b> “Hola, Andrés. A Max le toca su vacuna este mes. ¿Qué día te queda bien?”</li>
+</ul>
+<p>Son cortos, dicen algo útil y terminan con una pregunta fácil. Si alguien te pide no recibir más mensajes, anótalo en el CRM y respétalo.</p>
+
+<h2 id="plan">Plan de una semana para organizar tus clientes</h2>
+<ol>
+<li><b>Día 1:</b> escribe los pasos por los que pasa un cliente, desde que pregunta hasta que paga.</li>
+<li><b>Día 2:</b> crea tu lista con los seis datos de esta guía.</li>
+<li><b>Día 3:</b> pasa los contactos de los últimos 30 días.</li>
+<li><b>Día 4:</b> ponle a cada uno su estado y su próximo paso.</li>
+<li><b>Día 5:</b> escribe a quienes quedaron sin respuesta.</li>
+<li><b>Día 6:</b> guarda tus mensajes de seguimiento como respuestas rápidas en WhatsApp Business.</li>
+<li><b>Día 7:</b> mira de dónde llegaron los que sí compraron.</li>
+</ol>
+<p>Después, dedica diez minutos al día a revisar los próximos pasos. Esa costumbre vale más que el programa que elijas.</p>
+
+<h2 id="errores">Errores comunes con el marketing y el CRM</h2>
+<ul>
+<li><b>Comprar bases de datos.</b> Esas personas no te dieron permiso, y escribirles daña tu número y tu nombre.</li>
+<li><b>Pedir demasiados datos.</b> Cada casilla extra espanta a un interesado.</li>
+<li><b>Guardar y no escribir.</b> Un CRM sin seguimiento es solo una lista.</li>
+<li><b>Escribir todos los días.</b> El seguimiento ayuda; la insistencia cansa.</li>
+<li><b>Medir solo seguidores.</b> Lo importante es cuántos preguntan y cuántos compran.</li>
+</ul>
+
+<h2 id="preguntas">Preguntas frecuentes</h2>
+<div class="bl-faq">
+<details class="qa glass">
+<summary>¿Qué es un CRM en palabras simples?<span class="qa-icon" aria-hidden="true"></span></summary>
+<div class="qa-body">Es un sistema para guardar a tus clientes e interesados en un solo lugar, con lo que preguntaron, en qué va cada uno y cuándo debes volver a escribirles.</div>
+</details>
+<details class="qa glass">
+<summary>¿Un negocio pequeño necesita un CRM?<span class="qa-icon" aria-hidden="true"></span></summary>
+<div class="qa-body">Sí, si recibes más mensajes de los que puedes recordar. No tiene que ser complicado: una lista con nombre, WhatsApp, necesidad, estado y próximo paso ya ayuda.</div>
+</details>
+<details class="qa glass">
+<summary>¿WhatsApp Business es un CRM?<span class="qa-icon" aria-hidden="true"></span></summary>
+<div class="qa-body">No del todo. Tiene etiquetas y respuestas rápidas que ayudan a organizarte, pero no está hecho para ver con facilidad de dónde llegó cada cliente ni cuántos compraron.</div>
+</details>
+<details class="qa glass">
+<summary>¿Qué es un CRM personalizado?<span class="qa-icon" aria-hidden="true"></span></summary>
+<div class="qa-body">Es un CRM armado con los pasos y los datos de tu negocio. Por ejemplo, un hotel ve fechas y huéspedes, y una empresa de control de plagas ve visitas y refuerzos.</div>
+</details>
+<details class="qa glass">
+<summary>¿Qué plan de Gotia Studio incluye CRM?<span class="qa-icon" aria-hidden="true"></span></summary>
+<div class="qa-body">El plan Crecimiento incluye CRM personalizado. El plan Aceleradora trae todo lo de Crecimiento y además CRM automatizado, que guarda a cada interesado y hace el seguimiento solo.</div>
+</details>
+<details class="qa glass">
+<summary>¿Cómo ayuda un CRM a mi marketing digital?<span class="qa-icon" aria-hidden="true"></span></summary>
+<div class="qa-body">Te muestra qué canal trae clientes que compran, no solo mensajes. Con eso decides mejor si poner más esfuerzo en Google, en videos o en anuncios.</div>
+</details>
+</div>
+
+<aside class="bl-cta glass">
+<p><b>Empieza por un paso esta semana.</b>Y si prefieres que alguien lo haga por ti, el plan Lanzamiento trae todo lo básico para que te empiecen a encontrar y a escribir.</p>
+<a href="paquetes.html#plan-lanzamiento" class="btn btn-primary">Conocer el plan Lanzamiento <svg class="ico"><use href="#i-arrow"/></svg></a>
+</aside>
+      </div>
+    </div>
+  </article>
+
+  <section class="container bl-more" id="sigue-leyendo">
+    <header class="lz-head"><h2 class="h2">Sigue <em>leyendo.</em></h2></header>
+    <div class="bl-grid">
+        <article class="bl-card glass">
+          <h3><a href="como-atraer-clientes-a-mi-negocio.html">Cómo atraer clientes a mi negocio: estrategias reales con Google, IA y redes</a></h3>
+          <p>La guía completa para que te encuentren, confíen en ti y te escriban, con un plan de 7 días para empezar.</p>
+          <p class="bl-meta"><span><time datetime="2026-12-03">3 de diciembre de 2026</time></span><span>9 min de lectura</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h3><a href="posicionamiento-web-trafico-y-trafficker.html">Posicionamiento web y tráfico: qué hace un trafficker digital</a></h3>
+          <p>SEO, anuncios y trafficker en palabras simples, con pasos para llevar más visitas a tu página.</p>
+          <p class="bl-meta"><span><time datetime="2026-12-03">3 de diciembre de 2026</time></span><span>7 min de lectura</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h3><a href="como-posicionar-mi-negocio-en-google-maps.html">Cómo posicionar tu negocio en Google Maps</a></h3>
+          <p>Perfil, categorías, fotos y reseñas: lo que necesitas para aparecer cuando buscan cerca.</p>
+          <p class="bl-meta"><span>Próximamente</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h3><a href="como-hacer-que-chatgpt-recomiende-mi-negocio.html">Cómo hacer que ChatGPT y Gemini recomienden tu negocio</a></h3>
+          <p>De dónde saca la IA sus recomendaciones y cómo preparar tu negocio para estar ahí.</p>
+          <p class="bl-meta"><span>Próximamente</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h3><a href="como-conseguir-clientes-para-un-hotel.html">Cómo conseguir clientes para un hotel o glamping</a></h3>
+          <p>Ideas para recibir más consultas directas, entre semana y en temporada.</p>
+          <p class="bl-meta"><span>Próximamente</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h3><a href="como-conseguir-clientes-para-control-de-plagas.html">Cómo conseguir clientes para una empresa de control de plagas</a></h3>
+          <p>Cómo estar ahí cuando aparece la plaga y cómo no perder ninguna cotización.</p>
+          <p class="bl-meta"><span>Próximamente</span></p>
+        </article>
+    </div>
+    <div class="lz-center"><a href="blog.html" class="btn btn-glass glass">Ver todo el blog <svg class="ico"><use href="#i-arrow"/></svg></a></div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async"><span class="brand-word">Gotia<span>studio</span></span></a>
+        <p>Que te encuentren, te escriban y no se te escape ningún cliente.</p>
+      </div>
+      <div>
+        <h3>Inicio</h3>
+        <ul>
+          <li><a href="index.html#resultados">Resultados</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="index.html#precios">Planes</a></li>
+          <li><a href="index.html#faq">Preguntas</a></li>
+          <li><a href="index.html#socios">Conviértete en socio</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Planes</h3>
+        <ul>
+          <li><a href="paquetes.html#plan-lanzamiento">Lanzamiento</a></li>
+          <li><a href="paquetes.html#plan-crecimiento">Crecimiento</a></li>
+          <li><a href="paquetes.html#plan-aceleradora">Aceleradora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="#" data-wa="Hola, quiero más información">WhatsApp</a></li>
+          <li><a href="#" data-ig>Instagram</a></li>
+          <li><a href="mailto:gotiastudiocontacto@gmail.com">gotiastudiocontacto@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Gotiastudio</div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Gotiastudio. Todos los derechos reservados.</span>
+      <span class="footer-legal"><a href="politica-de-datos.html">Política de datos</a> · <a href="terminos.html">Términos y condiciones</a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" data-wa="Hola, vi la web y tengo una pregunta" aria-label="¿Dudas? Escríbenos por WhatsApp"><svg class="ico"><use href="#i-wa"/></svg><span>¿Dudas? Escríbenos</span></a>
+
+<script src="contacto.js?v=6" defer></script>
+<script src="supabase-config.js?v=2" defer></script>
+<script src="analytics.js?v=14" defer></script>
+<script src="main.js?v=39" defer></script>
+<script src="lanzamiento.js?v=4" defer></script>
+</body>
+</html>

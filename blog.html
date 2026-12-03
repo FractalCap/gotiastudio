@@ -1,0 +1,328 @@
+<!doctype html>
+<!-- La arma _armar-blog.py: cambia los textos allá, no aquí. -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blog: cómo atraer clientes a tu negocio | Gotiastudio</title>
+  <meta name="description" content="Guías de marketing digital para negocios: posicionamiento en Google, tráfico web, trafficker, CRM, IA y WhatsApp para atraer más clientes.">
+  <link rel="canonical" href="https://gotiastudio.it.com/blog.html">
+  <meta name="theme-color" content="#eaf3ff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog: cómo atraer clientes a tu negocio | Gotiastudio">
+  <meta property="og:description" content="Guías de marketing digital para negocios: posicionamiento en Google, tráfico web, trafficker, CRM, IA y WhatsApp para atraer más clientes.">
+  <meta property="og:url" content="https://gotiastudio.it.com/blog.html">
+  <meta property="og:site_name" content="Gotiastudio">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://gotiastudio.it.com/og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Gotiastudio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog: cómo atraer clientes a tu negocio | Gotiastudio">
+  <meta name="twitter:description" content="Guías de marketing digital para negocios: posicionamiento en Google, tráfico web, trafficker, CRM, IA y WhatsApp para atraer más clientes.">
+  <meta name="twitter:image" content="https://gotiastudio.it.com/og-imagen.jpg">
+  <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-192.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+
+  <!-- la letra Manrope va en la web (sin pedirla a Google): carga antes y sin bloquear -->
+  <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=95">
+  <link rel="stylesheet" href="lanzamiento.css?v=16">
+  <link rel="stylesheet" href="blog.css?v=2">
+
+  <script>
+    // Desde nov. 2026 la web tiene una sola versión: la simple y rápida (html.lite), sin pantalla
+    // de carga ni 3D. Con un equipo de gama media-baja, internet lento o ahorro de datos, además
+    // todo quieto y sin desenfoques (html.lowend). Copiado de index.html.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js', 'lite');
+      var gotia = window.gotia = window.gotia || {};
+      function lowEnd() {
+        var n = navigator, c = n.connection || {};
+        var mq = function (q) { return matchMedia(q).matches; };
+        if (c.saveData || mq('(prefers-reduced-data: reduce)')) return 'ahorro de datos';
+        if (/2g|3g/.test(c.effectiveType || '')) return 'internet lento';
+        if (mq('(prefers-reduced-motion: reduce)')) return 'movimiento reducido';
+        if (n.deviceMemory && n.deviceMemory <= 4) return 'poca memoria';
+        // los equipos de Apple no dicen sus núcleos reales: ahí decide la prueba de fluidez (main.js)
+        var cores = n.hardwareConcurrency || 8;
+        if (!/Mac|iPhone|iPad|iPod/.test(n.platform || '') && cores <= (mq('(pointer: coarse)') ? 4 : 2)) return 'procesador';
+        try {
+          if (localStorage.getItem('gotia-gpu') === 'bajo') return 'gráficos';
+          if (Date.now() - Number(localStorage.getItem('gotia-lento')) < 2592e6) return 'iba lento';   // 30 días
+        } catch (e) {}
+        return '';
+      }
+      gotia.low = lowEnd();
+      if (gotia.low) root.classList.add('lowend');
+      // los enlaces viejos con ?version=3d|lite|esencial ya no cambian nada: se limpia la dirección
+      try {
+        sessionStorage.removeItem('gotia-version');
+        var params = new URLSearchParams(location.search);
+        if (params.has('version')) {
+          params.delete('version');
+          var rest = params.toString();
+          history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+        }
+      } catch (e) {}
+    })();
+    // modo negro: si el visitante lo eligió antes, se aplica antes de pintar nada (sin destello claro)
+    try {
+      if (localStorage.getItem('gotia-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#000000';
+        document.querySelector('meta[name="color-scheme"]').content = 'dark';
+      }
+    } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://gotiastudio.it.com/#organizacion",
+   "name": "Gotiastudio",
+   "alternateName": "Gotia Studio",
+   "url": "https://gotiastudio.it.com/",
+   "logo": "https://gotiastudio.it.com/favicon-192.png",
+   "image": "https://gotiastudio.it.com/og-imagen.jpg",
+   "description": "Agencia en Colombia para negocios locales: que te encuentren en Google, Google Maps y redes, te escriban por WhatsApp y no se te escape ningún cliente.",
+   "email": "gotiastudiocontacto@gmail.com",
+   "telephone": "+573027809730",
+   "areaServed": "Colombia",
+   "sameAs": [
+    "https://www.instagram.com/gotiastudio/"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+573027809730",
+    "email": "gotiastudiocontacto@gmail.com",
+    "availableLanguage": [
+     "es",
+     "en"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://gotiastudio.it.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://gotiastudio.it.com/blog.html"
+    }
+   ]
+  },
+  {
+   "@type": "Blog",
+   "@id": "https://gotiastudio.it.com/blog.html#blog",
+   "name": "Blog de Gotiastudio",
+   "description": "Guías de marketing digital para negocios: posicionamiento en Google, tráfico web, trafficker, CRM, IA y WhatsApp para atraer más clientes.",
+   "url": "https://gotiastudio.it.com/blog.html",
+   "inLanguage": "es-CO",
+   "publisher": {
+    "@id": "https://gotiastudio.it.com/#organizacion"
+   },
+   "blogPost": [
+    {
+     "@type": "BlogPosting",
+     "headline": "Cómo atraer clientes a mi negocio: estrategias reales",
+     "url": "https://gotiastudio.it.com/como-atraer-clientes-a-mi-negocio.html",
+     "datePublished": "2026-12-03"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Posicionamiento web y tráfico: qué hace un trafficker",
+     "url": "https://gotiastudio.it.com/posicionamiento-web-trafico-y-trafficker.html",
+     "datePublished": "2026-12-03"
+    },
+    {
+     "@type": "BlogPosting",
+     "headline": "Marketing digital y CRM para negocios: guía práctica",
+     "url": "https://gotiastudio.it.com/marketing-digital-y-crm-para-negocios.html",
+     "datePublished": "2026-12-03"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+<!-- ============ SVG sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="5" width="3" height="12" rx="1"/><rect x="16" y="8.5" width="3" height="8.5" rx="1"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.3 8.3 0 1 1 8.3 19z"/><path d="M9.2 8.6c-.2 2.9 3.1 6.3 6.1 6.2l.9-1.6-1.9-1-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1-1-1.9z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5L7 7M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <nav class="nav-inner glass" aria-label="Principal">
+    <a href="index.html" class="brand" aria-label="Gotiastudio, inicio">
+      <img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async">
+      <span class="brand-word">Gotia<span>studio</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#resultados">Resultados</a></li>
+      <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+      <li><a href="index.html#precios">Planes</a></li>
+      <li><a href="index.html#faq">Preguntas</a></li>
+      <li><a href="index.html#socios">Socios</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+    </ul>
+    <button class="theme-toggle" type="button" aria-label="Modo negro" aria-pressed="false" title="Cambiar a negro">
+      <svg class="ico ico-moon"><use href="#i-moon"/></svg>
+      <svg class="ico ico-sun"><use href="#i-sun"/></svg>
+    </button>
+    <a href="#" class="btn btn-primary btn-sm nav-cta" data-wa="Hola, quiero ver la demo de mi negocio. Se llama: ">Ver mi demo</a>
+    <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu glass" id="mobile-menu">
+    <a href="index.html#resultados">Resultados</a>
+    <a href="index.html#como-funciona">Cómo funciona</a>
+    <a href="index.html#precios">Planes</a>
+    <a href="paquetes.html">Todo sobre los planes</a>
+    <a href="index.html#faq">Preguntas</a>
+    <a href="index.html#socios">Conviértete en socio</a>
+    <a href="blog.html" aria-current="page">Blog</a>
+    <a href="#" class="btn btn-primary" data-wa="Hola, quiero ver la demo de mi negocio. Se llama: ">Quiero ver la demo de mi negocio</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="lz-top" id="blog">
+    <div class="container">
+      <h1 class="hero-title">Aprende a <em>atraer clientes.</em></h1>
+      <p class="lead">Guías reales de marketing, posicionamiento, tráfico y CRM para que te encuentren en Google, en Google Maps y en la inteligencia artificial.</p>
+    </div>
+  </section>
+  <section class="container" id="articulos" aria-label="Artículos">
+    <div class="bl-grid">
+        <article class="bl-card glass is-featured">
+          <h2><a href="como-atraer-clientes-a-mi-negocio.html">Cómo atraer clientes a mi negocio: estrategias reales con Google, IA y redes</a></h2>
+          <p>La guía completa para que te encuentren, confíen en ti y te escriban, con un plan de 7 días para empezar.</p>
+          <p class="bl-meta"><span><time datetime="2026-12-03">3 de diciembre de 2026</time></span><span>9 min de lectura</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h2><a href="posicionamiento-web-trafico-y-trafficker.html">Posicionamiento web y tráfico: qué hace un trafficker digital</a></h2>
+          <p>SEO, anuncios y trafficker en palabras simples, con pasos para llevar más visitas a tu página.</p>
+          <p class="bl-meta"><span><time datetime="2026-12-03">3 de diciembre de 2026</time></span><span>7 min de lectura</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h2><a href="marketing-digital-y-crm-para-negocios.html">Marketing digital y CRM para negocios: que no se te pierda ningún cliente</a></h2>
+          <p>Qué es un CRM, qué debe guardar y cómo unirlo con tu marketing y tu WhatsApp.</p>
+          <p class="bl-meta"><span><time datetime="2026-12-03">3 de diciembre de 2026</time></span><span>6 min de lectura</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h2><a href="como-posicionar-mi-negocio-en-google-maps.html">Cómo posicionar tu negocio en Google Maps</a></h2>
+          <p>Perfil, categorías, fotos y reseñas: lo que necesitas para aparecer cuando buscan cerca.</p>
+          <p class="bl-meta"><span>Próximamente</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h2><a href="como-hacer-que-chatgpt-recomiende-mi-negocio.html">Cómo hacer que ChatGPT y Gemini recomienden tu negocio</a></h2>
+          <p>De dónde saca la IA sus recomendaciones y cómo preparar tu negocio para estar ahí.</p>
+          <p class="bl-meta"><span>Próximamente</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h2><a href="como-conseguir-clientes-para-un-hotel.html">Cómo conseguir clientes para un hotel o glamping</a></h2>
+          <p>Ideas para recibir más consultas directas, entre semana y en temporada.</p>
+          <p class="bl-meta"><span>Próximamente</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h2><a href="como-conseguir-clientes-para-control-de-plagas.html">Cómo conseguir clientes para una empresa de control de plagas</a></h2>
+          <p>Cómo estar ahí cuando aparece la plaga y cómo no perder ninguna cotización.</p>
+          <p class="bl-meta"><span>Próximamente</span></p>
+        </article>
+        <article class="bl-card glass">
+          <h2><a href="como-conseguir-clientes-para-una-veterinaria.html">Cómo conseguir más clientes para una veterinaria</a></h2>
+          <p>Urgencias, vacunas y confianza: cómo lograr que te elijan y que vuelvan.</p>
+          <p class="bl-meta"><span>Próximamente</span></p>
+        </article>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="brand"><img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async"><span class="brand-word">Gotia<span>studio</span></span></a>
+        <p>Que te encuentren, te escriban y no se te escape ningún cliente.</p>
+      </div>
+      <div>
+        <h3>Inicio</h3>
+        <ul>
+          <li><a href="index.html#resultados">Resultados</a></li>
+          <li><a href="index.html#como-funciona">Cómo funciona</a></li>
+          <li><a href="index.html#precios">Planes</a></li>
+          <li><a href="index.html#faq">Preguntas</a></li>
+          <li><a href="index.html#socios">Conviértete en socio</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Planes</h3>
+        <ul>
+          <li><a href="paquetes.html#plan-lanzamiento">Lanzamiento</a></li>
+          <li><a href="paquetes.html#plan-crecimiento">Crecimiento</a></li>
+          <li><a href="paquetes.html#plan-aceleradora">Aceleradora</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li><a href="#" data-wa="Hola, quiero más información">WhatsApp</a></li>
+          <li><a href="#" data-ig>Instagram</a></li>
+          <li><a href="mailto:gotiastudiocontacto@gmail.com">gotiastudiocontacto@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Gotiastudio</div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Gotiastudio. Todos los derechos reservados.</span>
+      <span class="footer-legal"><a href="politica-de-datos.html">Política de datos</a> · <a href="terminos.html">Términos y condiciones</a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" data-wa="Hola, vi la web y tengo una pregunta" aria-label="¿Dudas? Escríbenos por WhatsApp"><svg class="ico"><use href="#i-wa"/></svg><span>¿Dudas? Escríbenos</span></a>
+
+<script src="contacto.js?v=6" defer></script>
+<script src="supabase-config.js?v=2" defer></script>
+<script src="analytics.js?v=14" defer></script>
+<script src="main.js?v=39" defer></script>
+<script src="lanzamiento.js?v=4" defer></script>
+</body>
+</html>

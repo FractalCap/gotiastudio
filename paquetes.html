@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="es" data-en-title="Plans and pricing — Gotiastudio">
+<html lang="es" data-en-title="Plans — Gotiastudio">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Planes y precios — Gotiastudio</title>
-  <!-- Página privada: no sale en Google. La enlaza la web principal ("Ver precios") y se comparte por WhatsApp o Instagram. -->
+  <title>Planes — Gotiastudio</title>
+  <!-- Página privada: no sale en Google. La enlaza la web principal ("Todo sobre los planes") y se comparte por WhatsApp o Instagram. -->
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <meta name="description" content="Elige cómo empezar: Pack Lanzamiento, Pack con Reservas, Ya tengo página o Aceleradora. Todos arrancan con 10 días de marketing intensivo. Precios en COP + IVA.">
+  <meta name="description" content="Los 3 planes de Gotiastudio: Lanzamiento, Crecimiento y Aceleradora. Para que te encuentren, te escriban y no se te escape ningún cliente.">
   <meta name="theme-color" content="#eaf3ff">
   <meta name="color-scheme" content="light">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Elige cómo empezar · Gotiastudio">
-  <meta property="og:description" content="Pack Lanzamiento desde $890.000 + IVA: tu página y 10 días de marketing intensivo, con los resultados en una cuenta de prueba compartida contigo.">
+  <meta property="og:description" content="Lanzamiento, en un solo pago. Crecimiento y Aceleradora, al mes y sin permanencia.">
   <!-- Vista previa al compartir el enlace por WhatsApp (la misma imagen de index.html) -->
   <meta property="og:url" content="https://gotiastudio.it.com/paquetes.html">
   <meta property="og:site_name" content="Gotiastudio">
@@ -21,6 +21,10 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Página web para tu negocio, conectada a tu WhatsApp · Gotiastudio">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Elige cómo empezar · Gotiastudio">
+  <meta name="twitter:description" content="Lanzamiento, en un solo pago. Crecimiento y Aceleradora, al mes y sin permanencia.">
+  <meta name="twitter:image" content="https://gotiastudio.it.com/og-imagen.jpg">
+  <link rel="canonical" href="https://gotiastudio.it.com/paquetes.html">
   <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
   <link rel="icon" href="favicon-192.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
@@ -28,10 +32,10 @@
   <!-- la letra Manrope va en la web (sin pedirla a Google): carga antes y sin bloquear -->
   <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=95">
-  <link rel="stylesheet" href="lanzamiento.css?v=13">
+  <link rel="stylesheet" href="lanzamiento.css?v=16">
 
   <script>
-    // idioma: el mismo de index.html (español con COP o inglés con USD), aplicado antes de pintar.
+    // idioma: el mismo de index.html (español o inglés), aplicado antes de pintar.
     // La primera vez se pregunta (html.lang-ask, idioma.js). ?lang=en|es en el enlace lo fija.
     (function () {
       var r = document.documentElement, q = null, l = null;
@@ -82,16 +86,14 @@
 </head>
 <body>
 
-<!-- ============ SELECTOR DE IDIOMA: solo en la primera visita (el mismo de index.html) ============
-     En inglés los precios van en USD: 4.000 COP por dólar, redondeados a 5 y sin IVA.
-     Si cambias un precio en COP, cambia también el de USD (aquí y en index.html). -->
+<!-- ============ SELECTOR DE IDIOMA: solo en la primera visita (el mismo de index.html) ============ -->
 <div class="lang-pick" role="dialog" aria-modal="true" aria-labelledby="lang-pick-t">
   <div class="lang-pick-box glass">
     <img class="brand-mark" src="g-logo-64.webp" alt="" width="44" height="44" decoding="async">
     <p class="lang-pick-t" id="lang-pick-t">Elige tu idioma <span lang="en">Choose your language</span></p>
     <div class="lang-pick-btns">
-      <button type="button" class="btn btn-primary" data-lang-set="es">Español <small>Precios en pesos (COP)</small></button>
-      <button type="button" class="btn btn-glass glass" data-lang-set="en" lang="en">English <small>Prices in US dollars (USD)</small></button>
+      <button type="button" class="btn btn-primary" data-lang-set="es">Español</button>
+      <button type="button" class="btn btn-glass glass" data-lang-set="en" lang="en">English</button>
     </div>
   </div>
 </div>
@@ -132,7 +134,7 @@
       <svg class="ico ico-moon"><use href="#i-moon"/></svg>
       <svg class="ico ico-sun"><use href="#i-sun"/></svg>
     </button>
-    <a href="#" class="btn btn-primary btn-sm nav-cta" data-wa="Hola, vi los planes y tengo una pregunta" data-wa-en="Hi, I saw your plans and I have a question"><span data-l="es">Escríbenos</span><span data-l="en">Message us</span></a>
+    <a href="#" class="btn btn-primary btn-sm nav-cta" data-wa="Hola, quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I want to see the demo for my business. It's called: "><span data-l="es">Ver mi demo</span><span data-l="en">See my demo</span></a>
     <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </nav>
   <div class="mobile-menu glass" id="mobile-menu">
@@ -150,82 +152,68 @@
   <section class="lz-top" id="top">
     <div class="container">
       <h1 class="hero-title" data-split><span data-l="es">Elige cómo <em>empezar.</em></span><span data-l="en">Choose how to <em>start.</em></span></h1>
-      <p class="lead" data-hero style="--i:3"><span data-l="es">Todos arrancan con 10 días de marketing intensivo, salvo Aceleradora, que ya incluye su propio arranque.</span><span data-l="en">All plans start with 10 days of intensive marketing, except the Accelerator, which includes its own kick-off.</span></p>
+      <p class="lead" data-hero style="--i:3"><span data-l="es">Tres planes para que te encuentren, te escriban y no se te escape ningún cliente.</span><span data-l="en">Three plans to get found, get messages and let no customer slip away.</span></p>
     </div>
   </section>
 
-  <!-- ============ 2. LOS 4 PLANES ============
-       El Pack Lanzamiento es la misma tarjeta (y los mismos precios) que en index.html (#precios): si cambias uno, cambia el otro.
+  <!-- ============ 2. LOS 3 PLANES ============
+       Son las mismas tarjetas que en index.html (#precios), sin precios: si cambias una, cambia la otra (y terminos.html, punto 3).
        Cada tarjeta es una <section> con id: así analytics.js cuenta cuántas la vieron (admin.html, "Pantalla por pantalla"). -->
-  <section class="lz-sec" id="planes" aria-label="Los 4 planes" style="padding-top:0">
+  <section class="lz-sec" id="planes" aria-label="Los 3 planes" style="padding-top:0">
     <div class="container">
-      <div class="lz-packs" data-stagger>
-
-        <section class="lz-pack glass spot is-featured" id="plan-lanzamiento" aria-labelledby="t-lanzamiento">
-          <span class="lz-tag"><span data-l="es">Empieza aquí</span><span data-l="en">Start here</span></span>
-          <h2 class="lz-name" id="t-lanzamiento"><span data-l="es">Pack Lanzamiento</span><span data-l="en">Launch Pack</span></h2>
-          <!-- BLACK DAYS: mientras dure la oferta se ve esto; cuando termina (fecha en lanzamiento.js) vuelve solo al precio normal -->
-          <div class="bd-box" data-bd>
-            <span class="bd-badge"><span data-l="es">Black Days · −33 %</span><span data-l="en">Black Days · −33%</span></span>
-            <p class="lz-price"><s class="bd-old" data-l="es">$890.000</s><s class="bd-old" data-l="en">US$225</s><strong data-l="es">$590.000</strong><strong data-l="en">US$149</strong><span data-l="es">COP + IVA · pago único</span><span data-l="en">USD · one-time payment</span></p>
-            <p class="bd-timer"><span data-l="es">La oferta termina en</span><span data-l="en">Offer ends in</span> <b data-bd-count>10 días</b></p>
-          </div>
-          <p class="lz-price" data-bd-off hidden><strong data-l="es">$890.000</strong><strong data-l="en">US$225</strong><span data-l="es">COP + IVA · pago único</span><span data-l="en">USD · one-time payment</span></p>
+      <div class="lz-packs lz-3" data-stagger>
+        <section class="lz-pack glass spot" id="plan-lanzamiento" aria-labelledby="t-lanzamiento">
+          <h2 class="lz-name" id="t-lanzamiento"><span data-l="es">Lanzamiento</span><span data-l="en">Launch</span></h2>
+          <p class="lz-mode"><span data-l="es">Pago único</span><span data-l="en">One-time payment</span></p>
+          <p class="lz-for"><span data-l="es">Para que te empiecen a encontrar y a escribir.</span><span data-l="en">So people start finding you and messaging you.</span></p>
           <ul class="lz-inc">
-            <li><span data-l="es">Página de una sección: oferta, servicios, fotos, WhatsApp con mensaje listo, formulario y Google Maps</span><span data-l="en">One-section website: offer, services, photos, WhatsApp with a ready-made message, contact form and Google Maps</span></li>
-            <li><span data-l="es">Dominio, hosting y SSL por 1 año</span><span data-l="en">Domain, hosting and SSL for 1 year</span></li>
-            <li><span data-l="es">Medición de clics y mensajes</span><span data-l="en">Click and message tracking</span></li>
-            <li><span data-l="es">1 automatización a tu elección: respuesta automática en WhatsApp o aviso de cada cliente nuevo</span><span data-l="en">1 automation of your choice: WhatsApp auto-reply or an alert for every new lead</span></li>
-            <li><span data-l="es">10 días de marketing intensivo: 1 a 2 videos diarios en 2 redes</span><span data-l="en">10 days of intensive marketing: 1–2 daily videos on 2 social networks</span></li>
+            <li><span data-l="es">Te ayudamos a atraer más visitas desde Google y Google Maps</span><span data-l="en">We help you attract more visits from Google and Google Maps</span></li>
+            <li><span data-l="es">15 videos para publicar en redes</span><span data-l="en">15 videos to post on social media</span></li>
+            <li><span data-l="es">Tu página, lista para recibir clientes</span><span data-l="en">Your website, ready to receive customers</span></li>
+            <li><span data-l="es">Botón de WhatsApp y respuesta automática</span><span data-l="en">WhatsApp button and automatic reply</span></li>
+            <li><span data-l="es">Conteo de visitas y mensajes</span><span data-l="en">Count of visits and messages</span></li>
+            <li><span data-l="es">Te enviamos actualizaciones cada 3 días</span><span data-l="en">We send you updates every 3 days</span></li>
+            <li><span data-l="es">Dominio, hosting y seguridad por 1 año</span><span data-l="en">Domain, hosting and security for 1 year</span></li>
           </ul>
-          <div class="lz-after lz-unico">
-            <p data-l="es"><b>PAGO ÚNICO, sin mensualidades.</b> No te cobramos nada cada mes.</p>
-            <p data-l="en"><b>ONE-TIME PAYMENT, no monthly fees.</b> We don't charge you anything each month.</p>
-            <p data-l="es">Puedes pagarlo en 2 partes: 50 % al empezar y 50 % cuando esté lista.</p>
-            <p data-l="en">You can split it in 2: 50% to start and 50% when it's ready.</p>
-          </div>
-          <a href="#" class="btn btn-primary btn-block" data-wa="Hola, quiero el Pack Lanzamiento" data-wa-en="Hi, I want the Launch Pack (Pack Lanzamiento)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero mi lanzamiento</span><span data-l="en">Start my launch</span></a>
+          <p class="lz-after"><span data-l="es"><b>O en 2 cuotas:</b> una para empezar y otra cuando tu página esté lista.</span><span data-l="en"><b>Or in 2 payments:</b> one to start and one when your website is ready.</span></p>
+          <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, elegí el plan Lanzamiento. ¿Me cuentas el precio?" data-wa-en="Hi, I chose the Launch plan (Lanzamiento). Can you tell me the price?"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Elegir Lanzamiento</span><span data-l="en">Choose Launch</span></a>
         </section>
 
-        <section class="lz-pack glass spot" id="plan-reservas" aria-labelledby="t-reservas">
-          <h2 class="lz-name" id="t-reservas"><span data-l="es">Pack con Reservas</span><span data-l="en">Bookings Pack</span></h2>
-          <p class="lz-price"><strong data-l="es">$1.990.000</strong><strong data-l="en">US$500</strong><span data-l="es">COP + IVA · pago único</span><span data-l="en">USD · one-time payment</span></p>
+        <section class="lz-pack glass spot is-featured" id="plan-crecimiento" aria-labelledby="t-crecimiento">
+          <span class="lz-tag"><span data-l="es">Recomendado</span><span data-l="en">Recommended</span></span>
+          <h2 class="lz-name" id="t-crecimiento"><span data-l="es">Crecimiento</span><span data-l="en">Growth</span></h2>
+          <p class="lz-mode"><span data-l="es">Al mes, sin permanencia</span><span data-l="en">Per month, no commitment</span></p>
+          <p class="lz-for"><span data-l="es">Para que te sigan encontrando cada mes y todos tus interesados reciban seguimiento.</span><span data-l="en">So people keep finding you every month and every lead gets a follow-up.</span></p>
           <ul class="lz-inc">
-            <li class="plus"><span data-l="es">Todo lo del Pack Lanzamiento, con una página que atiende y agenda sola:</span><span data-l="en">Everything in the Launch Pack, with a website that answers and books on its own:</span></li>
-            <li><span data-l="es">Reservas conectadas a Google Calendar, Booking o Airbnb</span><span data-l="en">Bookings connected to Google Calendar, Booking or Airbnb</span></li>
-            <li><span data-l="es">Respuestas automáticas las 24 horas</span><span data-l="en">Automatic replies 24/7</span></li>
-            <li><span data-l="es">Aviso inmediato de cada cliente nuevo</span><span data-l="en">Instant alert for every new lead</span></li>
-            <li><span data-l="es">Panel para cambiar textos, fotos y precios</span><span data-l="en">Dashboard to change texts, photos and prices</span></li>
+            <li><span data-l="es">Te ayudamos a atraer más visitas desde Google, mes a mes</span><span data-l="en">We help you attract more visits from Google, month after month</span></li>
+            <li><span data-l="es">Tu negocio siempre al día en Google Maps</span><span data-l="en">Your business always up to date on Google Maps</span></li>
+            <li><span data-l="es">Reseñas: se las pedimos a tus clientes</span><span data-l="en">Reviews: we ask your customers for them</span></li>
+            <li><span data-l="es">Ayuda para aparecer en ChatGPT y otras IA</span><span data-l="en">Help to show up in ChatGPT and other AI tools</span></li>
+            <li><span data-l="es">CRM personalizado: todos tus interesados, organizados en un solo lugar</span><span data-l="en">Custom CRM: all your leads, organized in one place</span></li>
+            <li><span data-l="es">Seguimiento automático por WhatsApp a quien no contestó</span><span data-l="en">Automatic WhatsApp follow-up for people who didn't reply</span></li>
+            <li><span data-l="es">Reporte mensual</span><span data-l="en">Monthly report</span></li>
+            <li><span data-l="es">Cambios a tu página, dominio y hosting</span><span data-l="en">Changes to your website, domain and hosting</span></li>
           </ul>
-          <p class="lz-after"><span data-l="es"><b>PAGO ÚNICO, sin mensualidades.</b> Puedes pagarlo 50 % al empezar y 50 % cuando esté lista.</span><span data-l="en"><b>ONE-TIME PAYMENT, no monthly fees.</b> You can pay 50% to start and 50% when it's ready.</span></p>
-          <p class="lz-ideal"><span data-l="es">Ideal para hoteles, glampings, spas y consultorios.</span><span data-l="en">Ideal for hotels, glampings, spas and clinics.</span></p>
-          <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, quiero el Pack con Reservas" data-wa-en="Hi, I want the Bookings Pack (Pack con Reservas)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero el Pack con Reservas</span><span data-l="en">I want the Bookings Pack</span></a>
-        </section>
-
-        <section class="lz-pack glass spot" id="plan-ya-tengo" aria-labelledby="t-ya-tengo">
-          <h2 class="lz-name" id="t-ya-tengo"><span data-l="es">Ya tengo página</span><span data-l="en">I already have a website</span></h2>
-          <p class="lz-price"><strong data-l="es">$300.000</strong><strong data-l="en">US$75</strong><span data-l="es">COP + IVA · para arrancar</span><span data-l="en">USD · to get started</span></p>
-          <p class="lz-for"><span data-l="es">Para clientes de Gotiastudio: conectamos la medición y tu WhatsApp, y arrancan tus 10 días de marketing intensivo.</span><span data-l="en">For Gotiastudio clients: we connect tracking and your WhatsApp, and your 10 days of intensive marketing begin.</span></p>
-          <p class="lz-after"><span data-l="es"><b>PAGO ÚNICO, sin mensualidades.</b></span><span data-l="en"><b>ONE-TIME PAYMENT, no monthly fees.</b></span></p>
-          <p class="lz-small lz-push"><span data-l="es">¿Tu página la hizo otro proveedor?</span><span data-l="en">Did another provider build your website?</span> <a href="#" data-wa="Hola, mi página la hizo otro proveedor y quiero arrancar" data-wa-en="Hi, another provider built my website and I want to get started"><span data-l="es">Escríbenos.</span><span data-l="en">Message us.</span></a></p>
-          <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, ya tengo página con Gotiastudio y quiero arrancar" data-wa-en="Hi, I already have a website with Gotiastudio and I want to get started"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero arrancar</span><span data-l="en">I want to get started</span></a>
+          <a href="#" class="btn btn-primary btn-block" data-wa="Hola, elegí el plan Crecimiento. ¿Me cuentas el precio?" data-wa-en="Hi, I chose the Growth plan (Crecimiento). Can you tell me the price?"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Elegir Crecimiento</span><span data-l="en">Choose Growth</span></a>
         </section>
 
         <section class="lz-pack glass spot" id="plan-aceleradora" aria-labelledby="t-aceleradora">
           <h2 class="lz-name" id="t-aceleradora"><span data-l="es">Aceleradora</span><span data-l="en">Accelerator</span></h2>
-          <p class="lz-price"><strong data-l="es">$3.500.000</strong><strong data-l="en">US$875</strong><span data-l="es">COP + IVA · al mes, sin permanencia</span><span data-l="en">USD · per month, no commitment</span></p>
-          <p class="lz-for"><span data-l="es">Para quienes quieren crecer rápido, llegar a 10.000 seguidores y necesitan posicionamiento inmediato.</span><span data-l="en">For those who want to grow fast, reach 10,000 followers and need immediate visibility.</span></p>
+          <p class="lz-mode"><span data-l="es">Al mes, sin permanencia</span><span data-l="en">Per month, no commitment</span></p>
+          <p class="lz-for"><span data-l="es">Para quienes quieren crecer rápido, con presencia diaria en redes.</span><span data-l="en">For those who want to grow fast, with a daily presence on social media.</span></p>
           <ul class="lz-inc">
-            <li><span data-l="es">60 a 90 videos al mes, en 4 redes</span><span data-l="en">60 to 90 videos a month, on 4 social networks</span></li>
-            <li><span data-l="es">Manejo de pauta</span><span data-l="en">Ad management</span></li>
-            <li>SEO</li>
+            <li class="plus"><span data-l="es">Todo lo de Crecimiento, y además:</span><span data-l="en">Everything in Growth, plus:</span></li>
+            <li><span data-l="es">CRM automatizado: cada interesado se guarda y recibe seguimiento solo</span><span data-l="en">Automated CRM: every lead is saved and followed up automatically</span></li>
+            <li><span data-l="es">Contenido en 4 redes: 60 a 90 videos al mes</span><span data-l="en">Content on 4 social networks: 60 to 90 videos a month</span></li>
+            <li><span data-l="es">2 clippers: editores que sacan videos cortos de tu contenido</span><span data-l="en">2 clippers: editors who turn your content into short videos</span></li>
+            <li><span data-l="es">Manejo de tus anuncios (el presupuesto va aparte)</span><span data-l="en">Management of your ads (the budget is separate)</span></li>
             <li><span data-l="es">Reporte semanal</span><span data-l="en">Weekly report</span></li>
           </ul>
           <p class="lz-after"><span data-l="es"><b>Pago:</b> 50 % al iniciar y 50 % el próximo mes.</span><span data-l="en"><b>Payment:</b> 50% to start and 50% the following month.</span></p>
-          <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, quiero el plan Aceleradora" data-wa-en="Hi, I want the Accelerator plan (Aceleradora)"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero acelerar</span><span data-l="en">I want to accelerate</span></a>
+          <a href="#" class="btn btn-glass glass btn-block" data-wa="Hola, elegí el plan Aceleradora. ¿Me cuentas el precio?" data-wa-en="Hi, I chose the Accelerator plan (Aceleradora). Can you tell me the price?"><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Elegir Aceleradora</span><span data-l="en">Choose Accelerator</span></a>
         </section>
-
       </div>
+      <p class="lz-line"><span data-l="es">Elige tu plan y te enviamos el precio por WhatsApp.</span><span data-l="en">Choose your plan and we'll send you the price on WhatsApp.</span></p>
     </div>
   </section>
 
@@ -237,11 +225,12 @@
         <h2 class="h2"><span data-l="es">Claro y <em>sin letra pequeña.</em></span><span data-l="en">Clear, with <em>no fine print.</em></span></h2>
       </header>
       <ul class="lz-rules" data-stagger>
-        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-rocket"/></svg></span><span data-l="es">El lanzamiento arranca cuando tu página está publicada y pagada.</span><span data-l="en">The launch starts once your website is published and paid for.</span></li>
-        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-data"/></svg></span><span data-l="es">El día 8 te mostramos los números. Sin mensualidades: después no te cobramos nada.</span><span data-l="en">On day 8 we show you the numbers. No monthly fees: we don't charge you anything afterwards.</span></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-rocket"/></svg></span><span data-l="es">Los 15 videos se empiezan a publicar cuando tu página está publicada y pagada. Salen en una cuenta de prueba compartida contigo.</span><span data-l="en">The 15 videos start going out once your website is published and paid for. They go out on a test account shared with you.</span></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-data"/></svg></span><span data-l="es">En Lanzamiento te enviamos actualizaciones cada 3 días: cuántas personas te visitaron y te escribieron.</span><span data-l="en">With Launch, we send you updates every 3 days: how many people visited and messaged you.</span></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-card"/></svg></span><span data-l="es">Crecimiento y Aceleradora no tienen permanencia: si no quieres seguir, no pagas el mes siguiente.</span><span data-l="en">Growth and Accelerator have no commitment: if you don't want to continue, you don't pay for the next month.</span></li>
         <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-shield"/></svg></span><span data-l="es">Tu página, tu dominio y tus redes son tuyos.</span><span data-l="en">Your website, your domain and your social accounts are yours.</span></li>
-        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-card"/></svg></span><span data-l="es">La pauta no es obligatoria: tenemos estrategias orgánicas. Si la quieres, va aparte, pagada directo a Meta o Google.</span><span data-l="en">Ads are optional: we have organic strategies. If you want them, they're paid separately, directly to Meta or Google.</span></li>
-        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-check"/></svg></span><span data-l="es">Te prometemos tráfico para tu negocio y te lo demostramos: los videos salen en una cuenta de prueba compartida contigo, donde ves los resultados.</span><span data-l="en">We promise traffic for your business and we prove it: the videos go out on a test account shared with you, where you see the results.</span></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-info"/></svg></span><span data-l="es">Los anuncios son opcionales y se pagan aparte, directo a Meta o Google. Te recomendamos cuánto invertir según tu negocio.</span><span data-l="en">Ads are optional and paid separately, directly to Meta or Google. We recommend how much to invest based on your business.</span></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-check"/></svg></span><span data-l="es">No prometemos una cifra de clientes: te mostramos los números reales.</span><span data-l="en">We don't promise a number of customers: we show you the real numbers.</span></li>
       </ul>
     </div>
   </section>
@@ -254,18 +243,18 @@
         <h2 class="h2"><span data-l="es">Así se paga, <em>sin complicaciones.</em></span><span data-l="en">Paying is <em>simple.</em></span></h2>
       </header>
       <ul class="lz-pay" data-stagger>
-        <li class="glass"><small><span data-l="es">Páginas</span><span data-l="en">Websites</span></small><strong>50 % + 50 %</strong><p><span data-l="es">50 % para empezar y 50 % cuando esté lista.</span><span data-l="en">50% to start and 50% when it's ready.</span></p></li>
-        <li class="glass"><small><span data-l="es">Sin mensualidades</span><span data-l="en">No monthly fees</span></small><strong><span data-l="es">Pago único</span><span data-l="en">One-time payment</span></strong><p><span data-l="es">Los packs se pagan una sola vez. Solo la Aceleradora es mensual.</span><span data-l="en">Packs are paid once. Only the Accelerator is monthly.</span></p></li>
+        <li class="glass"><small><span data-l="es">Lanzamiento</span><span data-l="en">Launch</span></small><strong><span data-l="es">Pago único</span><span data-l="en">One-time payment</span></strong><p><span data-l="es">De una vez, o en 2 cuotas: una para empezar y otra cuando tu página esté lista.</span><span data-l="en">All at once, or in 2 payments: one to start and one when your website is ready.</span></p></li>
+        <li class="glass"><small><span data-l="es">Crecimiento y Aceleradora</span><span data-l="en">Growth and Accelerator</span></small><strong><span data-l="es">Mes a mes</span><span data-l="en">Month to month</span></strong><p><span data-l="es">Sin permanencia. La Aceleradora se paga 50 % al iniciar y 50 % el próximo mes.</span><span data-l="en">No commitment. The Accelerator is paid 50% to start and 50% the following month.</span></p></li>
         <li class="glass"><small><span data-l="es">Medios de pago</span><span data-l="en">Payment methods</span></small><strong><span data-l="es">Como prefieras</span><span data-l="en">Your choice</span></strong><p><span data-l="es">Nequi, Llave Bre-B o QR, transferencia y tarjeta.</span><span data-l="en">Card or bank transfer (and Nequi or Bre-B in Colombia).</span></p></li>
       </ul>
-      <p class="lz-note"><span data-l="es">Precios en pesos colombianos (COP) + IVA.</span><span data-l="en">Prices in US dollars (USD).</span></p>
     </div>
   </section>
 
   <!-- ============ 5. UNA SOLA LÍNEA AL FINAL ============ -->
   <section class="lz-sec" id="contacto" style="padding-top:0">
     <div class="container">
-      <p class="lz-line"><span data-l="es">¿Buscas solo una página, un panel de datos o un proyecto a medida?</span><span data-l="en">Looking for just a website, a data dashboard or a custom project?</span> <a href="#" data-wa="Hola, busco solo una página, un panel de datos o un proyecto a medida" data-wa-en="Hi, I'm looking for just a website, a data dashboard or a custom project"><span data-l="es">Escríbenos.</span><span data-l="en">Message us.</span></a></p>
+      <p class="lz-line"><span data-l="es">¿Necesitas reservas, catálogo o pagos en línea? Lo hacemos a la medida.</span><span data-l="en">Need bookings, a catalog or online payments? We make it custom.</span> <a href="#" data-wa="Hola, necesito algo a la medida (reservas, catálogo o pagos en línea)" data-wa-en="Hi, I need something custom (bookings, catalog or online payments)"><span data-l="es">Escríbenos.</span><span data-l="en">Message us.</span></a></p>
+      <div class="lz-center"><a href="#" class="btn btn-primary" data-wa="Hola, quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I want to see the demo for my business. It's called: "><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero ver la demo de mi negocio</span><span data-l="en">I want to see my business demo</span></a></div>
     </div>
   </section>
 
@@ -277,23 +266,23 @@
     <div class="footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="brand"><img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async"><span class="brand-word">Gotia<span>studio</span></span></a>
-        <p><span data-l="es">Te hacemos tu página y la lanzamos con 10 días de marketing intensivo.</span><span data-l="en">We build your website and launch it with 10 days of intensive marketing.</span></p>
+        <p><span data-l="es">Que te encuentren, te escriban y no se te escape ningún cliente.</span><span data-l="en">Get found, get messages and let no customer slip away.</span></p>
       </div>
       <div>
         <h3><span data-l="es">Inicio</span><span data-l="en">Home</span></h3>
         <ul>
           <li><a href="index.html#resultados"><span data-l="es">Resultados</span><span data-l="en">Results</span></a></li>
           <li><a href="index.html#como-funciona"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a></li>
-          <li><a href="index.html#precios"><span data-l="es">Precio</span><span data-l="en">Pricing</span></a></li>
+          <li><a href="index.html#precios"><span data-l="es">Planes</span><span data-l="en">Plans</span></a></li>
           <li><a href="index.html#faq"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a></li>
+          <li><a href="blog.html">Blog</a></li>
         </ul>
       </div>
       <div>
         <h3><span data-l="es">Planes</span><span data-l="en">Plans</span></h3>
         <ul>
-          <li><a href="#plan-lanzamiento"><span data-l="es">Pack Lanzamiento</span><span data-l="en">Launch Pack</span></a></li>
-          <li><a href="#plan-reservas"><span data-l="es">Pack con Reservas</span><span data-l="en">Bookings Pack</span></a></li>
-          <li><a href="#plan-ya-tengo"><span data-l="es">Ya tengo página</span><span data-l="en">I already have a website</span></a></li>
+          <li><a href="#plan-lanzamiento"><span data-l="es">Lanzamiento</span><span data-l="en">Launch</span></a></li>
+          <li><a href="#plan-crecimiento"><span data-l="es">Crecimiento</span><span data-l="en">Growth</span></a></li>
           <li><a href="#plan-aceleradora"><span data-l="es">Aceleradora</span><span data-l="en">Accelerator</span></a></li>
         </ul>
       </div>
@@ -310,7 +299,6 @@
     <div class="footer-bottom">
       <span>© <span id="year">2026</span> Gotiastudio. <span data-l="es">Todos los derechos reservados.</span><span data-l="en">All rights reserved.</span></span>
       <span class="footer-legal"><a href="politica-de-datos.html"><span data-l="es">Política de datos</span><span data-l="en">Privacy policy (in Spanish)</span></a> · <a href="terminos.html"><span data-l="es">Términos y condiciones</span><span data-l="en">Terms and conditions</span></a></span>
-      <span><span data-l="es">Precios en pesos colombianos (COP) + IVA.</span><span data-l="en">Prices in US dollars (USD).</span></span>
     </div>
   </div>
 </footer>
@@ -321,7 +309,7 @@
 <script src="contacto.js?v=6" defer></script>
 <script src="supabase-config.js?v=2" defer></script>
 <script src="analytics.js?v=14" defer></script>
-<script src="main.js?v=38" defer></script>
-<script src="lanzamiento.js?v=3" defer></script>
+<script src="main.js?v=39" defer></script>
+<script src="lanzamiento.js?v=4" defer></script>
 </body>
 </html>

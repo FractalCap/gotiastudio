@@ -29,25 +29,27 @@
   try { full = localStorage.getItem('gotia-adm-full') === '1'; } catch (e) {}
 
   // ---------- nombres para mostrar ----------
-  // las secciones de index.html y paquetes.html desde dic. 2026 (agentes de IA), en el orden de la página
+  // las secciones de index.html y paquetes.html desde el 2 dic. 2026 (los 3 planes), en el orden de la página
   const SECTIONS = [
-    ['top', 'Portada'], ['resultados', 'Resultados'], ['agentes', 'Los agentes'], ['como-funciona', 'Cómo funciona'],
-    ['app', 'La app'], ['precios', 'Planes'], ['faq', 'Preguntas'], ['contacto', 'Contacto'], ['cada-agente', 'Cada agente, a fondo']
+    ['top', 'Portada'], ['google-ia', 'Google e IA'], ['resultados', 'Resultados'], ['como-funciona', 'Cómo funciona'],
+    ['precios', 'Planes'], ['faq', 'Preguntas'], ['socios', 'Conviértete en socio'], ['contacto', 'Contacto']
   ];
   const SLIDES = [
-    ['top', 'Portada'], ['planes', 'Los planes'], ['plan-basico', 'Básico'], ['plan-max', 'Max'],
-    ['plan-plus', 'Max Plus'], ['plan-asesor', 'Con asesor'], ['reglas', 'Las reglas'], ['como-se-paga', 'Cómo se paga'],
-    ['contacto', 'Escríbenos']
+    ['top', 'Portada'], ['planes', 'Los planes'], ['plan-lanzamiento', 'Lanzamiento'], ['plan-crecimiento', 'Crecimiento'],
+    ['plan-aceleradora', 'Aceleradora'], ['reglas', 'Las reglas'], ['como-se-paga', 'Cómo se paga'], ['contacto', 'Escríbenos']
   ];
   // las de antes (hasta nov. 2026): solo para nombrar las visitas viejas
   const OLD_SECTIONS = [
+    ['agentes', 'Los agentes'], ['app', 'La app'], ['cada-agente', 'Cada agente, a fondo'],
     ['estudio', 'Manifiesto'], ['servicios', 'Servicios'], ['automatizacion', 'Automatización'],
     ['ecosistema', 'Ecosistema'], ['panel', 'Panel'], ['datos', 'Datos'], ['proceso', 'Proceso'],
-    ['packs', 'Paquetes'], ['equipo', 'Equipo']
+    ['packs', 'Paquetes'], ['equipo', 'Equipo'],
+    ['ideas', 'Ideas para el nicho']   // hoteles.html, glampings.html, plagas.html y futbol.html
   ];
   const OLD_SLIDES = [
+    ['plan-basico', 'Básico'], ['plan-max', 'Max'], ['plan-plus', 'Max Plus'], ['plan-asesor', 'Con asesor'],   // agentes de IA
     // los 4 planes del lanzamiento (nov. 2026), quitados el 30 nov. 2026
-    ['plan-lanzamiento', 'Pack Lanzamiento'], ['plan-reservas', 'Pack con Reservas'], ['plan-ya-tengo', 'Ya tengo página'], ['plan-aceleradora', 'Aceleradora'],
+    ['plan-reservas', 'Pack con Reservas'], ['plan-ya-tengo', 'Ya tengo página'],
     ['plan-anual', 'Año completo'],   // quitado el 24 nov. 2026
     ['top', 'Portada'], ['auto-inicio', 'Automatizar · 2 pasos'], ['casos', 'Casos de éxito'], ['paso-1', 'Paso 1 · Tu paquete'],
     ['ejemplo-presencia', 'Presencia · recorrido'], ['plan-presencia', 'Presencia · qué incluye'],
@@ -55,7 +57,7 @@
     ['ejemplo-negocio', 'Negocio · recorrido'], ['plan-negocio', 'Negocio · qué incluye'],
     ['ejemplo-emprende', 'Emprende · recorrido'], ['plan-emprende', 'Emprende · qué incluye'], ['comparar', 'Comparar los paquetes'],
     ['paso-2', 'Paso 2 · Tu mensualidad'], ['cuidado', 'Cuidado'], ['cuidado-automatico', 'Cuidado Automático'], ['cuidado-negocio', 'Cuidado Negocio'],
-    ['reglas', 'Reglas y Crecimiento'], ['planes-marketing', 'Vender más · planes'], ['recorrido-marketing', 'Vender más · recorrido'], ['plan-visible', 'Visible'], ['plan-redes', 'Redes'], ['plan-crecimiento', 'Crecimiento'], ['marketing-reglas', 'Vender más · reglas'], ['planes-datos', 'Datos · paquetes'], ['recorrido-datos', 'Datos · recorrido'], ['analista-datos', 'Datos · tu analista'], ['plan-mide', 'Mide'], ['plan-une', 'Une'], ['plan-decide', 'Decide'], ['datos-reglas', 'Datos · reglas'], ['extras', 'Extras']
+    ['reglas', 'Reglas y Crecimiento'], ['planes-marketing', 'Vender más · planes'], ['recorrido-marketing', 'Vender más · recorrido'], ['plan-visible', 'Visible'], ['plan-redes', 'Redes'], ['marketing-reglas', 'Vender más · reglas'], ['planes-datos', 'Datos · paquetes'], ['recorrido-datos', 'Datos · recorrido'], ['analista-datos', 'Datos · tu analista'], ['plan-mide', 'Mide'], ['plan-une', 'Une'], ['plan-decide', 'Decide'], ['datos-reglas', 'Datos · reglas'], ['extras', 'Extras']
   ];
   // la guía en audio (flotantes.js): las partes que se cuentan en cada página, en orden ("Inicio" es la primera)
   const GUIDE = {
@@ -65,16 +67,21 @@
   const GUIDE_RE = /^([hp]):Guía en audio · (.+)$/;
   // price: el precio de paquetes.html, para sugerir el valor de cada venta
   const OFFERS = [
-    // los planes de hoy (dic. 2026): los agentes de IA, al mes. Van primero: el primero que coincide gana
-    { name: 'Básico', group: 'Packs', price: 169000, ids: ['plan-basico'], re: /plan B[aá]sico/i },
-    { name: 'Max Plus', group: 'Packs', price: 590000, ids: ['plan-plus'], re: /plan Max Plus/i },
-    { name: 'Max', group: 'Packs', price: 449000, ids: ['plan-max'], re: /plan Max\b/i },
-    { name: 'Con asesor', group: 'Packs', price: 880000, ids: ['plan-asesor'], re: /plan Con asesor/i },
+    // los 3 planes de hoy (dic. 2026). Van primero: el primero que coincide gana.
+    // "Pack Lanzamiento" y "Crecimiento" conservan su nombre para no perder los contactos guardados
+    { name: 'Pack Lanzamiento', group: 'Packs', price: 590000, ids: ['plan-lanzamiento'], re: /(Pack|plan) Lanzamiento/i },
+    { name: 'Crecimiento', group: 'Packs', price: 490000, ids: ['plan-crecimiento'], re: /Crecimiento/i },
+    { name: 'Aceleradora', group: 'Packs', price: 3500000, ids: ['plan-aceleradora'], re: /Aceleradora/i },
+    { name: 'Demo de su negocio', group: 'Extras', price: 0, ids: [], re: /demo de mi negocio/i },
+    { name: 'Socio (referidos)', group: 'Extras', price: 0, ids: [], re: /quiero ser socio/i },
+    // los agentes de IA (30 nov. a 2 dic. 2026)
+    { name: 'Básico', group: 'Lanzamiento', price: 169000, ids: ['plan-basico'], re: /plan B[aá]sico/i },
+    { name: 'Max Plus', group: 'Lanzamiento', price: 590000, ids: ['plan-plus'], re: /plan Max Plus/i },
+    { name: 'Max', group: 'Lanzamiento', price: 449000, ids: ['plan-max'], re: /plan Max\b/i },
+    { name: 'Con asesor', group: 'Lanzamiento', price: 880000, ids: ['plan-asesor'], re: /plan Con asesor/i },
     // los planes del lanzamiento (nov. 2026)
-    { name: 'Pack Lanzamiento', group: 'Lanzamiento', price: 890000, ids: ['plan-lanzamiento'], re: /Pack Lanzamiento/i },
     { name: 'Pack con Reservas', group: 'Lanzamiento', price: 1990000, ids: ['plan-reservas'], re: /Pack con Reservas/i },
     { name: 'Ya tengo página', group: 'Lanzamiento', price: 300000, ids: ['plan-ya-tengo'], re: /ya tengo p[aá]gina|otro proveedor y quiero arrancar/i },
-    { name: 'Aceleradora', group: 'Lanzamiento', price: 3500000, ids: ['plan-aceleradora'], re: /Aceleradora/i },
     // Año completo (nov. 2026): el Pack Lanzamiento + 12 meses en un pago. Tiene 3 precios según la mensualidad
     // ($9.290.000, $11.090.000 o $15.290.000): aquí va el menor; en cada contacto se puede cambiar el valor
     { name: 'Año completo', group: 'Lanzamiento', price: 9290000, ids: ['plan-anual'], re: /A[ñn]o completo/i },
@@ -88,18 +95,17 @@
     { name: 'Cuidado Negocio', group: 'Mensualidades', price: 690000, ids: ['cuidado-negocio'], re: /Cuidado Negocio/i },
     { name: 'Visible', group: 'Marketing', price: 750000, ids: ['plan-visible'], re: /\bplan Visible\b/i },
     { name: 'Redes', group: 'Marketing', price: 1190000, ids: ['plan-redes'], re: /\bplan Redes\b/i },
-    { name: 'Crecimiento', group: 'Marketing', price: 1890000, ids: ['plan-crecimiento'], re: /Crecimiento/i },
     { name: 'Mide', group: 'Datos', price: 390000, ids: ['plan-mide'], re: /\bpaquete Mide\b/i },
     { name: 'Une', group: 'Datos', price: 990000, ids: ['plan-une'], re: /\bpaquete Une\b/i },
     { name: 'Decide', group: 'Datos', price: 1690000, ids: ['plan-decide'], re: /\bpaquete Decide\b/i },
     { name: 'Automatizar otra página', group: 'Extras', price: 490000, ids: ['extras'], re: /otro proveedor(?! y quiero arrancar)/i },
-    { name: 'Proyecto a medida', group: 'Extras', price: 8900000, ids: ['extras'], re: /proyecto a medida/i },
+    { name: 'Proyecto a medida', group: 'Extras', price: 8900000, ids: ['extras'], re: /proyecto a medida|algo a la medida/i },
     // se piden desde los botones de WhatsApp de la web principal (no tienen pantalla en paquetes y precios)
     { name: 'Panel de administrador', group: 'Servicios de la web principal', price: 0, ids: [], re: /panel de administrador/i },
     { name: 'Datos verificables', group: 'Servicios de la web principal', price: 0, ids: [], re: /datos verificables/i }
   ];
   // "ven un plan": los 3 de hoy y los de antes
-  const WEB_PLANS = ['Básico', 'Max', 'Max Plus', 'Con asesor', 'Pack Lanzamiento', 'Pack con Reservas', 'Ya tengo página', 'Aceleradora', 'Año completo', 'Presencia', 'Automático', 'Negocio', 'Emprende']
+  const WEB_PLANS = ['Crecimiento', 'Básico', 'Max', 'Max Plus', 'Con asesor', 'Pack Lanzamiento', 'Pack con Reservas', 'Ya tengo página', 'Aceleradora', 'Año completo', 'Presencia', 'Automático', 'Negocio', 'Emprende']
     .map((name) => OFFERS.findIndex((o) => o.name === name));
   const NAMES = new Map([...[...OLD_SECTIONS, ...SECTIONS].map(([id, t]) => ['h:' + id, t]), ...[...OLD_SLIDES, ...SLIDES].map(([id, t]) => ['p:' + id, t])]);
   const CONTACT = /^(WhatsApp|Instagram|Correo|Formulario|Llamada)/;
@@ -131,6 +137,9 @@
   };
 
   const isPlanes = (page) => /planes|paquetes/.test(page || '');   // paquetes.html (antes planes.html)
+  // las páginas por nicho (_armar-nichos.py): cuentan dentro de la web principal, pero se muestran con su nombre
+  const NICHOS = { hoteles: 'Hoteles', glampings: 'Glampings', plagas: 'Plagas', futbol: 'Fútbol' };
+  const nicho = (page) => (/^\/(blog|como-|posicionamiento-|marketing-)/.test(page || '') ? 'Blog' : '') || NICHOS[(String(page || '').match(/^\/(\w+)(?:\.html)?\/?$/) || [])[1]] || '';
   const strip = (x) => String(x || '').replace(/^[hp]:/, '');
   const SRC = [
     [/google|gclid/, 'Google'], [/instagram|\big\b/, 'Instagram'], [/facebook|\bfb\b|fb\.com|fbclid|\bmeta\b/, 'Facebook'],
@@ -504,18 +513,17 @@
     const DEV = [[{ device: 'móvil', q: 0.9, load: [1500, 4400] }, 63], [{ device: 'computador', q: 1.15, load: [700, 2100] }, 31], [{ device: 'tablet', q: 1, load: [1100, 3000] }, 6]];
     const TZ = [['America/Bogota', 86], ['America/Mexico_City', 4], ['America/New_York', 3], ['America/Lima', 2], ['Europe/Madrid', 2], ['America/Panama', 1.5], ['America/Santiago', 1.5]];
     const LANG = [['es-CO', 72], ['es-419', 12], ['es', 8], ['en-US', 5], ['es-MX', 3]];
-    const HOME_STAY = { top: 6, agentes: 14, 'como-funciona': 10, app: 8, precios: 20, resultados: 10, faq: 12, contacto: 8 };
+    const HOME_STAY = { top: 6, 'como-funciona': 10, precios: 20, resultados: 10, faq: 12, socios: 5, contacto: 8 };
     const HOME_DROP = { 'como-funciona': 0.04, faq: 0.05 };
     const PL_STAY = (id) => (/^plan-/.test(id) ? 16 : id === 'planes' ? 3 : 7);
     const TABS_DEMO = {};   // paquetes.html ya no tiene ejemplos animados
-    const FAQ = [['¿Necesito saber de marketing o de tecnología?', 30], ['¿Qué diferencia hay entre Max y Con asesor?', 24], ['¿Hay permanencia?', 18], ['¿Me prometen resultados?', 16], ['¿Tengo que pagar pauta?', 12]];
+    const FAQ = [['¿Cómo es la demo de mi negocio?', 30], ['¿Y si ya tengo web?', 24], ['¿Tengo que pagar algo cada mes?', 18], ['¿Me garantizan resultados?', 16], ['¿Tengo que pagar anuncios?', 12]];
     const TUTOS = [];       // el inicio ya no tiene tutoriales
     const ECO = [['Google', 30], ['Instagram', 26], ['TikTok', 14], ['Facebook', 8], ['Automatizaciones', 10], ['Panel de administrador', 6], ['Datos verificables', 4], ['Contenido con IA', 6]];
     const HOME_CONTACT = [
-      ['WhatsApp · Hola, quiero mi equipo de agentes de IA', 40], ['WhatsApp · Hola, quiero el plan Max de agentes', 16],
-      ['WhatsApp · Hola, quiero el plan Básico de agentes', 12], ['WhatsApp · Hola, quiero saber cómo lograron sus resultados en video', 10],
-      ['WhatsApp · Hola, tengo una pregunta sobre los agentes de IA', 8], ['WhatsApp · Hola, vi la web y tengo una pregunta', 8],
-      ['WhatsApp · Hola, quiero el plan Con asesor', 6],
+      ['WhatsApp · Hola, quiero ver la demo de mi negocio. Se llama:', 40], ['WhatsApp · Hola, quiero el plan Crecimiento', 16],
+      ['WhatsApp · Hola, quiero el plan Lanzamiento', 12], ['WhatsApp · Hola, quiero ver las capturas y saber cómo lograron sus resultados', 10],
+      ['WhatsApp · Hola, vi la web y tengo una pregunta', 8], ['WhatsApp · Hola, quiero el plan Aceleradora', 6],
       ['Instagram', 10], ['Correo', 2]
     ];
     const PL_WA = {
@@ -523,7 +531,7 @@
       'Max': 'Hola, quiero el plan Max de agentes',
       'Max Plus': 'Hola, quiero el plan Max Plus de agentes',
       'Con asesor': 'Hola, quiero el plan Con asesor',
-      'Pack Lanzamiento': 'Hola, quiero el Pack Lanzamiento',
+      'Pack Lanzamiento': 'Hola, quiero el plan Lanzamiento',
       'Pack con Reservas': 'Hola, quiero el Pack con Reservas',
       'Ya tengo página': 'Hola, ya tengo página con Gotiastudio y quiero arrancar',
       'Aceleradora': 'Hola, quiero el plan Aceleradora',
@@ -537,7 +545,7 @@
       'Cuidado Negocio': 'Vi los paquetes y me interesa Cuidado Negocio ($690.000/mes)',
       'Visible': 'Vi los paquetes y me interesa el plan Visible ($750.000/mes)',
       'Redes': 'Vi los paquetes y me interesa el plan Redes ($1.190.000/mes)',
-      'Crecimiento': 'Vi los paquetes y me interesa el plan Crecimiento ($1.890.000/mes)',
+      'Crecimiento': 'Hola, quiero el plan Crecimiento',
       'Mide': 'Vi los paquetes y me interesa el paquete Mide ($390.000/mes + $490.000 de instalación)',
       'Une': 'Vi los paquetes y me interesa el paquete Une ($990.000/mes + $690.000 de instalación)',
       'Decide': 'Vi los paquetes y me interesa el paquete Decide ($1.690.000/mes + $1.190.000 de instalación)',
@@ -1006,8 +1014,8 @@
     const has = (id) => (s) => s.sec.has('p:' + id);
     return [
       ['Abren los precios', P.length],
-      ['Ven el Max', P.filter(has('plan-max')).length],
-      ['Ven los 3 planes', P.filter((s) => ['plan-basico', 'plan-max', 'plan-asesor'].every((id) => s.sec.has('p:' + id))).length],
+      ['Ven Crecimiento', P.filter(has('plan-crecimiento')).length],
+      ['Ven los 3 planes', P.filter((s) => ['plan-lanzamiento', 'plan-crecimiento', 'plan-aceleradora'].every((id) => s.sec.has('p:' + id))).length],
       ['Ven las reglas', P.filter(has('reglas')).length],
       ['Ven cómo se paga', P.filter(has('como-se-paga')).length],
       ['Llegan al final', P.filter(has('contacto')).length],
@@ -1245,7 +1253,7 @@
   }
   function feedFromEvent(e) {
     const t = new Date(e.created_at || Date.now()), pre = isPlanes(e.page) ? 'p:' : 'h:', dev = e.device || '';
-    if (e.type === 'pageview') return { t, icon: 'eye', html: `<b>Nueva visita${isPlanes(e.page) ? ' a paquetes y precios' : ''}</b> desde ${esc(source(e))}`, sub: dev };
+    if (e.type === 'pageview') return { t, icon: 'eye', html: `<b>Nueva visita${isPlanes(e.page) ? ' a paquetes y precios' : nicho(e.page) ? ' a ' + nicho(e.page) : ''}</b> desde ${esc(source(e))}`, sub: dev };
     if (e.type === 'click' && CONTACT.test(e.label || '')) {
       const o = OFFERS.find((x) => x.re.test(e.label));
       return { t, icon: 'chat', ok: true, html: `<b>${esc(reached(e.label.split(' ')[0]))}</b>${o ? ' · ' + esc(o.name) : ''}`, sub: dev };
@@ -1359,8 +1367,8 @@
       else if (r < 0.72) e = { type: 'interact', page: '/', label: ['Pregunta · ¿Cuánto debo invertir en pauta?', 'Pregunta · ¿Y si ya tengo página?', 'Menú · Precio', 'Cambió a modo negro'][Math.floor(Math.random() * 4)], device: dev };
       else if (r < 0.93) e = { type: 'leave', page: '/', duration: Math.round(20 + Math.random() * 200), scroll: Math.round(30 + Math.random() * 70), device: dev };
       else {
-        const o = OFFERS[[0, 0, 0, 1, 2, 3, 4][Math.floor(Math.random() * 7)]], form = false;   // ya no hay formulario
-        e = form ? { type: 'click', page: '/', label: 'Formulario enviado', device: dev } : { type: 'click', page: '/paquetes.html', label: 'WhatsApp · Hola, quiero ' + ({ 'Ya tengo página': 'arrancar, ya tengo página', 'Aceleradora': 'el plan Aceleradora' }[o.name] || 'el ' + o.name), device: dev };
+        const o = OFFERS[[0, 0, 0, 1, 1, 1, 2][Math.floor(Math.random() * 7)]], form = false;   // ya no hay formulario
+        e = form ? { type: 'click', page: '/', label: 'Formulario enviado', device: dev } : { type: 'click', page: '/paquetes.html', label: 'WhatsApp · Hola, quiero ' + ('el plan ' + o.name.replace('Pack ', '')), device: dev };
         const l = prepLead({
           id: Date.now(), created_at: now, updated_at: now, closed_at: null, session: 'demo-' + Date.now(), visitor: 'v-demo', channel: form ? 'Formulario' : 'WhatsApp', label: e.label, page: e.page,
           referrer: 'l.instagram.com', device: dev, status: 'nuevo', name: null, contact: null, value: null, next_at: null, notes: null,
@@ -1544,7 +1552,7 @@
   }
   function leadMore(l) {
     const facts = [
-      ['Botón que tocó', l.label || '—'], ['Página', l.page ? (isPlanes(l.page) ? 'Paquetes y precios' : 'Web principal') : '—'],
+      ['Botón que tocó', l.label || '—'], ['Página', l.page ? (isPlanes(l.page) ? 'Paquetes y precios' : nicho(l.page) || 'Web principal') : '—'],
       ['Llegó desde', l.referrer || l.utm_source || (l.session ? 'Directo' : 'Agregado a mano')], ['Campaña', [l.utm_campaign, l.utm_medium].filter(Boolean).join(' · ') || '—'],
       ['Dispositivo', l.device || '—'], ['Te escribió', l._created.toLocaleString('es-CO', { weekday: 'long', day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' })],
       ['Cerrado', l._closed ? l._closed.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' }) : '—']
@@ -1937,7 +1945,7 @@
       K('Llegan al final', pct(end(P), a.n) + '%', pdelta(rate(end(P), a.n), rate(end(Pp), b.n), hp), 'llegan a la última línea', sp((l) => (l.length ? end(l) / l.length * 100 : null)), null, true)
     ]);
 
-    // resultados: los casos reales del inicio (index.html #resultados) y su botón "Pregúntanos cómo lo hicimos"
+    // resultados: los casos reales del inicio (index.html #resultados) y su botón "Pídenos las capturas"
     const Hr = cur.filter((s) => s.home);
     const sawRes = Hr.filter((s) => s.sec.has('h:resultados'));
     const resWa = Hr.filter((s) => s.contacts.some((c) => /^h:WhatsApp · .*c[oó]mo lograron/i.test(c))).length;
@@ -2131,7 +2139,7 @@
     if (mins < 60) return `Hace ${mins} min`;
     return d.toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
   };
-  const pageName = (s) => (s.home && s.planes ? 'Ambas' : s.planes ? 'Paquetes y precios' : 'Principal');
+  const pageName = (s) => ([...new Set(s.pages.map(nicho).filter(Boolean))].join(' y ') || (s.home && s.planes ? 'Ambas' : s.planes ? 'Paquetes y precios' : 'Principal'));
   const result = (s) => {
     if (s.contact) {
       const o = [...s.intents].map((i) => OFFERS[i].name)[0], l = leadBySession.get(s.id);
