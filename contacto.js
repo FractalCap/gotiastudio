@@ -3,7 +3,7 @@
    Un solo lugar para las dos páginas (index.html y paquetes.html):
    cambia aquí tu WhatsApp y tu Instagram y todos los botones se actualizan.
      · data-wa="mensaje"  → abre WhatsApp con ese mensaje ya escrito
-     · data-ig            → abre un mensaje directo en Instagram
+     · data-ig            → abre el perfil de Instagram
      · data-ig-perfil     → abre el perfil de Instagram (para seguirlo: el sorteo)
      · data-ig-user       → escribe el @ de Instagram en el texto
      · data-tel           → llama al teléfono (en el celular abre la llamada)
@@ -13,7 +13,7 @@
   const CONTACTO = {
     whatsapp: '573027809730',  // con indicativo, sin "+" ni espacios
     telefono: '',              // para llamadas, con indicativo; vacío = el mismo del WhatsApp
-    instagram: 'gotiastudio'   // sin "@"
+    instagram: 'gotia.ia'   // sin "@"
   };
 
   const num = CONTACTO.whatsapp.replace(/\D/g, '');
@@ -45,7 +45,7 @@
 
   document.querySelectorAll('[data-ig]').forEach((a) => {
     if (!ig) { a.setAttribute('data-todo', 'instagram'); return; }
-    open(a, `https://ig.me/m/${ig}`);
+    open(a, `https://www.instagram.com/${ig}/`);
   });
 
   document.querySelectorAll('[data-ig-perfil]').forEach((a) => {

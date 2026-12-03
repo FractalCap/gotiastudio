@@ -22,7 +22,10 @@
 /* toda la tarjeta se puede tocar */
 .bl-card h2 a::after, .bl-card h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 @media (hover: hover) { .bl-card:hover { translate: 0 -3px; } }
-@media (min-width: 1000px) { .bl-card.is-featured { grid-column: span 2; } }
+@media (min-width: 1000px) {
+  .bl-card.is-featured { grid-column: span 2; }
+  .is-featured ~ .bl-card:last-child:nth-child(3n) { grid-column: 1 / -1; }   /* si la última quedaría sola, ocupa la fila */
+}
 .bl-card.is-featured { box-shadow: 0 0 0 1.5px var(--accent), 0 30px 80px -30px rgba(31, 111, 229, .45); }
 .bl-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13.5px; color: var(--fg-3); }
 
@@ -57,7 +60,8 @@
 .bl-cta p { font-size: 17px; line-height: 1.5; }
 .bl-cta p b { display: block; margin-bottom: 4px; font-size: 21px; letter-spacing: -.02em; }
 .bl-body .bl-cta .btn { color: #fff; text-decoration: none; }
-html[data-theme="dark"] .bl-body .bl-cta .btn { color: #000; }
+html[data-theme="dark"] .bl-body .bl-cta .btn:not([data-wa]) { color: #000; }
+.bl-link { font-size: 15.5px; }
 .bl-faq { display: grid; gap: 10px; }
 .bl-more { padding-top: clamp(48px, 7vw, 88px); }
 /* aire entre los cuadros y la línea del pie */

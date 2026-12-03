@@ -44,7 +44,12 @@
     ['estudio', 'Manifiesto'], ['servicios', 'Servicios'], ['automatizacion', 'Automatización'],
     ['ecosistema', 'Ecosistema'], ['panel', 'Panel'], ['datos', 'Datos'], ['proceso', 'Proceso'],
     ['packs', 'Paquetes'], ['equipo', 'Equipo'],
-    ['ideas', 'Ideas para el nicho']   // hoteles.html, glampings.html, plagas.html y futbol.html
+    ['ideas', 'Ideas para el nicho'], ['guias', 'Guías'],   // hoteles.html, glampings.html, plagas.html, futbol.html y veterinarias.html
+    // como-funciona.html
+    ['cf-inicio', 'Cómo funciona · portada'], ['cf-google', 'Cómo funciona · Google'], ['cf-maps', 'Cómo funciona · Maps'], ['cf-ia', 'Cómo funciona · IA'],
+    ['cf-redes', 'Cómo funciona · redes'], ['cf-pagina', 'Cómo funciona · página web'], ['cf-seo', 'Cómo funciona · SEO'], ['cf-whatsapp', 'Cómo funciona · WhatsApp'],
+    ['cf-seguimiento', 'Cómo funciona · CRM'], ['cf-numeros', 'Cómo funciona · números'], ['cf-empezar', 'Cómo funciona · cómo empezamos'],
+    ['cf-preguntas', 'Cómo funciona · preguntas'], ['cf-cierre', 'Cómo funciona · cierre']
   ];
   const OLD_SLIDES = [
     ['plan-basico', 'Básico'], ['plan-max', 'Max'], ['plan-plus', 'Max Plus'], ['plan-asesor', 'Con asesor'],   // agentes de IA
@@ -138,8 +143,8 @@
 
   const isPlanes = (page) => /planes|paquetes/.test(page || '');   // paquetes.html (antes planes.html)
   // las páginas por nicho (_armar-nichos.py): cuentan dentro de la web principal, pero se muestran con su nombre
-  const NICHOS = { hoteles: 'Hoteles', glampings: 'Glampings', plagas: 'Plagas', futbol: 'Fútbol' };
-  const nicho = (page) => (/^\/(blog|como-|posicionamiento-|marketing-)/.test(page || '') ? 'Blog' : '') || NICHOS[(String(page || '').match(/^\/(\w+)(?:\.html)?\/?$/) || [])[1]] || '';
+  const NICHOS = { hoteles: 'Hoteles', glampings: 'Glampings', plagas: 'Plagas', futbol: 'Fútbol', veterinarias: 'Veterinarias' };
+  const nicho = (page) => (/^\/como-funciona/.test(page || '') ? 'Cómo funciona' + (NICHOS[(page.match(/^\/como-funciona-(\w+)/) || [])[1]] || '').replace(/^./, ' · $&') : '') || (/^\/(blog|como-|posicionamiento-|marketing-)/.test(page || '') ? 'Blog' : '') || NICHOS[(String(page || '').match(/^\/(\w+)(?:\.html)?\/?$/) || [])[1]] || '';
   const strip = (x) => String(x || '').replace(/^[hp]:/, '');
   const SRC = [
     [/google|gclid/, 'Google'], [/instagram|\big\b/, 'Instagram'], [/facebook|\bfb\b|fb\.com|fbclid|\bmeta\b/, 'Facebook'],

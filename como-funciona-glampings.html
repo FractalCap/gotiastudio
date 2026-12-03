@@ -1,0 +1,761 @@
+<!doctype html>
+<!-- La arma _armar-como-funciona.py: cambia los textos allá, no aquí. -->
+<html lang="es" data-en-title="How it works for your glamping | Gotiastudio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cómo funciona para tu glamping | Gotiastudio</title>
+  <meta name="description" content="Mira con gráficos animados cómo una pareja encuentra tu glamping en Google, Maps y la IA, entra a tu página y te escribe por WhatsApp.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#eaf3ff">
+  <meta name="color-scheme" content="light">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cómo funciona para tu glamping | Gotiastudio">
+  <meta property="og:description" content="Mira con gráficos animados cómo una pareja encuentra tu glamping en Google, Maps y la IA, entra a tu página y te escribe por WhatsApp.">
+  <!-- Vista previa al compartir por WhatsApp. La imagen es og-imagen.jpg,
+       que en la carpeta de GitHub queda en la raíz: por eso la ruta completa es /og-imagen.jpg -->
+  <link rel="canonical" href="https://gotiastudio.it.com/como-funciona-glampings.html">
+  <meta property="og:url" content="https://gotiastudio.it.com/como-funciona-glampings.html">
+  <meta property="og:site_name" content="Gotiastudio">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:image" content="https://gotiastudio.it.com/og-imagen.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Hacemos que todos tus clientes te lleguen a WhatsApp · Gotiastudio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cómo funciona para tu glamping | Gotiastudio">
+  <meta name="twitter:description" content="Mira con gráficos animados cómo una pareja encuentra tu glamping en Google, Maps y la IA, entra a tu página y te escribe por WhatsApp.">
+  <meta name="twitter:image" content="https://gotiastudio.it.com/og-imagen.jpg?v=2">
+  <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon-192.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+
+  <!-- la letra Manrope va en la web (sin pedirla a Google): carga antes y sin bloquear -->
+  <link rel="preload" href="manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=95">
+  <link rel="stylesheet" href="lanzamiento.css?v=19">
+  <link rel="stylesheet" href="como-funciona.css?v=8">
+
+  <script>
+    // idioma: español o inglés. Se aplica antes de pintar, sin destello;
+    // aquí no se pregunta: empieza en español y se cambia con el botón EN. ?lang=en|es en el enlace lo fija.
+    (function () {
+      var r = document.documentElement, q = null, l = null;
+      r.dataset.esTitle = document.title;
+      try { q = new URLSearchParams(location.search).get('lang'); } catch (e) {}
+      if (q !== 'es' && q !== 'en') q = null;
+      try {
+        if (q) localStorage.setItem('gotia-lang', q);
+        l = q || localStorage.getItem('gotia-lang');
+      } catch (e) { l = q; }
+      if (l === 'en') { r.classList.add('lang-en'); r.lang = 'en'; document.title = r.dataset.enTitle; }
+    })();
+  </script>
+  <script>
+    // Desde nov. 2026 la web tiene una sola versión: la simple y rápida (html.lite), sin pantalla
+    // de carga ni 3D. Con un equipo de gama media-baja, internet lento o ahorro de datos, además
+    // todo quieto y sin desenfoques (html.lowend). La misma prueba está en paquetes.html.
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js', 'lite');
+      var gotia = window.gotia = window.gotia || {};
+      function lowEnd() {
+        var n = navigator, c = n.connection || {};
+        var mq = function (q) { return matchMedia(q).matches; };
+        if (c.saveData || mq('(prefers-reduced-data: reduce)')) return 'ahorro de datos';
+        if (/2g|3g/.test(c.effectiveType || '')) return 'internet lento';
+        if (mq('(prefers-reduced-motion: reduce)')) return 'movimiento reducido';
+        if (n.deviceMemory && n.deviceMemory <= 4) return 'poca memoria';
+        // los equipos de Apple no dicen sus núcleos reales: ahí decide la prueba de fluidez (main.js)
+        var cores = n.hardwareConcurrency || 8;
+        if (!/Mac|iPhone|iPad|iPod/.test(n.platform || '') && cores <= (mq('(pointer: coarse)') ? 4 : 2)) return 'procesador';
+        try {
+          if (localStorage.getItem('gotia-gpu') === 'bajo') return 'gráficos';
+          if (Date.now() - Number(localStorage.getItem('gotia-lento')) < 2592e6) return 'iba lento';   // 30 días
+        } catch (e) {}
+        return '';
+      }
+      gotia.low = lowEnd();
+      if (gotia.low) root.classList.add('lowend');
+      // los enlaces viejos con ?version=3d|lite|esencial ya no cambian nada: se limpia la dirección
+      try {
+        sessionStorage.removeItem('gotia-version');
+        var params = new URLSearchParams(location.search);
+        if (params.has('version')) {
+          params.delete('version');
+          var rest = params.toString();
+          history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+        }
+      } catch (e) {}
+    })();
+    // modo negro: si el visitante lo eligió antes, se aplica antes de pintar nada (sin destello claro)
+    try {
+      if (localStorage.getItem('gotia-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#000000';
+        document.querySelector('meta[name="color-scheme"]').content = 'dark';
+      }
+    } catch (e) {}
+  </script>
+
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://gotiastudio.it.com/#organizacion",
+   "name": "Gotiastudio",
+   "alternateName": "Gotia Studio",
+   "url": "https://gotiastudio.it.com/",
+   "logo": "https://gotiastudio.it.com/favicon-192.png",
+   "image": "https://gotiastudio.it.com/og-imagen.jpg",
+   "description": "Agencia en Colombia para negocios locales: hacemos que todos tus clientes te lleguen a WhatsApp, desde Google, Google Maps, redes y la IA.",
+   "email": "gotiastudiocontacto@gmail.com",
+   "telephone": "+573027809730",
+   "areaServed": "Colombia",
+   "sameAs": [
+    "https://www.instagram.com/gotia.ia/"
+   ],
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+573027809730",
+    "email": "gotiastudiocontacto@gmail.com",
+    "availableLanguage": [
+     "es",
+     "en"
+    ]
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Inicio",
+     "item": "https://gotiastudio.it.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Cómo funciona",
+     "item": "https://gotiastudio.it.com/como-funciona-glampings.html"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Tengo que saber de tecnología?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Nosotros hacemos la parte técnica y te explicamos todo con palabras sencillas."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cuánto tarda en aparecer mi negocio en Google?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Depende de tu zona y de tu competencia. El mapa y los videos suelen moverse antes; subir en los resultados de Google suele tomar meses."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Me garantizan el primer lugar en Google o en la IA?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, y nadie serio puede hacerlo: eso lo deciden Google y cada IA. Hacemos el trabajo que ayuda a que te encuentren y te mostramos los números reales."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué necesitan de mí?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fotos de tu negocio, tus servicios, tus horarios y que revises antes de publicar."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿La página y las redes quedan a mi nombre?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí. Tu página, tu dominio y tus redes son tuyos."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+
+<!-- ============ SVG sprite ============ -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/></symbol>
+  <symbol id="i-data" viewBox="0 0 24 24"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="6" rx="1"/><rect x="10.5" y="5" width="3" height="12" rx="1"/><rect x="16" y="8.5" width="3" height="8.5" rx="1"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10.5l5-3v9l-5-3"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.2-4A8.3 8.3 0 1 1 8.3 19z"/><path d="M9.2 8.6c-.2 2.9 3.1 6.3 6.1 6.2l.9-1.6-1.9-1-1 .9c-1-.4-2-1.4-2.4-2.4l.9-1-1-1.9z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.6A7.8 7.8 0 0 1 9.4 4.5a7.8 7.8 0 1 0 10.1 10.1z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5L7 7M17 17l1.5 1.5M5.5 18.5L7 17M17 7l1.5-1.5"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18.5V6M3 15.5h18M21 18.5v-5a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="2"/></symbol>
+  <symbol id="i-tent" viewBox="0 0 24 24"><path d="M12 5L3 19.5h18zM12 11l-4 8.5M12 11l4 8.5M10.8 3.2L12 5l1.2-1.8"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="11.5" rx="4"/><path d="M9.5 8.3a2.5 2.5 0 0 1 5 0M12 11v8M8 12H4M8 16l-3.5 2M16 12h4M16 16l3.5 2M9.5 5L8 3M14.5 5L16 3"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.2l3.6 2.6-1.4 4.2H9.8l-1.4-4.2zM12 8.2V3.5M15.6 10.8l4.5-1.5M14.2 15l2.7 3.9M9.8 15l-2.7 3.9M8.4 10.8L3.9 9.3"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><path d="M12 11.5c-2.6 0-5 2.6-5 5 0 1.7 1.2 2.5 2.6 2.5 1 0 1.5-.5 2.4-.5s1.4.5 2.4.5c1.4 0 2.6-.8 2.6-2.5 0-2.4-2.4-5-5-5z"/><ellipse cx="5.2" cy="11" rx="1.6" ry="2.1"/><ellipse cx="9.3" cy="6.5" rx="1.7" ry="2.3"/><ellipse cx="14.7" cy="6.5" rx="1.7" ry="2.3"/><ellipse cx="18.8" cy="11" rx="1.6" ry="2.1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+  <symbol id="i-ia" viewBox="0 0 24 24"><path d="M11 4l1.7 5.3L18 11l-5.3 1.7L11 18l-1.7-5.3L4 11l5.3-1.7zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  <symbol id="i-web" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01"/></symbol>
+  <symbol id="i-seo" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7.5 15l4-4.5 3 2.5L20 7M16.5 7H20v3.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.7-4.1 3.8 1.1 5.5-5-2.8-5 2.8 1.1-5.5L4 9.7l5.6-.7z"/></symbol>
+  <symbol id="i-again" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M17.5 3v4h-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M6 4h3l1.6 4.2-2 1.5a11 11 0 0 0 5.7 5.700l1.5-2L20 15v3a2 2 0 0 1-2 2A14 14 0 0 1 4 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-ir" viewBox="0 0 24 24"><path d="M20.5 3.500L3.5 10.600l7 2.9 2.9 7z"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M6.5 4h11v16L12 16l-5.5 4z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.600A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8 2.400C20 15.2 12 20 12 20z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M12 4.500c5 0 8.5 3.2 8.5 7.300S17 19 12 19c-1 0-2-.1-2.9-.4L4.5 20l1.2-3.700a6.8 6.8 0 0 1-2.2-4.500c0-4.1 3.5-7.3 8.5-7.300z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M14 5l6.5 6-6.5 6v-3.600C9 13.4 5.7 15 3.5 18.5 4 12.5 8 8.8 14 8.500z"/></symbol>
+  <symbol id="i-sube" viewBox="0 0 24 24"><path d="M12 19V5.500M6 11.500l6-6 6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.500L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.8"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.8"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.8"/></symbol>
+</svg>
+
+<a class="skip" href="#main"><span data-l="es">Saltar al contenido</span><span data-l="en">Skip to content</span></a>
+
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <nav class="nav-inner glass" aria-label="Principal">
+    <a href="glampings.html" class="brand" aria-label="Gotiastudio, inicio" data-aria-en="Gotiastudio, home">
+      <img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async">
+      <span class="brand-word">Gotia<span>studio</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="como-funciona-glampings.html" aria-current="page"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a></li>
+      <li><a href="glampings.html#resultados"><span data-l="es">Resultados</span><span data-l="en">Results</span></a></li>
+      <li><a href="glampings.html#ideas"><span data-l="es">Ideas</span><span data-l="en">Ideas</span></a></li>
+      <li><a href="glampings.html#precios"><span data-l="es">Planes</span><span data-l="en">Plans</span></a></li>
+      <li><a href="glampings.html#guias"><span data-l="es">Guías</span><span data-l="en">Guides</span></a></li>
+    </ul>
+    <button class="lang-toggle" type="button" data-lang-toggle aria-label="Cambiar a inglés" data-aria-en="Switch to Spanish" title="Español / English"><span data-l="es">EN</span><span data-l="en">ES</span></button>
+    <button class="theme-toggle" type="button" aria-label="Modo negro" data-aria-en="Dark mode" aria-pressed="false" title="Cambiar a negro">
+      <svg class="ico ico-moon"><use href="#i-moon"/></svg>
+      <svg class="ico ico-sun"><use href="#i-sun"/></svg>
+    </button>
+    <a href="#" class="btn btn-primary btn-sm nav-cta" data-wa="Hola, tengo un glamping y quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I have a glamping and I want to see the demo for my business. It&#x27;s called: "><span data-l="es">Ver mi demo</span><span data-l="en">See my demo</span></a>
+    <button class="nav-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu glass" id="mobile-menu">
+    <a href="como-funciona-glampings.html" aria-current="page"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a>
+    <a href="glampings.html#resultados"><span data-l="es">Resultados</span><span data-l="en">Results</span></a>
+    <a href="glampings.html#ideas"><span data-l="es">Ideas</span><span data-l="en">Ideas</span></a>
+    <a href="glampings.html#precios"><span data-l="es">Planes</span><span data-l="en">Plans</span></a>
+    <a href="glampings.html#guias"><span data-l="es">Guías</span><span data-l="en">Guides</span></a>
+    <a href="#" class="btn btn-primary" data-wa="Hola, tengo un glamping y quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I have a glamping and I want to see the demo for my business. It&#x27;s called: "><span data-l="es">Quiero ver la demo de mi glamping</span><span data-l="en">I want to see my glamping demo</span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="lz-top" id="cf-inicio">
+    <div class="container">
+      <h1 class="hero-title"><span data-l="es">Así se llenan <em>tus domos.</em></span><span data-l="en">How your domes <em>fill up.</em></span></h1>
+      <p class="lead"><span data-l="es">El camino de una pareja que no conoce tu glamping hasta que te escribe y reserva su noche.</span><span data-l="en">The path of a couple who doesn't know your glamping until they message you and book their night.</span></p>
+      <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-camino" aria-hidden="true">
+            <div class="cf-camino"><span class="cf-linea"><i data-a="crecex" data-t="300" data-d="3600"></i></span><div class="cf-nodo"><div class="cf-mt" data-a="sube" data-t="200"><div class="mt-busca"><span class="mt-pill"><svg class="ico"><use href="#i-search"/></svg><i></i></span><u class="es-mia"><i></i><b></b><b></b></u><u><i></i><b></b><b></b></u><u><i></i><b></b><b></b></u></div></div><b data-a="pop" data-t="350">1</b><span data-a="funde" data-t="500"><span data-l="es">Busca</span><span data-l="en">Searches</span></span></div><div class="cf-nodo"><div class="cf-mt" data-a="sube" data-t="1050"><div class="mt-mapa"><svg viewBox="0 0 132 190"><path class="m-parque" d="M0 22h44v44H0zM86 104h46v40H86z"/><path class="m-rio" d="M-6 148q40-30 74-8t70-22"/><path class="m-calle" d="M-5 82h142M58-5v200M104-5v200M-5 10l140 66"/></svg><em><svg class="ico"><use href="#i-pin"/></svg></em><span><img class="cf-foto" src="cf-domo-3.webp" width="800" height="640" alt="" loading="lazy" decoding="async"><b></b></span></div></div><b data-a="pop" data-t="1200">2</b><span data-a="funde" data-t="1350"><span data-l="es">Te encuentra</span><span data-l="en">Finds you</span></span></div><div class="cf-nodo"><div class="cf-mt" data-a="sube" data-t="1900"><div class="mt-web"><img class="cf-foto" src="cf-domo-2.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><strong><span data-l="es">Una noche bajo las estrellas</span><span data-l="en">A night under the stars</span></strong><span></span></div></div><b data-a="pop" data-t="2050">3</b><span data-a="funde" data-t="2200"><span data-l="es">Entra a tu página</span><span data-l="en">Visits your site</span></span></div><div class="cf-nodo"><div class="cf-mt" data-a="sube" data-t="2750"><div class="mt-chat"><p></p><p class="yo"></p><p></p><p class="yo"></p><span><svg class="ico"><use href="#i-wa"/></svg></span></div></div><b data-a="pop" data-t="2900">4</b><span data-a="funde" data-t="3050"><span data-l="es">Te escribe</span><span data-l="en">Messages you</span></span></div><div class="cf-nodo"><div class="cf-mt" data-a="sube" data-t="3600"><div class="mt-fin"><img class="cf-foto" src="cf-domo-1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="cf-estrellas">★★★★★</span><b></b><b></b><em><svg class="ico"><use href="#i-check"/></svg></em></div></div><b data-a="pop" data-t="3750">5</b><span data-a="funde" data-t="3900"><span data-l="es">Reserva y te recomienda</span><span data-l="en">Books and recommends you</span></span></div></div>
+          </div>
+          <figcaption><span><span data-l="es">El recorrido completo de un cliente.</span><span data-l="en">The full path of a customer.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      <nav class="cf-indice" aria-label="En esta página" data-aria-en="On this page">
+        <a href="#cf-google"><svg class="ico"><use href="#i-search"/></svg><span data-l="es">Google</span><span data-l="en">Google</span></a>
+        <a href="#cf-maps"><svg class="ico"><use href="#i-pin"/></svg><span data-l="es">Google Maps</span><span data-l="en">Google Maps</span></a>
+        <a href="#cf-ia"><svg class="ico"><use href="#i-ia"/></svg><span data-l="es">Búsquedas con IA</span><span data-l="en">AI searches</span></a>
+        <a href="#cf-redes"><svg class="ico"><use href="#i-video"/></svg><span data-l="es">Redes</span><span data-l="en">Social media</span></a>
+        <a href="#cf-pagina"><svg class="ico"><use href="#i-web"/></svg><span data-l="es">Tu página web</span><span data-l="en">Your website</span></a>
+        <a href="#cf-seo"><svg class="ico"><use href="#i-seo"/></svg><span data-l="es">SEO</span><span data-l="en">SEO</span></a>
+        <a href="#cf-whatsapp"><svg class="ico"><use href="#i-wa"/></svg><span data-l="es">WhatsApp</span><span data-l="en">WhatsApp</span></a>
+        <a href="#cf-seguimiento"><svg class="ico"><use href="#i-cal"/></svg><span data-l="es">CRM y seguimiento</span><span data-l="en">CRM and follow-up</span></a>
+        <a href="#cf-numeros"><svg class="ico"><use href="#i-data"/></svg><span data-l="es">Tus números</span><span data-l="en">Your numbers</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="cf-paso" id="cf-google">
+    <div class="container">
+      <div class="cf-dos">
+        <div class="cf-txt">
+          <p class="cf-n"><b>1</b><span data-l="es">Google</span><span data-l="en">Google</span></p>
+          <h2 class="h2"><span data-l="es">Te encuentran <em>en Google.</em></span><span data-l="en">They find you <em>on Google.</em></span></h2>
+          <p class="lead"><span data-l="es">Cuando alguien necesita lo que vendes, lo escribe en Google. Nuestro trabajo es que tu negocio aparezca ahí.</span><span data-l="en">When someone needs what you sell, they type it into Google. Our job is to help your business show up there.</span></p>
+          <ul class="lz-inc cf-lista"><li><span data-l="es">Averiguamos con qué palabras te buscan tus clientes.</span><span data-l="en">We find out which words your customers use.</span></li><li><span data-l="es">Ponemos esas palabras en tu página, de forma natural.</span><span data-l="en">We put those words on your website, naturally.</span></li><li><span data-l="es">Le avisamos a Google que tu página existe y qué ofrece.</span><span data-l="en">We let Google know your website exists and what it offers.</span></li></ul>
+          <p class="cf-nota"><span data-l="es">Subir toma tiempo y nadie puede garantizar el primer lugar. Te mostramos el avance real.</span><span data-l="en">Moving up takes time and nobody can guarantee first place. We show you the real progress.</span></p>
+          <p class="cf-plan"><span data-l="es">Desde el plan Lanzamiento</span><span data-l="en">From the Launch plan</span></p>
+        </div>
+        <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-google" aria-hidden="true">
+            <div class="cf-win ">
+              <div class="cf-barra"><i></i><i></i><i></i><span><svg class="ico"><use href="#i-lock"/></svg><span data-l="es">Buscar en internet</span><span data-l="en">Search the web</span></span></div>
+              <div class="cf-busq">
+                <div class="cf-busca"><svg class="ico"><use href="#i-search"/></svg><span class="cf-tecla" data-a="escribe" data-t="300" data-d="1700"><span data-l="es">glamping con jacuzzi cerca de Bogotá</span><span data-l="en">glamping with jacuzzi near Bogotá</span></span><svg class="ico"><use href="#i-mic"/></svg></div>
+                <div class="cf-tabs"><b><span data-l="es">Todo</span><span data-l="en">All</span></b><span>Maps</span><span><span data-l="es">Imágenes</span><span data-l="en">Images</span></span><span>Videos</span></div>
+              </div>
+              <div class="cf-filas">
+                <div class="cf-fila es-mia" data-a="mueve" data-t="2900" data-d="1100" data-desde="0 calc(200% + 16px)">
+                  <div class="cf-sitio"><i class="cf-logo">G</i><span><b><span data-l="es">Tu glamping</span><span data-l="en">Your glamping</span></b><small>tuglamping.com</small></span></div>
+                  <strong><span data-l="es">Tu glamping: domos con jacuzzi</span><span data-l="en">Your glamping: domes with jacuzzi</span></strong>
+                  <p><span class="cf-estrellas">★★★★★</span> <span data-l="es">Cerca de Bogotá · domo con jacuzzi</span><span data-l="en">Near Bogotá · dome with jacuzzi</span></p><span class="cf-mini"><img class="cf-foto" src="cf-domo-3.webp" width="800" height="640" alt="" loading="lazy" decoding="async"></span><em data-a="pop" data-t="4100"><span data-l="es">Aquí estás tú</span><span data-l="en">This is you</span></em>
+                </div>
+                <div class="cf-fila" data-a="mueve" data-t="2900" data-d="1100" data-desde="0 calc(-100% - 8px)">
+                  <div class="cf-sitio"><i class="cf-logo gris"><svg class="ico"><use href="#i-web"/></svg></i><span><b><span data-l="es">Otra página</span><span data-l="en">Another site</span></b><small><span data-l="es">otra-pagina.com</span><span data-l="en">another-site.com</span></small></span></div>
+                  <strong><span data-l="es">Otro glamping de la zona</span><span data-l="en">Another glamping nearby</span></strong>
+                  <p><span data-l="es">Horarios, servicios y cómo contactarlos.</span><span data-l="en">Hours, services and how to contact them.</span></p>
+                </div>
+                <div class="cf-fila" data-a="mueve" data-t="2900" data-d="1100" data-desde="0 calc(-100% - 8px)">
+                  <div class="cf-sitio"><i class="cf-logo gris"><svg class="ico"><use href="#i-web"/></svg></i><span><b><span data-l="es">Más opciones</span><span data-l="en">More options</span></b><small><span data-l="es">mas-opciones.com</span><span data-l="en">more-options.com</span></small></span></div>
+                  <strong><span data-l="es">Más glampings</span><span data-l="en">More glampings</span></strong>
+                  <p><span data-l="es">Compara las opciones que hay en la zona.</span><span data-l="en">Compare the options available nearby.</span></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption><span><span data-l="es">Ejemplo: alguien busca y tu negocio va subiendo en los resultados.</span><span data-l="en">Example: someone searches and your business moves up in the results.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-paso" id="cf-maps">
+    <div class="container">
+      <div class="cf-dos">
+        <div class="cf-txt">
+          <p class="cf-n"><b>2</b><span data-l="es">Google Maps</span><span data-l="en">Google Maps</span></p>
+          <h2 class="h2"><span data-l="es">Te ven <em>en el mapa.</em></span><span data-l="en">They see you <em>on the map.</em></span></h2>
+          <p class="lead"><span data-l="es">Muchas personas buscan “cerca de mí”. Google les muestra un mapa con negocios, y ahí deciden por fotos, reseñas y distancia.</span><span data-l="en">Many people search “near me”. Google shows them a map with businesses, and they choose by photos, reviews and distance.</span></p>
+          <ul class="lz-inc cf-lista"><li><span data-l="es">Completamos tu negocio en Google Maps: horario, teléfono y servicios.</span><span data-l="en">We complete your business on Google Maps: hours, phone and services.</span></li><li><span data-l="es">Subimos fotos reales de tu negocio.</span><span data-l="en">We upload real photos of your business.</span></li><li><span data-l="es">Desde Crecimiento, lo mantenemos al día y pedimos reseñas a tus clientes.</span><span data-l="en">From Growth, we keep it up to date and ask your customers for reviews.</span></li></ul>
+          <p class="cf-plan"><span data-l="es">Desde el plan Lanzamiento</span><span data-l="en">From the Launch plan</span></p>
+        </div>
+        <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-maps" aria-hidden="true">
+            <div class="cf-win cf-mapa">
+              <svg class="cf-plano" viewBox="0 0 680 470" preserveAspectRatio="xMidYMin slice">
+                <path class="m-casa" d="M24 96h46v30h-46zM80 96h30v30h-30zM24 136h34v36h-34zM70 138h40v34h-40zM166 96h40v26h-40zM216 92h26v30h-26zM166 132h30v40h-30zM206 134h36v38h-36zM300 20h34v40h-34zM344 20h44v26h-44zM300 92h26v34h-26zM378 96h40v34h-40zM300 140h60v30h-60zM372 142h46v28h-46zM474 92h34v40h-34zM518 96h50v30h-50zM474 142h60v30h-60zM598 100h60v34h-60zM166 206h70v26h-70zM300 206h50v34h-50zM474 206h44v30h-44zM24 30h80v40h-80zM166 26h70v40h-70z"/><path class="m-parque" d="M474 14h130q14 0 14 14v36H474zM372 206h60v60h-60z"/><g class="m-hoja"><circle cx="500" cy="36" r="9"/><circle cx="526" cy="48" r="7"/><circle cx="560" cy="32" r="10"/><circle cx="592" cy="48" r="8"/><circle cx="392" cy="226" r="8"/><circle cx="414" cy="240" r="9"/></g>
+                <path class="m-rio" d="M-20 284q110-64 220-30t230-20 270-44"/>
+                <path class="m-borde" d="M-10 80h700M-10 188h700M136-10v480M270-10v480M446-10v480M636-10v480M-10 12L270 80"/><path class="m-calle" d="M-10 80h700M-10 188h700M136-10v480M270-10v480M446-10v480M636-10v480M-10 12L270 80"/><path class="m-via" d="M-10 188h700"/>
+                <path class="m-ruta" pathLength="1" d="M220 188H270V132H340" data-a="traza" data-t="3300" data-d="1500"/>
+              </svg>
+              <div class="cf-busca"><svg class="ico"><use href="#i-search"/></svg><span><span data-l="es">cerca de mí</span><span data-l="en">near me</span></span><svg class="ico"><use href="#i-mic"/></svg></div>
+              <div class="cf-chips"><span><span data-l="es">Abierto ahora</span><span data-l="en">Open now</span></span><span><span data-l="es">Mejor calificados</span><span data-l="en">Top rated</span></span></div>
+              <span class="cf-pin" style="left:calc(50% + -112px);top:118px" data-a="cae" data-t="300"><i></i></span><span class="cf-pin" style="left:calc(50% + 128px);top:152px" data-a="cae" data-t="450"><i></i></span><span class="cf-pin" style="left:calc(50% + 190px);top:100px" data-a="cae" data-t="600"><i></i></span>
+              <span class="cf-yo" style="left:calc(50% - 120px);top:188px"></span>
+              <span class="cf-onda" style="left:50%;top:132px" data-a="onda" data-t="1700" data-d="1300"></span>
+              <span class="cf-pin es-mio" style="left:50%;top:132px" data-a="cae" data-t="1100" data-d="700"><i><img class="cf-foto" src="cf-domo-1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></i></span>
+              <div class="cf-hoja" data-a="sube" data-t="1900">
+                <div class="cf-tira"><span><img class="cf-foto" src="cf-domo-1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><span><img class="cf-foto" src="cf-domo-3.webp" width="800" height="640" alt="" loading="lazy" decoding="async"></span><span><img class="cf-foto" src="cf-domo-2.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"></span></div>
+                <div class="cf-dato"><strong><span data-l="es">Tu glamping</span><span data-l="en">Your glamping</span></strong><span class="cf-estrellas" data-a="escribe" data-t="2500" data-d="900">★★★★★</span><small><b><span data-l="es">Abierto</span><span data-l="en">Open</span></b> · <span data-l="es">a pocos minutos</span><span data-l="en">a few minutes away</span></small></div>
+                <div class="cf-acc"><span data-a="pop" data-t="3000"><i><svg class="ico"><use href="#i-ir"/></svg></i><span data-l="es">Cómo llegar</span><span data-l="en">Directions</span></span><span data-a="pop" data-t="3150"><i><svg class="ico"><use href="#i-wa"/></svg></i><span data-l="es">Escribir</span><span data-l="en">Message</span></span><span data-a="pop" data-t="3300"><i><svg class="ico"><use href="#i-tel"/></svg></i><span data-l="es">Llamar</span><span data-l="en">Call</span></span><span data-a="pop" data-t="3450"><i><svg class="ico"><use href="#i-mark"/></svg></i><span data-l="es">Guardar</span><span data-l="en">Save</span></span></div>
+              </div>
+            </div>
+          </div>
+          <figcaption><span><span data-l="es">Ejemplo: así se ve tu negocio cuando buscan cerca.</span><span data-l="en">Example: what your business looks like in a nearby search.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-paso" id="cf-ia">
+    <div class="container">
+      <div class="cf-dos">
+        <div class="cf-txt">
+          <p class="cf-n"><b>3</b><span data-l="es">Búsquedas con IA</span><span data-l="en">AI searches</span></p>
+          <h2 class="h2"><span data-l="es">La IA <em>te recomienda.</em></span><span data-l="en">AI <em>recommends you.</em></span></h2>
+          <p class="lead"><span data-l="es">Cada vez más gente le pregunta a ChatGPT, Gemini o Perplexity en vez de buscar. La IA arma su respuesta con lo que encuentra en internet sobre ti.</span><span data-l="en">More and more people ask ChatGPT, Gemini or Perplexity instead of searching. AI builds its answer from what it finds about you online.</span></p>
+          <ul class="lz-inc cf-lista"><li><span data-l="es">Escribimos la información de tu negocio de forma clara, para que la IA la entienda.</span><span data-l="en">We write your business information clearly, so AI understands it.</span></li><li><span data-l="es">Respondemos en tu página las preguntas que la gente le hace a la IA.</span><span data-l="en">We answer on your website the questions people ask AI.</span></li><li><span data-l="es">Revisamos que tus datos sean iguales en todas partes.</span><span data-l="en">We check your details match everywhere.</span></li></ul>
+          <p class="cf-nota"><span data-l="es">Cada IA decide a quién nombra. Nosotros te preparamos para que pueda encontrarte.</span><span data-l="en">Each AI decides who it mentions. We prepare you so it can find you.</span></p>
+          <p class="cf-plan"><span data-l="es">Desde el plan Crecimiento</span><span data-l="en">From the Growth plan</span></p>
+        </div>
+        <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-ia" aria-hidden="true">
+            <div class="cf-win ">
+              <div class="cf-barra"><i></i><i></i><i></i><span><svg class="ico"><use href="#i-lock"/></svg><span data-l="es">Asistente de IA</span><span data-l="en">AI assistant</span></span></div>
+              <div class="cf-chat">
+                <p class="b-yo" data-a="sube" data-t="300"><span data-l="es">Recomiéndame un glamping romántico cerca de Bogotá</span><span data-l="en">Recommend a romantic glamping near Bogotá</span></p>
+                <div class="cf-ia">
+                  <i class="cf-ava"><svg class="ico"><use href="#i-ia"/></svg></i>
+                  <span class="cf-puntos" data-a="destello" data-t="1100" data-d="1500"><i></i><i></i><i></i></span>
+                  <div>
+                    <p data-a="sube" data-t="2700"><span data-l="es">Una opción que encaja con lo que buscas:</span><span data-l="en">One option that fits what you want:</span></p>
+                    <div class="cf-reco" data-a="sube" data-t="3200"><span><img class="cf-foto" src="cf-domo-1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><div><strong><span data-l="es">Tu glamping</span><span data-l="en">Your glamping</span></strong><small><span data-l="es">Cerca de Bogotá · domo con jacuzzi</span><span data-l="en">Near Bogotá · dome with jacuzzi</span></small></div><em><span data-l="es">Ver página</span><span data-l="en">Visit site</span></em></div>
+                    <p data-a="sube" data-t="3900"><span data-l="es">Las parejas destacan la vista y la privacidad.</span><span data-l="en">Couples highlight the view and the privacy.</span></p>
+                    <div class="cf-fuentes"><small data-a="funde" data-t="4500"><span data-l="es">Fuentes</span><span data-l="en">Sources</span></small><span data-a="pop" data-t="4700"><svg class="ico"><use href="#i-web"/></svg><span data-l="es">Tu página</span><span data-l="en">Your website</span></span><span data-a="pop" data-t="4950"><svg class="ico"><use href="#i-search"/></svg>Google</span><span data-a="pop" data-t="5200"><svg class="ico"><use href="#i-star"/></svg><span data-l="es">Reseñas</span><span data-l="en">Reviews</span></span></div>
+                  </div>
+                </div>
+                <div class="cf-escribe"><span><span data-l="es">Pregunta lo que quieras</span><span data-l="en">Ask anything</span></span><i><svg class="ico"><use href="#i-sube"/></svg></i></div>
+              </div>
+            </div>
+          </div>
+          <figcaption><span><span data-l="es">Ejemplo: una respuesta de inteligencia artificial que recomienda tu negocio.</span><span data-l="en">Example: an AI answer that recommends your business.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-paso" id="cf-redes">
+    <div class="container">
+      <div class="cf-dos">
+        <div class="cf-txt">
+          <p class="cf-n"><b>4</b><span data-l="es">Redes</span><span data-l="en">Social media</span></p>
+          <h2 class="h2"><span data-l="es">Te descubren <em>en redes.</em></span><span data-l="en">They discover you <em>on social.</em></span></h2>
+          <p class="lead"><span data-l="es">Google atrae a quien ya te busca. Los videos cortos llegan a quien todavía no sabe que existes.</span><span data-l="en">Google brings people who are already searching. Short videos reach those who don't know you exist.</span></p>
+          <ul class="lz-inc cf-lista"><li><span data-l="es">Lanzamiento: 15 videos para publicar en redes.</span><span data-l="en">Launch: 15 videos to post on social media.</span></li><li><span data-l="es">Aceleradora: de 60 a 90 videos al mes en 4 redes.</span><span data-l="en">Accelerator: 60 to 90 videos a month on 4 networks.</span></li><li><span data-l="es">Cada video invita a una sola cosa: escribirte.</span><span data-l="en">Each video invites people to do one thing: message you.</span></li></ul>
+          <p class="cf-plan"><span data-l="es">Desde el plan Lanzamiento</span><span data-l="en">From the Launch plan</span></p>
+        </div>
+        <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-redes" aria-hidden="true">
+            <div class="cf-redes">
+              <div class="cf-cel es-reel"><div class="cf-pant">
+                <div class="cf-hora"><b>9:42</b><span><svg viewBox="0 0 40 12"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/><rect x="21" y="1.5" width="15" height="9" rx="2.6" fill="none" stroke="currentColor"/><rect x="22.8" y="3.3" width="9.5" height="5.4" rx="1.2"/><path d="M37.2 4.5h1.2v3h-1.2z"/></svg></span></div>
+                <div class="cf-videos" data-a="ruta" data-t="300" data-d="3600" data-ruta="0 0|0 -33.333%|0 -66.667%"><div class="cf-video"><img class="cf-foto" src="cf-domo-3.webp" width="800" height="640" alt="" loading="lazy" decoding="async"><b><span data-l="es">Qué llevar a un glamping</span><span data-l="en">What to pack for glamping</span></b></div><div class="cf-video"><img class="cf-foto" src="cf-domo-1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><b><span data-l="es">¿Y si llueve?</span><span data-l="en">What if it rains?</span></b></div><div class="cf-video"><img class="cf-foto" src="cf-domo-2.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"><b><span data-l="es">Así es dormir en el domo</span><span data-l="en">What it's like to sleep in the dome</span></b></div></div>
+                <p class="cf-parati"><span><span data-l="es">Siguiendo</span><span data-l="en">Following</span></span><b><span data-l="es">Para ti</span><span data-l="en">For you</span></b></p>
+                <div class="cf-rail"><i data-a="pop" data-t="4000"><svg class="ico"><use href="#i-heart"/></svg></i><i><svg class="ico"><use href="#i-msg"/></svg></i><i><svg class="ico"><use href="#i-mark"/></svg></i><i><svg class="ico"><use href="#i-share"/></svg></i></div>
+                <div class="cf-autor"><i class="cf-logo">G</i><b><span data-l="es">Tu glamping</span><span data-l="en">Your glamping</span></b><em><span data-l="es">Seguir</span><span data-l="en">Follow</span></em></div>
+                <span class="cf-progreso"><i data-a="crecex" data-t="3900" data-d="2200"></i></span>
+              </div></div>
+              <div class="cf-lado">
+                <div class="cf-aviso" data-a="entra" data-t="4200"><i class="cf-per p1">C</i><div><b>Camila</b><span><span data-l="es">¿Cómo se llega?</span><span data-l="en">How do I get there?</span></span></div></div>
+                <div class="cf-aviso" data-a="entra" data-t="4900"><i class="cf-per p2">A</i><div><b>Andrés</b><span><span data-l="es">¿Tienen para el puente?</span><span data-l="en">Any room for the long weekend?</span></span></div></div>
+                <div class="cf-aviso es-wa" data-a="pop" data-t="5700"><i class="cf-per"><svg class="ico"><use href="#i-wa"/></svg></i><div><b>WhatsApp</b><span><span data-l="es">Tienes un mensaje nuevo</span><span data-l="en">You have a new message</span></span></div></div>
+              </div>
+            </div>
+          </div>
+          <figcaption><span><span data-l="es">Ejemplo: tus videos llegan a personas que todavía no te conocen.</span><span data-l="en">Example: your videos reach people who don't know you yet.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-paso" id="cf-pagina">
+    <div class="container">
+      <div class="cf-dos">
+        <div class="cf-txt">
+          <p class="cf-n"><b>5</b><span data-l="es">Tu página web</span><span data-l="en">Your website</span></p>
+          <h2 class="h2"><span data-l="es">Tu página <em>los convence.</em></span><span data-l="en">Your website <em>wins them over.</em></span></h2>
+          <p class="lead"><span data-l="es">Todos los caminos llegan a tu página. En pocos segundos debe decir qué ofreces, dar confianza y mostrar cómo escribirte.</span><span data-l="en">Every path leads to your website. Within seconds it should say what you offer, build trust and show how to message you.</span></p>
+          <ol class="cf-lista cf-partes"><li><span data-l="es"><b>Portada clara:</b> qué ofreces y dónde.</span><span data-l="en"><b>Clear cover:</b> what you offer and where.</span></li><li><span data-l="es"><b>Servicios:</b> lo que buscan, sin dar vueltas.</span><span data-l="en"><b>Services:</b> what they want, to the point.</span></li><li><span data-l="es"><b>Reseñas:</b> lo que dicen tus clientes.</span><span data-l="en"><b>Reviews:</b> what your customers say.</span></li><li><span data-l="es"><b>Cómo llegar:</b> mapa, horario y datos.</span><span data-l="en"><b>Directions:</b> map, hours and details.</span></li><li><span data-l="es"><b>WhatsApp:</b> un botón siempre a la vista.</span><span data-l="en"><b>WhatsApp:</b> a button always in sight.</span></li></ol>
+          <p class="cf-plan"><span data-l="es">Desde el plan Lanzamiento</span><span data-l="en">From the Launch plan</span></p>
+        </div>
+        <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-pagina" aria-hidden="true">
+            <div class="cf-win es-web">
+              <div class="cf-barra"><i></i><i></i><i></i><span><svg class="ico"><use href="#i-lock"/></svg>tuglamping.com</span></div>
+              <div class="cf-pagina">
+                <div class="cf-menu"><i class="cf-logo">G</i><b><span data-l="es">Tu glamping</span><span data-l="en">Your glamping</span></b><span><span data-l="es">Domos</span><span data-l="en">Domes</span></span><span><span data-l="es">Jacuzzi</span><span data-l="en">Jacuzzi</span></span><em><span data-l="es">Contacto</span><span data-l="en">Contact</span></em></div>
+                <div class="cf-portada" data-a="funde" data-t="300" data-d="700"><img class="cf-foto" src="cf-domo-1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><div><strong><span data-l="es">Una noche bajo las estrellas</span><span data-l="en">A night under the stars</span></strong><small><span data-l="es">Cerca de Bogotá · domo con jacuzzi</span><span data-l="en">Near Bogotá · dome with jacuzzi</span></small></div><i class="cf-num" data-a="pop" data-t="900">1</i></div>
+                <div class="cf-servs"><div data-a="sube" data-t="1300"><span><img class="cf-foto" src="cf-domo-3.webp" width="800" height="640" alt="" loading="lazy" decoding="async"></span><b><span data-l="es">Domos</span><span data-l="en">Domes</span></b></div><div data-a="sube" data-t="1450"><span><img class="cf-foto" src="cf-domo-1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span><b><span data-l="es">Jacuzzi</span><span data-l="en">Jacuzzi</span></b></div><div data-a="sube" data-t="1600"><span><img class="cf-foto" src="cf-domo-2.webp" width="720" height="1280" alt="" loading="lazy" decoding="async"></span><b><span data-l="es">Fogata</span><span data-l="en">Campfire</span></b></div><i class="cf-num" data-a="pop" data-t="1900">2</i></div>
+                <div class="cf-dos2">
+                  <div class="cf-resena" data-a="sube" data-t="2300"><i class="cf-per p1">C</i><div><span class="cf-estrellas">★★★★★</span><small><span data-l="es">Las parejas destacan la vista y la privacidad.</span><span data-l="en">Couples highlight the view and the privacy.</span></small></div><i class="cf-num" data-a="pop" data-t="2700">3</i></div>
+                  <div class="cf-info" data-a="sube" data-t="3100"><svg viewBox="0 0 160 70" preserveAspectRatio="xMidYMid slice"><path class="m-parque" d="M0 0h42v30H0zM110 42h50v28h-50z"/><path class="m-rio" d="M-5 62q50-34 90-14t80-24"/><path class="m-calle" d="M-5 36h170M54-5v80M104-5v80"/></svg><b><svg class="ico"><use href="#i-pin"/></svg><span data-l="es">Cómo llegar</span><span data-l="en">Directions</span></b><i class="cf-num" data-a="pop" data-t="3400">4</i></div>
+                </div>
+                <div class="cf-cta" data-a="pulsa" data-t="3800" data-d="2000"><svg class="ico"><use href="#i-wa"/></svg><span data-l="es">Escríbenos</span><span data-l="en">Message us</span><i class="cf-num" data-a="pop" data-t="4000">5</i></div>
+                <span class="cf-dedo" data-a="dedo" data-t="4300" data-d="1900"></span>
+              </div>
+            </div>
+          </div>
+          <figcaption><span><span data-l="es">Ejemplo: las 5 partes de una página hecha para recibir clientes.</span><span data-l="en">Example: the 5 parts of a website made to receive customers.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-paso" id="cf-seo">
+    <div class="container">
+      <div class="cf-dos">
+        <div class="cf-txt">
+          <p class="cf-n"><b>6</b><span data-l="es">SEO</span><span data-l="en">SEO</span></p>
+          <h2 class="h2"><span data-l="es">El SEO, <em>en fácil.</em></span><span data-l="en">SEO, <em>made simple.</em></span></h2>
+          <p class="lead"><span data-l="es">SEO es ayudar a Google a entender tu negocio. Imagina una biblioteca gigante: si tu libro tiene un buen título y está bien organizado, es más fácil que lo recomienden.</span><span data-l="en">SEO is helping Google understand your business. Picture a giant library: if your book has a good title and is well organized, it is easier to recommend.</span></p>
+          <ul class="lz-inc cf-lista"><li><span data-l="es"><b>1. Google te visita:</b> lee tu página completa.</span><span data-l="en"><b>1. Google visits you:</b> it reads your whole website.</span></li><li><span data-l="es"><b>2. Google te entiende:</b> qué ofreces, dónde y para quién.</span><span data-l="en"><b>2. Google understands you:</b> what you offer, where and for whom.</span></li><li><span data-l="es"><b>3. Google te muestra:</b> cuando alguien busca algo así.</span><span data-l="en"><b>3. Google shows you:</b> when someone searches for it.</span></li></ul>
+          <p class="cf-plan"><span data-l="es">La base en Lanzamiento, mes a mes desde Crecimiento</span><span data-l="en">The basics in Launch, month after month from Growth</span></p>
+        </div>
+        <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-seo" aria-hidden="true">
+            <div class="cf-seo">
+              <div class="cf-win cf-doc">
+                <div class="cf-barra"><i></i><i></i><i></i></div>
+                <div class="cf-hoja2">
+                  <p class="cf-lee"><b><span data-l="es">Glamping con jacuzzi cerca de Bogotá</span><span data-l="en">Glamping with jacuzzi near Bogotá</span></b><i class="cf-marca" data-a="pop" data-t="900">1</i></p>
+                  <span class="cf-mini"><img class="cf-foto" src="cf-domo-1.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"></span>
+                  <i class="cf-raya"></i><i class="cf-raya corta"></i>
+                  <p class="cf-lee"><svg class="ico"><use href="#i-pin"/></svg><small><span data-l="es">Cerca de Bogotá</span><span data-l="en">Near Bogotá</span></small><i class="cf-marca" data-a="pop" data-t="1800">2</i></p>
+                  <p class="cf-lee"><span class="cf-estrellas">★★★★★</span><i class="cf-marca" data-a="pop" data-t="2700">3</i></p>
+                  <p class="cf-lee es-cta"><svg class="ico"><use href="#i-wa"/></svg><span>WhatsApp</span><i class="cf-marca" data-a="pop" data-t="3600">4</i></p>
+                </div>
+                <span class="cf-haz" data-a="haz" data-t="400" data-d="4200"></span>
+              </div>
+              <div class="cf-win cf-ficha2">
+                <p><svg class="ico"><use href="#i-search"/></svg><b><span data-l="es">Lo que Google entiende</span><span data-l="en">What Google understands</span></b></p>
+                <ul class="cf-tags"><li data-a="entra" data-t="1000"><i>1</i><span><small><span data-l="es">Qué ofreces</span><span data-l="en">What you offer</span></small><span data-l="es">Glamping con jacuzzi</span><span data-l="en">Glamping with jacuzzi</span></span><svg class="ico"><use href="#i-check"/></svg></li><li data-a="entra" data-t="1900"><i>2</i><span><small><span data-l="es">Dónde</span><span data-l="en">Where</span></small><span data-l="es">Cerca de Bogotá</span><span data-l="en">Near Bogotá</span></span><svg class="ico"><use href="#i-check"/></svg></li><li data-a="entra" data-t="2800"><i>3</i><span><small><span data-l="es">Qué opinan</span><span data-l="en">What people say</span></small><span data-l="es">Reseñas reales</span><span data-l="en">Real reviews</span></span><svg class="ico"><use href="#i-check"/></svg></li><li data-a="entra" data-t="3700"><i>4</i><span><small><span data-l="es">Cómo te contactan</span><span data-l="en">How to reach you</span></small>WhatsApp</span><svg class="ico"><use href="#i-check"/></svg></li></ul>
+              </div>
+            </div>
+            <p class="cf-ok" data-a="pop" data-t="4700"><svg class="ico"><use href="#i-check"/></svg><span data-l="es">Google ya entiende tu negocio</span><span data-l="en">Google now understands your business</span></p>
+          </div>
+          <figcaption><span><span data-l="es">Ejemplo: Google lee tu página y va entendiendo tu negocio.</span><span data-l="en">Example: Google reads your website and learns about your business.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      </div>
+      <ul class="lz-pay cf-glosario">
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-search"/></svg></span><strong><span data-l="es">Palabras clave</span><span data-l="en">Keywords</span></strong><p><span data-l="es">Las palabras que tu cliente escribe en Google. Las usamos en tu página.</span><span data-l="en">The words your customer types into Google. We use them on your website.</span></p></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-web"/></svg></span><strong><span data-l="es">Una página por servicio</span><span data-l="en">One page per service</span></strong><p><span data-l="es">Si vendes tres cosas, cada una se explica aparte. Así Google sabe cuál mostrar.</span><span data-l="en">If you sell three things, each is explained separately. So Google knows which one to show.</span></p></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-seo"/></svg></span><strong><span data-l="es">Que cargue rápido</span><span data-l="en">Fast loading</span></strong><p><span data-l="es">Si tarda en abrir, la gente se va. La hacemos liviana para el celular.</span><span data-l="en">If it is slow, people leave. We keep it light for phones.</span></p></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-star"/></svg></span><strong><span data-l="es">Reseñas</span><span data-l="en">Reviews</span></strong><p><span data-l="es">Opiniones reales de clientes. Le dan confianza a la gente y a Google.</span><span data-l="en">Real customer opinions. They build trust with people and with Google.</span></p></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-check"/></svg></span><strong><span data-l="es">Datos iguales</span><span data-l="en">Matching details</span></strong><p><span data-l="es">El mismo nombre, teléfono y dirección en todas partes, para no confundir.</span><span data-l="en">The same name, phone and address everywhere, to avoid confusion.</span></p></li>
+        <li class="glass"><span class="icon-bubble sm"><svg class="ico"><use href="#i-ia"/></svg></span><strong><span data-l="es">Preguntas y respuestas</span><span data-l="en">Questions and answers</span></strong><p><span data-l="es">Respondemos lo que la gente pregunta. Le sirve a Google y también a la IA.</span><span data-l="en">We answer what people ask. It helps Google, and AI too.</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cf-paso" id="cf-whatsapp">
+    <div class="container">
+      <div class="cf-dos">
+        <div class="cf-txt">
+          <p class="cf-n"><b>7</b><span data-l="es">WhatsApp</span><span data-l="en">WhatsApp</span></p>
+          <h2 class="h2"><span data-l="es">Todos te llegan <em>a WhatsApp.</em></span><span data-l="en">They all reach <em>your WhatsApp.</em></span></h2>
+          <p class="lead"><span data-l="es">Google, el mapa, los videos y tu página llevan al mismo lugar: tu WhatsApp. Sin formularios largos.</span><span data-l="en">Google, the map, the videos and your website all lead to one place: your WhatsApp. No long forms.</span></p>
+          <ul class="lz-inc cf-lista"><li><span data-l="es">La persona recibe una respuesta automática, aunque estés ocupado.</span><span data-l="en">People get an automatic reply, even when you're busy.</span></li><li><span data-l="es">La respuesta pide un dato útil para que sigas la conversación.</span><span data-l="en">The reply asks for one useful detail so you can continue the chat.</span></li><li><span data-l="es"><b>Crecimiento:</b> WhatsApp automatizado, que responde lo que más te preguntan y pide los datos.</span><span data-l="en"><b>Growth:</b> WhatsApp automation that answers common questions and collects details.</span></li><li><span data-l="es">Tú cierras la venta, a tu manera.</span><span data-l="en">You close the sale, your way.</span></li></ul>
+          <p class="cf-plan"><span data-l="es">Desde el plan Lanzamiento</span><span data-l="en">From the Launch plan</span></p>
+        </div>
+        <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-whatsapp" aria-hidden="true">
+            <div class="cf-cel es-wa"><div class="cf-pant">
+                <div class="cf-hora"><b>9:42</b><span><svg viewBox="0 0 40 12"><path d="M1 8h2v3H1zM5 6h2v5H5zM9 3.5h2V11H9zM13 1h2v10h-2z"/><rect x="21" y="1.5" width="15" height="9" rx="2.6" fill="none" stroke="currentColor"/><rect x="22.8" y="3.3" width="9.5" height="5.4" rx="1.2"/><path d="M37.2 4.5h1.2v3h-1.2z"/></svg></span></div>
+                <div class="cf-cab"><svg class="ico"><use href="#i-back"/></svg><i class="cf-per"><img class="cf-foto" src="cf-domo-3.webp" width="800" height="640" alt="" loading="lazy" decoding="async"></i><div><strong><span data-l="es">Tu glamping</span><span data-l="en">Your glamping</span></strong><small><span data-l="es">en línea</span><span data-l="en">online</span></small></div><svg class="ico"><use href="#i-video"/></svg><svg class="ico"><use href="#i-tel"/></svg></div>
+                <div class="cf-wa">
+                  <em class="cf-hoy"><span data-l="es">Hoy</span><span data-l="en">Today</span></em>
+                  <p class="b-yo" data-a="sube" data-t="300"><span data-l="es">Hola, vi el domo. ¿Está libre este sábado?</span><span data-l="en">Hi, I saw the dome. Is it free this Saturday?</span><small>9:42 p. m. <u>✓✓</u></small></p>
+                  <span class="cf-puntos" data-a="destello" data-t="1000" data-d="900"><i></i><i></i><i></i></span>
+                  <p class="b-ella" data-a="sube" data-t="2000"><em><span data-l="es">Respuesta automática</span><span data-l="en">Automatic reply</span></em><span data-l="es">¡Hola! Gracias por escribir. ¿Es una ocasión especial?</span><span data-l="en">Hi! Thanks for your message. Is it a special occasion?</span><small>9:42 p. m.</small></p>
+                  <p class="b-yo" data-a="sube" data-t="3300"><span data-l="es">Sí, aniversario 😊</span><span data-l="en">Yes, our anniversary 😊</span><small>9:43 p. m. <u>✓✓</u></small></p>
+                  <p class="b-ella" data-a="sube" data-t="4500"><span data-l="es">¡Qué bonito! Ya te confirmamos la fecha.</span><span data-l="en">Lovely! We'll confirm the date shortly.</span><small>9:43 p. m.</small></p>
+                </div>
+                <div class="cf-escribe"><span><span data-l="es">Mensaje</span><span data-l="en">Message</span></span><i><svg class="ico"><use href="#i-mic"/></svg></i></div>
+              </div></div>
+            <div class="cf-aviso es-flota" data-a="pop" data-t="2500"><i class="cf-per"><svg class="ico"><use href="#i-check"/></svg></i><div><b><span data-l="es">Al instante</span><span data-l="en">Instantly</span></b><span><span data-l="es">Aunque estés ocupado</span><span data-l="en">Even when you're busy</span></span></div></div>
+          </div>
+          <figcaption><span><span data-l="es">Ejemplo: te escriben de noche y reciben respuesta al instante.</span><span data-l="en">Example: they write at night and get an instant reply.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-paso" id="cf-seguimiento">
+    <div class="container">
+      <div class="cf-dos">
+        <div class="cf-txt">
+          <p class="cf-n"><b>8</b><span data-l="es">CRM y seguimiento</span><span data-l="en">CRM and follow-up</span></p>
+          <h2 class="h2"><span data-l="es">Ningún interesado <em>se olvida.</em></span><span data-l="en">No lead <em>is forgotten.</em></span></h2>
+          <p class="lead"><span data-l="es">Un CRM es una lista ordenada de las personas que te escriben: quién es, qué quiere y en qué va.</span><span data-l="en">A CRM is an organized list of the people who message you: who they are, what they want and where things stand.</span></p>
+          <ul class="lz-inc cf-lista"><li><span data-l="es"><b>Crecimiento:</b> CRM personalizado y seguimiento automático por WhatsApp.</span><span data-l="en"><b>Growth:</b> custom CRM and automatic WhatsApp follow-up.</span></li><li><span data-l="es"><b>Aceleradora:</b> CRM automatizado, que guarda a cada interesado solo.</span><span data-l="en"><b>Accelerator:</b> automated CRM that saves every lead by itself.</span></li><li><span data-l="es">Al cerrar la venta, pedimos la reseña. Esa reseña ayuda a que te encuentren más personas.</span><span data-l="en">After the sale, we ask for a review. That review helps more people find you.</span></li></ul>
+          <p class="cf-plan"><span data-l="es">Desde el plan Crecimiento</span><span data-l="en">From the Growth plan</span></p>
+        </div>
+        <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-seguimiento" aria-hidden="true">
+            <div class="cf-win ">
+              <div class="cf-barra"><i></i><i></i><i></i><span><svg class="ico"><use href="#i-lock"/></svg><span data-l="es">Tu CRM</span><span data-l="en">Your CRM</span></span></div>
+              <div class="cf-app">
+                <div class="cf-menu2"><i class="si"><svg class="ico"><use href="#i-grid"/></svg></i><i><svg class="ico"><use href="#i-wa"/></svg></i><i><svg class="ico"><use href="#i-cal"/></svg></i><i><svg class="ico"><use href="#i-data"/></svg></i></div>
+                <div class="cf-tab">
+                  <p class="cf-titulo"><b><span data-l="es">Tus interesados</span><span data-l="en">Your leads</span></b><span><svg class="ico"><use href="#i-search"/></svg><span data-l="es">Buscar</span><span data-l="en">Search</span></span></p>
+                  <div class="cf-crm">
+                    <div><small class="c1"><span data-l="es">Nuevo</span><span data-l="en">New</span></small><i class="cf-hueco"></i><span class="cf-tarj gris"><i class="cf-per p2">A</i><b>Andrés</b></span></div>
+                    <div><small class="c2"><span data-l="es">Seguimiento</span><span data-l="en">Follow-up</span></small><i class="cf-hueco"></i><span class="cf-tarj gris"><i class="cf-per p1">C</i><b>Camila</b></span></div>
+                    <div><small class="c3"><span data-l="es">Cliente</span><span data-l="en">Customer</span></small><span class="cf-tarj" data-a="ruta" data-t="900" data-d="4600" data-ruta="calc(-200% - 20px) 0|calc(-100% - 10px) 0|0 0"><span><i class="cf-per">L</i><b>Laura</b></span><small><span data-l="es">Sábado, aniversario</span><span data-l="en">Saturday, anniversary</span></small></span><span class="cf-tarj gris"><i class="cf-per p3">J</i><b>Julián</b></span></div>
+                  </div>
+                  <ul class="cf-log"><li data-a="sube" data-t="500"><i><svg class="ico"><use href="#i-wa"/></svg></i><span><span data-l="es">Laura escribió y quedó guardada</span><span data-l="en">Laura wrote and was saved</span></span></li><li data-a="sube" data-t="2300"><i><svg class="ico"><use href="#i-cal"/></svg></i><span><span data-l="es">No contestó: le llega un recordatorio</span><span data-l="en">No reply: she gets a reminder</span></span></li><li data-a="sube" data-t="3800"><i><svg class="ico"><use href="#i-check"/></svg></i><span><span data-l="es">Contestó y reservó</span><span data-l="en">She replied and booked</span></span></li><li data-a="sube" data-t="5300"><i><svg class="ico"><use href="#i-star"/></svg></i><span><span data-l="es">Después de la noche, le pedimos la reseña</span><span data-l="en">After her stay, we ask for a review</span></span></li></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption><span><span data-l="es">Ejemplo: Laura pasa de interesada a cliente sin quedar en el olvido.</span><span data-l="en">Example: Laura goes from lead to customer without being forgotten.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="cf-paso" id="cf-numeros">
+    <div class="container">
+      <div class="cf-dos">
+        <div class="cf-txt">
+          <p class="cf-n"><b>9</b><span data-l="es">Tus números</span><span data-l="en">Your numbers</span></p>
+          <h2 class="h2"><span data-l="es">Ves <em>los números reales.</em></span><span data-l="en">You see <em>the real numbers.</em></span></h2>
+          <p class="lead"><span data-l="es">No tienes que adivinar si funciona. Te contamos cuántas personas te visitaron y cuántas te escribieron.</span><span data-l="en">You don't have to guess if it works. We tell you how many people visited and how many messaged you.</span></p>
+          <ul class="lz-inc cf-lista"><li><span data-l="es"><b>Lanzamiento:</b> actualizaciones cada 3 días mientras salen tus videos.</span><span data-l="en"><b>Launch:</b> updates every 3 days while your videos go out.</span></li><li><span data-l="es"><b>Crecimiento:</b> reporte mensual.</span><span data-l="en"><b>Growth:</b> monthly report.</span></li><li><span data-l="es"><b>Aceleradora:</b> reporte semanal.</span><span data-l="en"><b>Accelerator:</b> weekly report.</span></li></ul>
+          <p class="cf-plan"><span data-l="es">Desde el plan Lanzamiento</span><span data-l="en">From the Launch plan</span></p>
+        </div>
+        <figure class="cf-viz glass" data-cf>
+          <div class="cf-stage s-numeros" aria-hidden="true">
+            <div class="cf-win ">
+              <div class="cf-barra"><i></i><i></i><i></i><span><svg class="ico"><use href="#i-lock"/></svg><span data-l="es">Tu reporte</span><span data-l="en">Your report</span></span></div>
+              <div class="cf-panel">
+                <p class="cf-titulo"><b><span data-l="es">Cómo te fue</span><span data-l="en">How it went</span></b><span class="cf-seg"><i><span data-l="es">Semana</span><span data-l="en">Week</span></i><i class="si"><span data-l="es">Mes</span><span data-l="en">Month</span></i></span></p>
+                <div class="cf-num2"><div data-a="sube" data-t="200"><i><svg class="ico"><use href="#i-web"/></svg></i><span><strong><span data-l="es">Visitas</span><span data-l="en">Visits</span></strong><small><span data-l="es">entraron a tu página</span><span data-l="en">came to your website</span></small></span><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path pathLength="1" d="M0 24C12 22 18 14 30 17S48 21 60 12 78 10 100 4" data-a="traza" data-t="700" data-d="1400"/></svg></div><div data-a="sube" data-t="400"><i><svg class="ico"><use href="#i-wa"/></svg></i><span><strong><span data-l="es">Mensajes</span><span data-l="en">Messages</span></strong><small><span data-l="es">te escribieron</span><span data-l="en">wrote to you</span></small></span><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path pathLength="1" d="M0 26C14 26 20 18 34 20S52 10 64 14 84 8 100 5" data-a="traza" data-t="900" data-d="1400"/></svg></div></div>
+                <div class="cf-graf" data-a="sube" data-t="700">
+                  <small><span data-l="es">Visitas por semana</span><span data-l="en">Visits per week</span></small>
+                  <svg viewBox="0 0 420 110" preserveAspectRatio="none"><path class="g-guia" d="M0 22h420M0 52h420M0 82h420"/><path class="g-area" d="M0 92C30 88 40 70 70 72S112 84 140 64 182 42 210 50 252 62 280 40 330 26 350 30 400 14 420 12V110H0z" data-a="funde" data-t="1900" data-d="900"/><path class="g-linea" pathLength="1" d="M0 92C30 88 40 70 70 72S112 84 140 64 182 42 210 50 252 62 280 40 330 26 350 30 400 14 420 12" data-a="traza" data-t="900" data-d="1800"/></svg>
+                  <p><span><span data-l="es">Sem.</span><span data-l="en">Wk</span> 1</span><span><span data-l="es">Sem.</span><span data-l="en">Wk</span> 2</span><span><span data-l="es">Sem.</span><span data-l="en">Wk</span> 3</span><span><span data-l="es">Sem.</span><span data-l="en">Wk</span> 4</span></p>
+                </div>
+                <small class="cf-sub"><span data-l="es">De dónde llegaron</span><span data-l="en">Where they came from</span></small>
+                <ul class="cf-barras"><li><svg class="ico"><use href="#i-search"/></svg><span><span data-l="es">Google</span><span data-l="en">Google</span></span><b><i style="width:88%" data-a="crecex" data-t="1900" data-d="1000"></i></b></li><li><svg class="ico"><use href="#i-pin"/></svg><span><span data-l="es">Google Maps</span><span data-l="en">Google Maps</span></span><b><i style="width:70%" data-a="crecex" data-t="2200" data-d="1000"></i></b></li><li><svg class="ico"><use href="#i-video"/></svg><span><span data-l="es">Redes</span><span data-l="en">Social</span></span><b><i style="width:54%" data-a="crecex" data-t="2500" data-d="1000"></i></b></li><li><svg class="ico"><use href="#i-ia"/></svg><span><span data-l="es">IA</span><span data-l="en">AI</span></span><b><i style="width:26%" data-a="crecex" data-t="2800" data-d="1000"></i></b></li></ul>
+              </div>
+            </div>
+          </div>
+          <figcaption><span><span data-l="es">Ejemplo con datos inventados: así se lee tu reporte.</span><span data-l="en">Example with made-up data: how to read your report.</span></span><button type="button" class="cf-play"><svg class="ico"><use href="#i-again"/></svg><span data-l="es">Ver animación</span><span data-l="en">Play animation</span></button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lz-sec" id="cf-empezar">
+    <div class="container">
+      <header class="lz-head">
+        <p class="eyebrow"><span data-l="es">Contigo</span><span data-l="en">With you</span></p>
+        <h2 class="h2"><span data-l="es">Cómo <em>empezamos.</em></span><span data-l="en">How we <em>start.</em></span></h2>
+      </header>
+      <ol class="cf-empezar">
+        <li class="glass"><strong><span data-l="es">Nos escribes</span><span data-l="en">You message us</span></strong><p><span data-l="es">Nos cuentas cómo se llama tu negocio.</span><span data-l="en">You tell us the name of your business.</span></p></li>
+        <li class="glass"><strong><span data-l="es">Te mostramos la demo</span><span data-l="en">We show you the demo</span></strong><p><span data-l="es">La ves con tu propio negocio, antes de contratar.</span><span data-l="en">You see it with your own business, before hiring us.</span></p></li>
+        <li class="glass"><strong><span data-l="es">Eliges tu plan</span><span data-l="en">You choose your plan</span></strong><p><span data-l="es">Te damos el precio por WhatsApp.</span><span data-l="en">We give you the price on WhatsApp.</span></p></li>
+        <li class="glass"><strong><span data-l="es">Nos envías lo básico</span><span data-l="en">You send us the basics</span></strong><p><span data-l="es">Fotos, servicios y horarios. Nosotros escribimos y armamos.</span><span data-l="en">Photos, services and hours. We write and build.</span></p></li>
+        <li class="glass"><strong><span data-l="es">La revisas y se publica</span><span data-l="en">You review it and it goes live</span></strong><p><span data-l="es">Con tu aprobación, sale tu página y empiezan los videos.</span><span data-l="en">With your approval, your website goes live and the videos start.</span></p></li>
+        <li class="glass"><strong><span data-l="es">Te enviamos los números</span><span data-l="en">We send you the numbers</span></strong><p><span data-l="es">Cuántas personas te visitaron y te escribieron.</span><span data-l="en">How many people visited and messaged you.</span></p></li>
+      </ol>
+      <div class="lz-center">
+        <a href="#" class="btn btn-primary" data-wa="Hola, tengo un glamping y quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I have a glamping and I want to see the demo for my business. It&#x27;s called: "><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero ver la demo de mi negocio</span><span data-l="en">I want to see my business demo</span></a>
+        <a href="glampings.html#precios" class="btn btn-glass glass"><span data-l="es">Ver planes</span><span data-l="en">See plans</span> <svg class="ico"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lz-sec" id="cf-preguntas">
+    <div class="container faq lz-faq">
+      <div class="faq-copy">
+        <p class="eyebrow"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></p>
+        <h2 class="h2"><span data-l="es">Antes de <em>empezar.</em></span><span data-l="en">Before <em>you start.</em></span></h2>
+        <p class="lead"><span data-l="es">¿Otra duda?</span><span data-l="en">Another question?</span> <a href="#" data-wa="Hola, vi cómo funciona y tengo una pregunta" data-wa-en="Hi, I saw how it works and I have a question"><span data-l="es">Escríbenos por WhatsApp</span><span data-l="en">Message us on WhatsApp</span></a>.</p>
+      </div>
+      <div class="faq-list">
+        <details class="qa glass">
+          <summary><span data-l="es">¿Tengo que saber de tecnología?</span><span data-l="en">Do I need to know about technology?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">No. Nosotros hacemos la parte técnica y te explicamos todo con palabras sencillas.</span><span data-l="en">No. We do the technical part and explain everything in simple words.</span></div>
+        </details>
+        <details class="qa glass">
+          <summary><span data-l="es">¿Cuánto tarda en aparecer mi negocio en Google?</span><span data-l="en">How long until my business shows up on Google?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">Depende de tu zona y de tu competencia. El mapa y los videos suelen moverse antes; subir en los resultados de Google suele tomar meses.</span><span data-l="en">It depends on your area and your competition. The map and videos usually move sooner; climbing in Google results usually takes months.</span></div>
+        </details>
+        <details class="qa glass">
+          <summary><span data-l="es">¿Me garantizan el primer lugar en Google o en la IA?</span><span data-l="en">Do you guarantee first place on Google or AI?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">No, y nadie serio puede hacerlo: eso lo deciden Google y cada IA. Hacemos el trabajo que ayuda a que te encuentren y te mostramos los números reales.</span><span data-l="en">No, and nobody serious can: Google and each AI decide that. We do the work that helps people find you and show you the real numbers.</span></div>
+        </details>
+        <details class="qa glass">
+          <summary><span data-l="es">¿Qué necesitan de mí?</span><span data-l="en">What do you need from me?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">Fotos de tu negocio, tus servicios, tus horarios y que revises antes de publicar.</span><span data-l="en">Photos of your business, your services, your hours, and your review before publishing.</span></div>
+        </details>
+        <details class="qa glass">
+          <summary><span data-l="es">¿La página y las redes quedan a mi nombre?</span><span data-l="en">Are the website and social accounts mine?</span><span class="qa-icon" aria-hidden="true"></span></summary>
+          <div class="qa-body"><span data-l="es">Sí. Tu página, tu dominio y tus redes son tuyos.</span><span data-l="en">Yes. Your website, your domain and your social accounts are yours.</span></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section lz-sec" id="cf-cierre">
+    <div class="container">
+      <div class="lz-final glass">
+        <span class="bubble" style="--s:160px;right:-70px;top:-80px" aria-hidden="true"></span>
+        <span class="bubble" style="--s:56px;left:-18px;bottom:-22px;--dur:10s" aria-hidden="true"></span>
+        <h2 class="h2"><span data-l="es">Míralo con <em>tu propio negocio.</em></span><span data-l="en">See it with <em>your own business.</em></span></h2>
+        <a href="#" class="btn btn-primary" data-wa="Hola, tengo un glamping y quiero ver la demo de mi negocio. Se llama: " data-wa-en="Hi, I have a glamping and I want to see the demo for my business. It&#x27;s called: "><svg class="ico ico-l"><use href="#i-wa"/></svg><span data-l="es">Quiero ver la demo de mi negocio</span><span data-l="en">I want to see my business demo</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="glampings.html" class="brand"><img class="brand-mark" src="g-logo-64.webp" srcset="g-logo-64.webp 2x, g-logo.webp?v=2 4x" alt="" width="26" height="26" decoding="async"><span class="brand-word">Gotia<span>studio</span></span></a>
+        <p><span data-l="es">Hacemos que todos tus clientes te lleguen a WhatsApp.</span><span data-l="en">We bring all your customers straight to your WhatsApp.</span></p>
+      </div>
+      <div>
+        <h3><span data-l="es">En esta página</span><span data-l="en">On this page</span></h3>
+        <ul>
+          <li><a href="como-funciona-glampings.html"><span data-l="es">Cómo funciona</span><span data-l="en">How it works</span></a></li>
+          <li><a href="glampings.html#resultados"><span data-l="es">Resultados</span><span data-l="en">Results</span></a></li>
+          <li><a href="glampings.html#ideas"><span data-l="es">Ideas</span><span data-l="en">Ideas</span></a></li>
+          <li><a href="glampings.html#precios"><span data-l="es">Planes</span><span data-l="en">Plans</span></a></li>
+          <li><a href="glampings.html#guias"><span data-l="es">Guías</span><span data-l="en">Guides</span></a></li>
+          <li><a href="glampings.html#faq"><span data-l="es">Preguntas</span><span data-l="en">FAQ</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="es">Planes</span><span data-l="en">Plans</span></h3>
+        <ul>
+          <li><a href="paquetes.html#plan-lanzamiento"><span data-l="es">Lanzamiento</span><span data-l="en">Launch</span></a></li>
+          <li><a href="paquetes.html#plan-crecimiento"><span data-l="es">Crecimiento</span><span data-l="en">Growth</span></a></li>
+          <li><a href="paquetes.html#plan-aceleradora"><span data-l="es">Aceleradora</span><span data-l="en">Accelerator</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="es">Tu negocio</span><span data-l="en">Your business</span></h3>
+        <ul>
+          <li><a href="hoteles.html"><span data-l="es">Hoteles</span><span data-l="en">Hotels</span></a></li>
+          <li><a href="glampings.html">Glampings</a></li>
+          <li><a href="plagas.html"><span data-l="es">Control de plagas</span><span data-l="en">Pest control</span></a></li>
+          <li><a href="futbol.html"><span data-l="es">Fútbol</span><span data-l="en">Soccer</span></a></li>
+          <li><a href="veterinarias.html"><span data-l="es">Veterinarias</span><span data-l="en">Vet clinics</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h3><span data-l="es">Contacto</span><span data-l="en">Contact</span></h3>
+        <ul>
+          <li><a href="#" data-wa="Hola, quiero más información" data-wa-en="Hi, I'd like more information">WhatsApp</a></li>
+          <li><a href="#" data-ig>Instagram</a></li>
+          <li><a href="mailto:gotiastudiocontacto@gmail.com">gotiastudiocontacto@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wordmark" aria-hidden="true">Gotiastudio</div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Gotiastudio. <span data-l="es">Todos los derechos reservados.</span><span data-l="en">All rights reserved.</span></span>
+      <span class="footer-legal"><a href="politica-de-datos.html"><span data-l="es">Política de datos</span><span data-l="en">Privacy policy (in Spanish)</span></a> · <a href="terminos.html"><span data-l="es">Términos y condiciones</span><span data-l="en">Terms and conditions</span></a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="#" class="wa-float" data-wa="Hola, tengo un glamping y tengo una pregunta" data-wa-en="Hi, I have a glamping and I have a question" aria-label="¿Dudas? Escríbenos por WhatsApp" data-aria-en="Questions? Message us on WhatsApp"><svg class="ico"><use href="#i-wa"/></svg><span><span data-l="es">¿Dudas? Escríbenos</span><span data-l="en">Questions? Message us</span></span></a>
+
+<script src="idioma.js?v=1" defer></script>
+<script src="contacto.js?v=7" defer></script>
+<script src="supabase-config.js?v=2" defer></script>
+<script src="analytics.js?v=14" defer></script>
+<script src="main.js?v=39" defer></script>
+<script src="lanzamiento.js?v=4" defer></script>
+<script src="como-funciona.js?v=2" defer></script>
+</body>
+</html>

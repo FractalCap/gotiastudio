@@ -223,3 +223,20 @@ html.lowend .btn-primary::after { content: none !important; }
   .btn-primary::after { content: none !important; }
   .btn:hover { translate: none; }
 }
+
+/* ---------- Los botones de la demo: el color más llamativo de la web (3 dic. 2026) ----------
+   "Ver mi demo" y "Quiero ver la demo de mi negocio": el azul de la marca más encendido, que pasa al
+   violeta de la "G". Solo ellos lo llevan, también en modo negro. El blanco se lee bien encima. */
+.btn-primary[data-wa*="quiero ver la demo"] {
+  color: #fff; background: linear-gradient(100deg, #1747ff 0%, #5a2bff 55%, #9a22f0 100%);
+  box-shadow: 0 0 0 1px rgba(90, 43, 255, .4), 0 16px 40px -12px rgba(90, 43, 255, .75), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+.btn-primary[data-wa*="quiero ver la demo"]:hover {
+  color: #fff; background: linear-gradient(100deg, #0f3bf0 0%, #4c1cf5 50%, #8a17e0 100%);
+  box-shadow: 0 0 0 1px rgba(90, 43, 255, .6), 0 20px 56px -10px rgba(110, 43, 255, .95), inset 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* ---------- Pie: una columna más, con los enlaces a cada tipo de negocio ---------- */
+@media (min-width: 861px) { .footer-grid { grid-template-columns: 1.5fr 1.1fr .8fr 1fr 1.3fr; gap: 28px; } }
+/* en el celular, el correo más pequeño para que la otra columna no parta sus enlaces */
+@media (max-width: 480px) { .footer-grid { gap: 32px 18px; } .footer ul a[href^="mailto"] { font-size: 12.5px; } }

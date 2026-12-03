@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/como-funciona",
+      "destination": "/como-funciona.html"
+    },
+    {
       "source": "/hoteles",
       "destination": "/hoteles.html"
     },
@@ -15,6 +19,10 @@
     {
       "source": "/futbol",
       "destination": "/futbol.html"
+    },
+    {
+      "source": "/veterinarias",
+      "destination": "/veterinarias.html"
     },
     {
       "source": "/blog",
